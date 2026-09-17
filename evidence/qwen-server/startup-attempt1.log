@@ -1,0 +1,247 @@
+(APIServer pid=1) Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(EngineCore pid=309) Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(EngineCore pid=309) Process EngineCore:
+(APIServer pid=1) INFO 09-17 06:37:09 [api_utils.py:345] 
+(APIServer pid=1) INFO 09-17 06:37:09 [api_utils.py:345]        █     █     █▄   ▄█
+(APIServer pid=1) INFO 09-17 06:37:09 [api_utils.py:345]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.1.dev19754+g3a0914114
+(APIServer pid=1) INFO 09-17 06:37:09 [api_utils.py:345]   █▄█▀ █     █     █     █  model   Qwen/Qwen3.8-27B-FP8
+(APIServer pid=1) INFO 09-17 06:37:09 [api_utils.py:345]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=1) INFO 09-17 06:37:09 [api_utils.py:345] 
+(APIServer pid=1) INFO 09-17 06:37:09 [api_utils.py:273] non-default args: {'model_tag': 'Qwen/Qwen3.8-27B-FP8', 'host': '0.0.0.0', 'model': 'Qwen/Qwen3.8-27B-FP8', 'revision': '017b9c7af6b5689d5dd426a76e0bc077eb5ca20a', 'tokenizer_revision': '017b9c7af6b5689d5dd426a76e0bc077eb5ca20a', 'max_model_len': 65536, 'enforce_eager': True, 'served_model_name': ['Qwen/Qwen3.8-27B-FP8'], 'reasoning_parser': 'qwen3', 'gpu_memory_utilization': 0.55, 'language_model_only': True, 'max_num_batched_tokens': 4096, 'max_num_seqs': 2}
+(APIServer pid=1) INFO 09-17 06:37:18 [model.py:679] Resolved architecture: Qwen3_5ForConditionalGeneration
+(APIServer pid=1) INFO 09-17 06:37:18 [model.py:1966] Using max model len 65536
+(APIServer pid=1) [ERROR] `min_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(APIServer pid=1) [ERROR] `max_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(APIServer pid=1) INFO 09-17 06:37:23 [registry.py:141] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(APIServer pid=1) INFO 09-17 06:37:23 [model.py:882] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(APIServer pid=1) INFO 09-17 06:37:24 [scheduler.py:242] Chunked prefill is enabled with max_num_batched_tokens=4096.
+(APIServer pid=1) INFO 09-17 06:37:24 [config.py:598] Mamba cache mode is set to 'align' for Qwen3_5ForConditionalGeneration by default when prefix caching is enabled
+(APIServer pid=1) WARNING 09-17 06:37:24 [vllm.py:1089] Auto-disabled DeepGemm for model_type=qwen3_5_text on Blackwell. DeepGemm E8M0 scale format causes accuracy degradation for this architecture. Falling back to CUTLASS. To disable DeepGemm globally, set VLLM_USE_DEEP_GEMM=0.
+(APIServer pid=1) WARNING 09-17 06:37:24 [vllm.py:1240] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+(APIServer pid=1) WARNING 09-17 06:37:24 [vllm.py:1297] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(APIServer pid=1) INFO 09-17 06:37:24 [kernel.py:310] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'])
+(APIServer pid=1) INFO 09-17 06:37:24 [vllm.py:1476] Cudagraph is disabled under eager mode
+(APIServer pid=1) INFO 09-17 06:37:24 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+(EngineCore pid=309) INFO 09-17 06:37:31 [core.py:121] Initializing a V1 LLM engine (v0.1.dev19754+g3a0914114) with config: model='Qwen/Qwen3.8-27B-FP8', speculative_config=None, tokenizer='Qwen/Qwen3.8-27B-FP8', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=65536, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=fp8, quantization_config=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='qwen3', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen3.8-27B-FP8, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['+quant_fp8', 'all', '+quant_fp8'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, enable_bf16x3_router_gemm=False, moe_backend='auto', linear_backend='auto')
+(EngineCore pid=309) [ERROR] `min_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(EngineCore pid=309) [ERROR] `max_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(EngineCore pid=309) ERROR 09-17 06:37:31 [repo_utils.py:106] Error parsing config for Qwen/Qwen3.8-27B-FP8: Unrecognized model in Qwen/Qwen3.8-27B-FP8. Should have a `model_type` key in its config.json., retrying 1 of 2
+(EngineCore pid=309) ERROR 09-17 06:37:33 [repo_utils.py:104] Error parsing config for Qwen/Qwen3.8-27B-FP8: Unrecognized model in Qwen/Qwen3.8-27B-FP8. Should have a `model_type` key in its config.json.
+(EngineCore pid=309) WARNING 09-17 06:37:34 [registry.py:124] Model Qwen/Qwen3.8-27B-FP8 is treated as multimodal but has no registered multimodal processor; running in text-only mode.
+(EngineCore pid=309) INFO 09-17 06:37:34 [parallel_state.py:1638] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_010cd17fe12d48b29a165f860716b6aa backend=nccl
+(EngineCore pid=309) INFO 09-17 06:37:34 [parallel_state.py:1982] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=309) ERROR 09-17 06:37:34 [repo_utils.py:106] Error parsing config for Qwen/Qwen3.8-27B-FP8: Unrecognized model in Qwen/Qwen3.8-27B-FP8. Should have a `model_type` key in its config.json., retrying 1 of 2
+(EngineCore pid=309) ERROR 09-17 06:37:36 [repo_utils.py:104] Error parsing config for Qwen/Qwen3.8-27B-FP8: Unrecognized model in Qwen/Qwen3.8-27B-FP8. Should have a `model_type` key in its config.json.
+(EngineCore pid=309) INFO 09-17 06:37:37 [topk_topp_sampler.py:62] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=309) INFO 09-17 06:37:37 [gpu_model_runner.py:5387] Starting to load model Qwen/Qwen3.8-27B-FP8...
+(EngineCore pid=309) ERROR 09-17 06:37:37 [repo_utils.py:106] Error parsing config for Qwen/Qwen3.8-27B-FP8: Unrecognized model in Qwen/Qwen3.8-27B-FP8. Should have a `model_type` key in its config.json., retrying 1 of 2
+(EngineCore pid=309) ERROR 09-17 06:37:39 [repo_utils.py:104] Error parsing config for Qwen/Qwen3.8-27B-FP8: Unrecognized model in Qwen/Qwen3.8-27B-FP8. Should have a `model_type` key in its config.json.
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343] EngineCore failed to start.
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343] Traceback (most recent call last):
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1312, in run_engine_core
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     return func(*args, **kwargs)
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1070, in __init__
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     super().__init__(
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 132, in __init__
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     return func(*args, **kwargs)
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/abstract.py", line 109, in __init__
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     self._init_executor()
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/uniproc_executor.py", line 68, in _init_executor
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     self.driver_worker.load_model()
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_worker.py", line 443, in load_model
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     self.model_runner.load_model(load_dummy_weights=load_dummy_weights)
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     return func(*args, **kwargs)
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_model_runner.py", line 5403, in load_model
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     self.model = model_loader.load_model(
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]                  ^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     return func(*args, **kwargs)
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/model_loader/base_loader.py", line 55, in load_model
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     model = initialize_model(
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]             ^^^^^^^^^^^^^^^^^
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     return func(*args, **kwargs)
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/model_loader/utils.py", line 61, in initialize_model
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     model = model_class(vllm_config=vllm_config, prefix=prefix)
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/models/qwen3_5.py", line 484, in __init__
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     self._tokenizer = cached_tokenizer_from_config(vllm_config.model_config)
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/vllm/tokenizers/registry.py", line 276, in cached_tokenizer_from_config
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     return cached_get_tokenizer(
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/vllm/tokenizers/registry.py", line 253, in get_tokenizer
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     tokenizer = tokenizer_cls_.from_pretrained(tokenizer_name, *args, **kwargs)
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/vllm/tokenizers/hf.py", line 238, in from_pretrained
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     raise e
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/vllm/tokenizers/hf.py", line 210, in from_pretrained
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     tokenizer = AutoTokenizer.from_pretrained(
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/tokenization_auto.py", line 954, in from_pretrained
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py", line 1736, in from_pretrained
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     return cls._from_pretrained(
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py", line 1932, in _from_pretrained
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     tokenizer = cls(*init_inputs, **init_kwargs)
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]   File "/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_tokenizers.py", line 376, in __init__
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343]     raise ValueError(
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343] ValueError: Couldn't instantiate the backend tokenizer from one of: 
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343] (1) a `tokenizers` library serialization file, 
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343] (2) a slow tokenizer instance to convert or 
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343] (3) an equivalent slow tokenizer class to instantiate and convert. 
+(EngineCore pid=309) ERROR 09-17 06:37:40 [core.py:1343] You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one.
+(EngineCore pid=309) Traceback (most recent call last):
+(EngineCore pid=309)   File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+(EngineCore pid=309)     self.run()
+(EngineCore pid=309)   File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+(EngineCore pid=309)     self._target(*self._args, **self._kwargs)
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1347, in run_engine_core
+(EngineCore pid=309)     raise e
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1312, in run_engine_core
+(EngineCore pid=309)     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=309)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=309)     return func(*args, **kwargs)
+(EngineCore pid=309)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 1070, in __init__
+(EngineCore pid=309)     super().__init__(
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 132, in __init__
+(EngineCore pid=309)     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=309)                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=309)     return func(*args, **kwargs)
+(EngineCore pid=309)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/abstract.py", line 109, in __init__
+(EngineCore pid=309)     self._init_executor()
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/uniproc_executor.py", line 68, in _init_executor
+(EngineCore pid=309)     self.driver_worker.load_model()
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_worker.py", line 443, in load_model
+(EngineCore pid=309)     self.model_runner.load_model(load_dummy_weights=load_dummy_weights)
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=309)     return func(*args, **kwargs)
+(EngineCore pid=309)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_model_runner.py", line 5403, in load_model
+(EngineCore pid=309)     self.model = model_loader.load_model(
+(EngineCore pid=309)                  ^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=309)     return func(*args, **kwargs)
+(EngineCore pid=309)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/model_loader/base_loader.py", line 55, in load_model
+(EngineCore pid=309)     model = initialize_model(
+(EngineCore pid=309)             ^^^^^^^^^^^^^^^^^
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=309)     return func(*args, **kwargs)
+(EngineCore pid=309)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/model_loader/utils.py", line 61, in initialize_model
+(EngineCore pid=309)     model = model_class(vllm_config=vllm_config, prefix=prefix)
+(EngineCore pid=309)             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/models/qwen3_5.py", line 484, in __init__
+(EngineCore pid=309)     self._tokenizer = cached_tokenizer_from_config(vllm_config.model_config)
+(EngineCore pid=309)                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/vllm/tokenizers/registry.py", line 276, in cached_tokenizer_from_config
+(EngineCore pid=309)     return cached_get_tokenizer(
+(EngineCore pid=309)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/vllm/tokenizers/registry.py", line 253, in get_tokenizer
+(EngineCore pid=309)     tokenizer = tokenizer_cls_.from_pretrained(tokenizer_name, *args, **kwargs)
+(EngineCore pid=309)                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/vllm/tokenizers/hf.py", line 238, in from_pretrained
+(EngineCore pid=309)     raise e
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/vllm/tokenizers/hf.py", line 210, in from_pretrained
+(EngineCore pid=309)     tokenizer = AutoTokenizer.from_pretrained(
+(EngineCore pid=309)                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/tokenization_auto.py", line 954, in from_pretrained
+(EngineCore pid=309)     return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+(EngineCore pid=309)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py", line 1736, in from_pretrained
+(EngineCore pid=309)     return cls._from_pretrained(
+(EngineCore pid=309)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_base.py", line 1932, in _from_pretrained
+(EngineCore pid=309)     tokenizer = cls(*init_inputs, **init_kwargs)
+(EngineCore pid=309)                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=309)   File "/usr/local/lib/python3.12/dist-packages/transformers/tokenization_utils_tokenizers.py", line 376, in __init__
+(EngineCore pid=309)     raise ValueError(
+(EngineCore pid=309) ValueError: Couldn't instantiate the backend tokenizer from one of: 
+(APIServer pid=1) INFO 09-17 06:37:41 [utils.py:612] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=309) (1) a `tokenizers` library serialization file, 
+(EngineCore pid=309) (2) a slow tokenizer instance to convert or 
+(EngineCore pid=309) (3) an equivalent slow tokenizer class to instantiate and convert. 
+(EngineCore pid=309) You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one.
+[rank0]:[W917 06:37:41.911013745 ProcessGroupNCCL.cpp:1624] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+(APIServer pid=1) Traceback (most recent call last):
+(APIServer pid=1)   File "/usr/local/bin/vllm", line 10, in <module>
+(APIServer pid=1)     sys.exit(main())
+(APIServer pid=1)              ^^^^^^
+(APIServer pid=1)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/cli/main.py", line 97, in main
+(APIServer pid=1)     args.dispatch_function(args)
+(APIServer pid=1)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/cli/serve.py", line 152, in cmd
+(APIServer pid=1)     uvloop.run(run_server(args))
+(APIServer pid=1)   File "/usr/local/lib/python3.12/dist-packages/uvloop/__init__.py", line 96, in run
+(APIServer pid=1)     return __asyncio.run(
+(APIServer pid=1)            ^^^^^^^^^^^^^^
+(APIServer pid=1)   File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+(APIServer pid=1)     return runner.run(main)
+(APIServer pid=1)            ^^^^^^^^^^^^^^^^
+(APIServer pid=1)   File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+(APIServer pid=1)     return self._loop.run_until_complete(task)
+(APIServer pid=1)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=1)   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+(APIServer pid=1)   File "/usr/local/lib/python3.12/dist-packages/uvloop/__init__.py", line 48, in wrapper
+(APIServer pid=1)     return await main
+(APIServer pid=1)            ^^^^^^^^^^
+(APIServer pid=1)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 764, in run_server
+(APIServer pid=1)     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+(APIServer pid=1)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 778, in run_server_worker
+(APIServer pid=1)     async with build_async_engine_client(
+(APIServer pid=1)   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+(APIServer pid=1)     return await anext(self.gen)
+(APIServer pid=1)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=1)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 132, in build_async_engine_client
+(APIServer pid=1)     async with build_async_engine_client_from_engine_args(
+(APIServer pid=1)   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+(APIServer pid=1)     return await anext(self.gen)
+(APIServer pid=1)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=1)   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 168, in build_async_engine_client_from_engine_args
+(APIServer pid=1)     async_llm = AsyncLLM.from_vllm_config(
+(APIServer pid=1)                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=1)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/async_llm.py", line 220, in from_vllm_config
+(APIServer pid=1)     return cls(
+(APIServer pid=1)            ^^^^
+(APIServer pid=1)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/async_llm.py", line 149, in __init__
+(APIServer pid=1)     self.engine_core = EngineCoreClient.make_async_mp_client(
+(APIServer pid=1)                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=1)   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(APIServer pid=1)     return func(*args, **kwargs)
+(APIServer pid=1)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=1)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core_client.py", line 139, in make_async_mp_client
+(APIServer pid=1)     return AsyncMPClient(*client_args)
+(APIServer pid=1)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=1)   File "/usr/local/lib/python3.12/dist-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(APIServer pid=1)     return func(*args, **kwargs)
+(APIServer pid=1)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=1)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core_client.py", line 990, in __init__
+(APIServer pid=1)     super().__init__(
+(APIServer pid=1)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core_client.py", line 609, in __init__
+(APIServer pid=1)     with launch_core_engines(
+(APIServer pid=1)   File "/usr/lib/python3.12/contextlib.py", line 144, in __exit__
+(APIServer pid=1)     next(self.gen)
+(APIServer pid=1)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/utils.py", line 1206, in launch_core_engines
+(APIServer pid=1)     wait_for_engine_startup(
+(APIServer pid=1)   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/utils.py", line 1286, in wait_for_engine_startup
+(APIServer pid=1)     raise RuntimeError(
+(APIServer pid=1) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}

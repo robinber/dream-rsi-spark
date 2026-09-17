@@ -1,0 +1,20 @@
+test_policy_exception_and_stuck_child_are_cleaned (test_remote.PolicyTransportTests.test_policy_exception_and_stuck_child_are_cleaned) ... ok
+test_policy_has_text_pipes_no_gpu_no_mounts_and_exact_cleanup (test_remote.PolicyTransportTests.test_policy_has_text_pipes_no_gpu_no_mounts_and_exact_cleanup) ... ok
+test_ssh_255_is_transport_failure_at_initialization_or_decision (test_remote.PolicyTransportTests.test_ssh_255_is_transport_failure_at_initialization_or_decision) ... ok
+test_already_removed_container_counts_as_cleanup (test_remote.SparkEvaluationTests.test_already_removed_container_counts_as_cleanup) ... ok
+test_cleanup_failure_is_reported_and_releases_lock (test_remote.SparkEvaluationTests.test_cleanup_failure_is_reported_and_releases_lock) ... ok
+test_image_is_resolved_once_and_subsequent_runs_use_id (test_remote.SparkEvaluationTests.test_image_is_resolved_once_and_subsequent_runs_use_id) ... ok
+test_invalid_candidate_is_a_result_not_a_transport_failure (test_remote.SparkEvaluationTests.test_invalid_candidate_is_a_result_not_a_transport_failure) ... ok
+test_local_docker_pins_runs_and_cleans_without_ssh (test_remote.SparkEvaluationTests.test_local_docker_pins_runs_and_cleans_without_ssh) ... ok
+test_nonzero_or_invalid_protocol_always_cleans_exact_container (test_remote.SparkEvaluationTests.test_nonzero_or_invalid_protocol_always_cleans_exact_container) ... ok
+test_one_runtime_serializes_simultaneous_gpu_requests (test_remote.SparkEvaluationTests.test_one_runtime_serializes_simultaneous_gpu_requests) ... ok
+test_protocol_rejects_nonfinite_duplicate_or_inconsistent_scores (test_remote.SparkEvaluationTests.test_protocol_rejects_nonfinite_duplicate_or_inconsistent_scores) ... ok
+test_source_goes_only_through_stdin_and_container_is_isolated (test_remote.SparkEvaluationTests.test_source_goes_only_through_stdin_and_container_is_isolated) ... ok
+test_timeout_kills_local_process_group_and_removes_remote_container (test_remote.SparkEvaluationTests.test_timeout_kills_local_process_group_and_removes_remote_container) ... ok
+test_wait_for_gpu_lock_itself_remains_bounded (test_remote.SparkEvaluationTests.test_wait_for_gpu_lock_itself_remains_bounded) ... ok
+test_waiting_for_previous_evaluation_preserves_full_execution_timeout (test_remote.SparkEvaluationTests.test_waiting_for_previous_evaluation_preserves_full_execution_timeout) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.202s
+
+OK

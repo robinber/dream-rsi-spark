@@ -1,0 +1,10 @@
+{
+  "Id": "sha256:df6b47dd89430cef2af4e3f3101db7c396625c0ab9a1d756fb85ecf635b885a1",
+  "RepoTags": [
+    "dream-rsi-spark:loop"
+  ],
+  "RepoDigests": [],
+  "Architecture": "arm64",
+  "Os": "linux",
+  "Created": "2026-09-17T09:02:13.719648339+02:00"
+}

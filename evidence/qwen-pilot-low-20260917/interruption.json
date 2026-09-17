@@ -1,0 +1,10 @@
+{
+  "timestamp_utc": "2026-09-17T08:00:56.459762+00:00",
+  "scope": "External termination of the owned pilot process before the first development call.",
+  "signal": "SIGTERM",
+  "pid": 62822,
+  "command": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python work/run_qwen_pilot_low.py",
+  "reason": "Development prompt incorrectly forbade selecting a parent and descendant together; formal section3 allows root plus current leaves. Correct wording before a new independent run.",
+  "archive_preserved": true,
+  "partial_generation_has_no_verified_result": true
+}

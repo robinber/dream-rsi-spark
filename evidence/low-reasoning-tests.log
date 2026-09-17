@@ -1,0 +1,17 @@
+test_concurrent_requests_have_unique_complete_atomic_logs (test_agents.QwenAgentTests.test_concurrent_requests_have_unique_complete_atomic_logs) ... ok
+test_development_receives_every_revision_and_persistent_state_contract (test_agents.QwenAgentTests.test_development_receives_every_revision_and_persistent_state_contract) ... ok
+test_discovery_includes_exact_frozen_harness (test_agents.QwenAgentTests.test_discovery_includes_exact_frozen_harness) ... ok
+test_endpoint_and_fixed_model_configuration_are_validated (test_agents.QwenAgentTests.test_endpoint_and_fixed_model_configuration_are_validated) ... ok
+test_fenced_json_and_reasoning_parser_content_are_supported (test_agents.QwenAgentTests.test_fenced_json_and_reasoning_parser_content_are_supported) ... ok
+test_malformed_model_content_is_failed_candidate_not_run_failure (test_agents.QwenAgentTests.test_malformed_model_content_is_failed_candidate_not_run_failure) ... ok
+test_mismatched_missing_model_or_invalid_api_envelope_aborts (test_agents.QwenAgentTests.test_mismatched_missing_model_or_invalid_api_envelope_aborts) ... ok
+test_missing_usage_is_unknown_not_fabricated_zero (test_agents.QwenAgentTests.test_missing_usage_is_unknown_not_fabricated_zero) ... ok
+test_provenance_is_a_copy_and_generated_source_is_never_executed (test_agents.QwenAgentTests.test_provenance_is_a_copy_and_generated_source_is_never_executed) ... ok
+test_request_preserves_full_context_and_records_exact_exchange (test_agents.QwenAgentTests.test_request_preserves_full_context_and_records_exact_exchange) ... ok
+test_transport_and_http_errors_abort_without_retries_or_substitution (test_agents.QwenAgentTests.test_transport_and_http_errors_abort_without_retries_or_substitution) ... ok
+test_truncated_or_reasoning_only_answer_never_becomes_success (test_agents.QwenAgentTests.test_truncated_or_reasoning_only_answer_never_becomes_success) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.084s
+
+OK

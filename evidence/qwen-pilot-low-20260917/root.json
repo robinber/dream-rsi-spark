@@ -1,0 +1,97 @@
+{
+  "id": "root",
+  "parent": null,
+  "ordinal": 0,
+  "workspace": {
+    "candidate.cuh": "#pragma once\n#include <cuda_runtime.h>\n#include <cstddef>\n\n// Contract: enqueue sum(input[i] * input[i]) into output[0] on stream.\n// n may be zero. Input is read-only. The output need not be initialized.\n__global__ void dream_seed_reduce(const float* input, float* output, size_t n) {\n    __shared__ float partial[256];\n    float sum = 0.0f;\n    for (size_t i = threadIdx.x; i < n; i += blockDim.x) {\n        const float value = input[i];\n        sum += value * value;\n    }\n    partial[threadIdx.x] = sum;\n    __syncthreads();\n    for (unsigned stride = 128; stride; stride >>= 1) {\n        if (threadIdx.x < stride) partial[threadIdx.x] += partial[threadIdx.x + stride];\n        __syncthreads();\n    }\n    if (threadIdx.x == 0) output[0] = partial[0];\n}\n\ninline cudaError_t dream_launch(const float* input, float* output, size_t n,\n                               cudaStream_t stream) {\n    dream_seed_reduce<<<1, 256, 0, stream>>>(input, output, n);\n    return cudaGetLastError();\n}\n",
+    "proposal.md": "Initial single-block reference kernel."
+  },
+  "result": {
+    "diagnostics": "",
+    "metrics": {
+      "absolute_tolerance": 1e-06,
+      "architecture": "sm_121",
+      "backend": "cuda",
+      "compile_flags": [
+        "-O3",
+        "-std=c++17",
+        "-arch=sm_121"
+      ],
+      "compiler_path": "/usr/local/cuda/bin/nvcc",
+      "compiler_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:57:39_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0",
+      "correctness_cases": 60,
+      "device": {
+        "compute_capability": "12.1",
+        "driver_version": 13000,
+        "name": "NVIDIA GB10",
+        "runtime_version": 13000,
+        "sm_count": 48,
+        "total_memory_bytes": 130663165952
+      },
+      "elapsed_seconds": 2.1358197720255703,
+      "event_timing_scope": "supplied CUDA stream only; diagnostic, not scored",
+      "geometric_mean_ms": 0.7150697732587612,
+      "harness_sha256": "bcc225aa7fc723b978fc213c5799d5fb0bab8f1540447639a63a72bdebf69d37",
+      "input_seed": 6502555192917658560,
+      "relative_tolerance": 0.0005,
+      "remote": {
+        "host": "spark",
+        "image": "sha256:a6cb3c245cc95d094bcba85ddb049e8daddf37a8117e455bc80c53cc377edac7"
+      },
+      "repeats": 10,
+      "schema_version": 2,
+      "score_units": "1/ms",
+      "source_sha256": "5283c9bfdb0bc51828e7b8b351f86fd9abc016aca90d7aaba1cd482597e32b7d",
+      "timing_clock": "std::chrono::steady_clock",
+      "timing_excludes": [
+        "harness allocation",
+        "input transfer",
+        "output reset",
+        "correctness validation"
+      ],
+      "timing_includes": [
+        "candidate host launch",
+        "CUDA-event recording",
+        "device synchronization"
+      ],
+      "timing_scope": "synchronized_host_launch_latency",
+      "timings": [
+        {
+          "event_max_ms": 0.0417600013316,
+          "event_median_ms": 0.0397919993848,
+          "event_min_ms": 0.0391680002213,
+          "max_ms": 0.048128,
+          "median_ms": 0.044472,
+          "min_ms": 0.043792,
+          "n": 65537,
+          "samples": 10
+        },
+        {
+          "event_max_ms": 0.595264017582,
+          "event_median_ms": 0.589311987162,
+          "event_min_ms": 0.588320016861,
+          "max_ms": 0.600749,
+          "median_ms": 0.5940935,
+          "min_ms": 0.592989,
+          "n": 1048583,
+          "samples": 10
+        },
+        {
+          "event_max_ms": 13.8425598145,
+          "event_median_ms": 13.8327999115,
+          "event_min_ms": 13.8258876801,
+          "max_ms": 13.848707,
+          "median_ms": 13.838971,
+          "min_ms": 13.831908,
+          "n": 8388609,
+          "samples": 10
+        }
+      ],
+      "warmups": 10
+    },
+    "score": 1.3984649294330214,
+    "valid": true
+  },
+  "generation": {},
+  "workspace_sha256": "01d2f7d3cc7451cf90737b7c22e819ba582fe59930b93ebf7f11a920a8b453f0"
+}

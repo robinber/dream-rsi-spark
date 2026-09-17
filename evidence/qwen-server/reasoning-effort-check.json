@@ -1,0 +1,6 @@
+{
+  "scope": "Render/tokenize only; no model generation.",
+  "reasoning_effort": "low",
+  "decoded_first100tokens": "<|im_start|>system\nReasoning effort is set to low. Keep your thinking brief and focused, moving directly to the conclusion without unnecessary elaboration.\n\nYou are the fixed discovery agent in a Dream-RSI CUDA experiment.\nReturn exactly one JSON object with two nonempty strings: source and proposal.\nsource is the COMPLETE candidate.cuh file, not a patch. proposal is proposal.md:\nexplain the mechanism, measured historical evidence, specific change, novelty,\nexpected benefit and risk. No prose\n",
+  "render_request_id": "chatcmpl-a92ce06d5c44e16e"
+}

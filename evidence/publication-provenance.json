@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-17",
+  "description": "Publication copy of the original experiment. The original private source and archives remain unchanged. Paths and SSH identities were generalized; documentation was translated and publication metadata added. Historical runtime and image hashes retain their original meaning.",
+  "checks": {
+    "measured_worlds_and_selections_byte_identical": true,
+    "model_requests_and_raw_responses_unchanged": true,
+    "generated_winner_sources_unchanged": true,
+    "independent_replay_still_exact": true
+  },
+  "byte_identical_core_evidence": [
+    "run.json",
+    "root.json",
+    "worlds/world-1.json",
+    "worlds/world-2.json",
+    "baseline/world-1.json",
+    "baseline/control-2.json",
+    "phases/phase-1.json",
+    "phases/phase-2.json",
+    "selected-replay.json",
+    "selected_policy.py"
+  ],
+  "changed_existing_files": [
+    {
+      "path": "MILESTONE1.md",
+      "original_sha256": "630435b40af2e644ab726f1c25161b84dce0e0f379b4e1e02ee3eab1f19104be",
+      "published_sha256": "bc941c1fa4e70054e040d04a61b2f25a57880bc32568b6b89116549bc8168857"
+    },
+    {
+      "path": "MILESTONE2.md",
+      "original_sha256": "dfe5624327e6b463dbfdacff4cc611bc08cc68b3c848cc71ccb460ac4fcc4ed4",
+      "published_sha256": "d027e53ca207e956439ba85b56d11d0097656697aa42b22bd4e01fb4d970167e"
+    },
+    {
+      "path": "README.md",
+      "original_sha256": "76e2cde3a8c6c15ece82e36a5d492b39d0c284bb4844271f746e0d2a43c24bd7",
+      "published_sha256": "1734391fd9797a93196265c59e0f9b4dab56075d52f8e44fb610fa09adf04208"
+    },
+    {
+      "path": "docs/QWEN.md",
+      "original_sha256": "d03cb1f0e8c563c0e9ae2a99e9321e8b2cd987140dc6e8b6f1bda8f873549122",
+      "published_sha256": "3dddebc0a41ec55d935c2fca57b26bd2b884d209145b523b774853ac2b03ae28"
+    },
+    {
+      "path": "docs/SPEC.md",
+      "original_sha256": "687f42296f736da77f0630a6251f905a0217fbaee895411840c9af24dd796940",
+      "published_sha256": "96e79a72f0ac25bb54bb1b4a250a9c910c56ca0dba7e4951a65c9356dd10dc8f"
+    },
+    {
+      "path": "docs/VALIDATION.md",
+      "original_sha256": "49e015e72c7e8f51eae6f0979c4b199903bd9bb48b97d5546a63c2afc0cee819",
+      "published_sha256": "ddd9ad879ae676966a92d029803b898232905e68996750c35f41affab56f1a67"
+    },
+    {
+      "path": "evidence/qwen-direct-20260917/agent_calls/2132221d5696488da5563ab2b930cca2-discovery.json",
+      "original_sha256": "4bf83dd1dde4f6b56cea4139d694d16454fb03c577dde43cfd9f4d7e7f4b1f74",
+      "published_sha256": "ce840d0ffb088a8dd8c409af056c885e8a4d5fd18804ffe05eb2ab0b4cf2d26a"
+    },
+    {
+      "path": "evidence/qwen-direct-20260917/agent_calls/50d033fd14d54a289c961e790e37d6e0-discovery.json",
+      "original_sha256": "2d9c7a229733d93b71ff2410e097786ad70ae84898cd5195fbd8790961175cf3",
+      "published_sha256": "c2033b0c8aebb53ac1dd9cd2b3cc5b13f94219103e4953d012c05c9111ef17e1"
+    },
+    {
+      "path": "evidence/qwen-direct-20260917/agent_calls/e25cedc64b764b97ab924d920a2884c3-discovery.json",
+      "original_sha256": "31f6089f37663875db9a9da7911d064e62c681912eec7ba40821aad485ea6ca3",
+      "published_sha256": "32bdc140ceb38b8e70211a9c4bbc8f639723952a2c8a2f3f97a49c402728fb2e"
+    },
+    {
+      "path": "evidence/qwen-direct-20260917/preflight-timeout.log",
+      "original_sha256": "2f1598d9dc78a201c2e93e27f0ca917ca9ceb0a37a7a476e5565d52211099427",
+      "published_sha256": "ed575acb97a86f6b2a0a32e5e568f91ce299fe370ca4177df4eb5e0d80056ba0"
+    },
+    {
+      "path": "evidence/qwen-direct-20260917/root.json",
+      "original_sha256": "78d6cd83576253e12fe488a5460b06be9dce38198412769db88291f8b5c7a551",
+      "published_sha256": "55e0007b8b7093fc77fb5a8be102116b868aeacb90561d1965532c96ee21b678"
+    },
+    {
+      "path": "evidence/qwen-direct-20260917/run.json",
+      "original_sha256": "b0efc8cd63040bd1f03449f00274d14dd719e1929d0379cd886101a9d14a6761",
+      "published_sha256": "fd00fc01416a708d6196d9c295481826cbd365ebd068b84edc887f26acc73b87"
+    },
+    {
+      "path": "evidence/qwen-direct-20260917/worlds/world-1.json",
+      "original_sha256": "a11c108137f04aca040617ca46c7d5f819565b0ffb695f9464fb3403c596c8c6",
+      "published_sha256": "b3b62b3a371c52d54af0d4bf025bffb91ff22a7f9911ec5801f11b54239aff0a"
+    },
+    {
+      "path": "evidence/qwen-direct-console.log",
+      "original_sha256": "8dc6139a35220d3dc635758bd33b491a180ddc2cb7f5a493f58f9fc3818183c6",
+      "published_sha256": "57f304bb8a42755a5f24c3883c9144cfe2c107da303aa0927c2780996db7b29f"
+    },
+    {
+      "path": "evidence/qwen-final-20260917/agent_calls/4430ce990ffb47c3b1c15282dd45276c-discovery.json",
+      "original_sha256": "5eced22d74ff1e10cece8202877f83c22fde684b2d1a13cb6537884e0690bc99",
+      "published_sha256": "576d4d10d9ee6f56c4f42449ed83ec8202025690f6a3a4912d75c5bc5a2bc4b4"
+    },
+    {
+      "path": "evidence/qwen-final-20260917/agent_calls/8696a1e564dd415f80554bf0cb6b7eaf-discovery.json",
+      "original_sha256": "9596c85c694cf3b9627124bd3c7fb78a8726ea05aa5a397ca574b3f4f05c4180",
+      "published_sha256": "5077ec2de43c132b415caf79827cb28c17c32ea8b86a50b22e19a073f570a879"
+    },
+    {
+      "path": "evidence/qwen-final-20260917/agent_calls/9e6e57019754478994c16bc7d00865d5-discovery.json",
+      "original_sha256": "bba060f4ccb052cd16ea4b5ce940c720fb7659d8d7fd4db938e4f45cac9990a8",
+      "published_sha256": "3550364ee8d673cf93b376d861f7aa075162c33c59ac19d5f5dce2a38fa04e21"
+    },
+    {
+      "path": "evidence/qwen-final-20260917/root.json",
+      "original_sha256": "2415899393af6e77a34a76e11e2b3883219b09f78d9b1c70f8929bd4089bddeb",
+      "published_sha256": "6a0c9f82bffbfa9334978b59cb54ad89a8c842feeb6e46ae76ef3ea7177d5fee"
+    },
+    {
+      "path": "evidence/qwen-final-20260917/run.json",
+      "original_sha256": "6d8de4a09e4974e1151f43af533ebbfdca3c004aa46709c6915a9a6ae60aeb92",
+      "published_sha256": "b0ec29032f4d44f869d9e43b17f18d220ae669e6da3cdd60eadc7fe35f591aa4"
+    },
+    {
+      "path": "evidence/qwen-final-20260917/worlds/world-1.json",
+      "original_sha256": "4829ab6b578cd408fb68825594f7cdb76b7f07ac21a9aa2385619d8ab5c5ae2c",
+      "published_sha256": "439750fb9bfab57faf6d7e15a2fdc8a213fdea47605da67087ebdb29aa03c0c3"
+    },
+    {
+      "path": "evidence/qwen-pilot-20260917/agent_calls/0d0fb98b942845edb2cd489e456e0101-discovery.json",
+      "original_sha256": "7a2449c00389a2cbfd2ff94cccf49fb8daeb952e74eb4d3be2c98fee1f820366",
+      "published_sha256": "b37d0dfb301d6290cdfdc54111405b69deaf6ea94d5f6f9ec547df958f96a695"
+    },
+    {
+      "path": "evidence/qwen-pilot-20260917/agent_calls/b5a2e319fe7c40bd89f73fb0c8cdf965-discovery.json",
+      "original_sha256": "aeed8b9dbbe37b2e7d1590e1807c3aa4443e83f0f2c7936bd393f46ef64f4dc0",
+      "published_sha256": "2c94da33cf3881866e1c7abc3d82cd7f0f8bbfb8a5ff5527a6fe91b305e0824d"
+    },
+    {
+      "path": "evidence/qwen-pilot-20260917/agent_calls/bdf9ed77b4f54d35a15e9ef140d73bce-discovery.json",
+      "original_sha256": "87e1751998f9cdd27a9a0525e22e854701b683369675582dcfb49a8a46a1e7fd",
+      "published_sha256": "2ebdcac711cda104e83ce7bc423241a9d06fd5ee41fa9bb905ef26363a4a9c5f"
+    },
+    {
+      "path": "evidence/qwen-pilot-20260917/root.json",
+      "original_sha256": "582886794ad30c60a5cb0c39d3134b0e9f24e15de81830abe46bd40954322fb3",
+      "published_sha256": "47669e6fb8d66dd4993b9a985f9408509dc60b9a7f5628c498615af14ef6a695"
+    },
+    {
+      "path": "evidence/qwen-pilot-20260917/run.json",
+      "original_sha256": "30803479da2b443a8f46f05ac01781940e6194130ad5fc72a295018987954a67",
+      "published_sha256": "8b0f05933213aed810c4920ba5f4ab241fde3909376e05a96e69378e4a71bf2d"
+    },
+    {
+      "path": "evidence/qwen-pilot-20260917/worlds/world-1.json",
+      "original_sha256": "17b5c41c7c20c7d452a3a7d10af24dd8c61d84d08cdf5fd8fea25aa19d8f3e8f",
+      "published_sha256": "8143e52f0d4200067f9f91507e5567feac2645ed8964d6c6ae45da465510971e"
+    },
+    {
+      "path": "evidence/qwen-pilot-console.log",
+      "original_sha256": "0d0823077f6bae7d254a5f2c37db977c62b144a05a3f07bffdde4feffbe85ed8",
+      "published_sha256": "ed099e07c21dc65395a89ff85a1ca89480f67d6ec1610ff55a39504d7143a9b1"
+    },
+    {
+      "path": "evidence/qwen-pilot-low-20260917/agent_calls/c102dff29ecf4273bb610f7a59bd7603-discovery.json",
+      "original_sha256": "7132f1b9271610f749febaf3834c5b83e307d55575a4654c3f7b04e52906359d",
+      "published_sha256": "47e7170c65ebf4e0d05d2c62df7839f383bf1e1a8951ce5fb3842dc829eba49c"
+    },
+    {
+      "path": "evidence/qwen-pilot-low-20260917/root.json",
+      "original_sha256": "a49313392e36ecc07363f5a85be4188f2c5998972ed784f5ff633b2698e061fd",
+      "published_sha256": "f608b72675e9da9a3d3bfd9445520b08c34b894e07775439ddc2b4e39437aa08"
+    },
+    {
+      "path": "evidence/qwen-pilot-low-20260917/run.json",
+      "original_sha256": "1b13834db5f26684c850762c6febdbc801504a70f6e5647c64e20e18e262cca4",
+      "published_sha256": "24aec2c59eb915ca6461df2d4e9576fe21e31c55d8a48337b11d70331909e4c6"
+    },
+    {
+      "path": "evidence/qwen-pilot-low-20260917/worlds/world-1.json",
+      "original_sha256": "1d178d2082ce9a07cba87c633423bfa44a03700c5eb294f2673b61b5ff09347a",
+      "published_sha256": "fdc8496a69d5f69c78bd9b97c4414dc19abd386ba3220217a3e33efc5725bed5"
+    },
+    {
+      "path": "evidence/qwen-server/startup-attempt1.log",
+      "original_sha256": "901209dea81d1e57fb7af6f461aca5189d04d4dc89796c1c53d6277a2322e4ae",
+      "published_sha256": "5a256dc9f1f99a745a04bab0f909c460cb0c4211506e44704e44e9d5a8fc00fe"
+    },
+    {
+      "path": "evidence/qwen-server/startup-attempt2.log",
+      "original_sha256": "fd5b67c64f3f4a4a05d8ff6e7cdd74c46b0d6c7dea8363b9ad6006684e2d74b2",
+      "published_sha256": "318abada29cc9351774c97d61964b68ba349c7d4b8a6e57c4d136eca357099dd"
+    },
+    {
+      "path": "evidence/qwen-server/startup-low.log",
+      "original_sha256": "28bd824df2e1c463be40098c104f3e74d916b896b955c90a6349e3e7c9a47d0f",
+      "published_sha256": "899e55bf31571475cfdd05b62df8efd23915c0f9f2efc22fe613eb91d488b002"
+    },
+    {
+      "path": "evidence/remote-smoke.json",
+      "original_sha256": "5963452091b620e1c32880f5f96da0f50ee2f8e102e6d1ea66925aa2c1a0807b",
+      "published_sha256": "fa7b5d4649f2832fb8f5c3b163207960345cce5725793be04d40bb8c282f0c4f"
+    },
+    {
+      "path": "evidence/spark-20260916/docker-build.log",
+      "original_sha256": "13d4ebc7458049278e477883698ff8580cc15fe360aaaed302d4073b8a35de29",
+      "published_sha256": "0dcd3645444af71170e39f3bc18be2153bf785a1d72ae1d9d44832a78dd2b467"
+    },
+    {
+      "path": "evidence/spark-standalone-20260917/driver.json",
+      "original_sha256": "5b015e58ffcbc851358baf1ab3c52828e4681268fd5edd35e845fbba3555458c",
+      "published_sha256": "4ea5980decda5dcadca0aee5e4e05568c40e38ed3ef63d34354483075f087bdc"
+    },
+    {
+      "path": "evidence/spark-standalone-20260917/invocation.py",
+      "original_sha256": "53d12ea4898922bd017e90dc2590ae7ae110b484745f131694642efc70890166",
+      "published_sha256": "c28f12e81a3361f08397fdadf98f6702fb4bf2ef91b23ac8f375e9175b9c6d62"
+    },
+    {
+      "path": "evidence/spark-standalone-20260917/kernel-audit.md",
+      "original_sha256": "f1f77caf9e6c3026ce92693f6f048d09b5086434565f59373a3e070d79b009b7",
+      "published_sha256": "f9fcf63f96242ebcc8adcd6afc4e10c6d74154b02b4a1ce0be6ff0293d869445"
+    },
+    {
+      "path": "evidence/spark-standalone-20260917/policy-audit.md",
+      "original_sha256": "ae17b08cb88ee24c59f5f57809096de557a564a9503061ba04da096045eceb69",
+      "published_sha256": "b090f439b9b46b9821942d1de6333c855933cee7f16346ceefc461a5bbf4b52c"
+    },
+    {
+      "path": "pyproject.toml",
+      "original_sha256": "cb1d26963207f17c0a23fa3c46df483733c6b87442d4a6191c88cc8e18a5a1cb",
+      "published_sha256": "7b8723d0fc324a6f2b5700aa24c4f231f43d1c1d17f44e835eb103e22f16b176"
+    },
+    {
+      "path": "scripts/run_spark.py",
+      "original_sha256": "769f3e9402b43740c9ecc0c4953a3d7036b11c7a17d7710f424cc1ee06b2a8b6",
+      "published_sha256": "c409947418693f7a17f8656333d63119b92b0f446702f99ed4feb797edb6cf3b"
+    },
+    {
+      "path": "src/dream_rsi/cli.py",
+      "original_sha256": "aa42bd87ac6af4e9f4103faed3c24428f3b363ef94e0301ad3f25c72b9519e53",
+      "published_sha256": "5d8b95fee21cc10211cc877149a9e6fa0811a53c57dd905134eff0dd41cb64b8"
+    },
+    {
+      "path": "src/dream_rsi/remote.py",
+      "original_sha256": "9a2b994e409e38a8a7837ff71e915c5f55586990645d17901560ff178709b7f1",
+      "published_sha256": "79a4774fb1b876b048b60a07d9a85072b8aa34b97abdf2db5e4336ed7f4f0832"
+    },
+    {
+      "path": "tests/test_remote.py",
+      "original_sha256": "69856dbeec98577381aa2b2fc3dad6dea37ffd0a13280440b35f4b8175f6f933",
+      "published_sha256": "905a13b132b951c0f3ef44d26de50091dfc15e2614a06dea7cd293d141c8938f"
+    }
+  ]
+}

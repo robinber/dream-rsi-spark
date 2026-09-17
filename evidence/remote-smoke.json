@@ -1,0 +1,100 @@
+{
+  "scope": "Real Mac-to-Spark Docker transport preflight; handwritten code, no model calls. Model is not loaded; score is not the experiment root baseline.",
+  "image": "sha256:592c9caf4cc240546409d5df799e4fe8531170c73305c07a39b852bb4bd7e942",
+  "evaluation": {
+    "valid": true,
+    "score": 1.4072262419563666,
+    "metrics": {
+      "backend": "cuda",
+      "source_sha256": "5283c9bfdb0bc51828e7b8b351f86fd9abc016aca90d7aaba1cd482597e32b7d",
+      "harness_sha256": "bcc225aa7fc723b978fc213c5799d5fb0bab8f1540447639a63a72bdebf69d37",
+      "architecture": "sm_121",
+      "repeats": 10,
+      "score_units": "1/ms",
+      "input_seed": 773686794035903510,
+      "compiler_path": "/usr/local/cuda/bin/nvcc",
+      "compiler_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:57:39_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0",
+      "compile_flags": [
+        "-O3",
+        "-std=c++17",
+        "-arch=sm_121"
+      ],
+      "schema_version": 2,
+      "timing_scope": "synchronized_host_launch_latency",
+      "correctness_cases": 60,
+      "device": {
+        "name": "NVIDIA GB10",
+        "compute_capability": "12.1",
+        "sm_count": 48,
+        "total_memory_bytes": 130663165952,
+        "driver_version": 13000,
+        "runtime_version": 13000
+      },
+      "timings": [
+        {
+          "n": 65537,
+          "median_ms": 0.0439675,
+          "min_ms": 0.04352,
+          "max_ms": 0.047792,
+          "event_median_ms": 0.0393920000643,
+          "event_min_ms": 0.0390079990029,
+          "event_max_ms": 0.0416320003569,
+          "samples": 10
+        },
+        {
+          "n": 1048583,
+          "median_ms": 0.5911575,
+          "min_ms": 0.589278,
+          "max_ms": 0.599677,
+          "event_median_ms": 0.58656001091,
+          "event_min_ms": 0.584608018398,
+          "event_max_ms": 0.594175994396,
+          "samples": 10
+        },
+        {
+          "n": 8388609,
+          "median_ms": 13.806171,
+          "min_ms": 13.787035,
+          "max_ms": 13.832603,
+          "event_median_ms": 13.7999520302,
+          "event_min_ms": 13.7805757523,
+          "event_max_ms": 13.8263044357,
+          "samples": 10
+        }
+      ],
+      "geometric_mean_ms": 0.7106177885154921,
+      "absolute_tolerance": 1e-06,
+      "relative_tolerance": 0.0005,
+      "warmups": 10,
+      "timing_clock": "std::chrono::steady_clock",
+      "timing_includes": [
+        "candidate host launch",
+        "CUDA-event recording",
+        "device synchronization"
+      ],
+      "timing_excludes": [
+        "harness allocation",
+        "input transfer",
+        "output reset",
+        "correctness validation"
+      ],
+      "event_timing_scope": "supplied CUDA stream only; diagnostic, not scored",
+      "elapsed_seconds": 2.369755142950453,
+      "remote": {
+        "host": "spark",
+        "image": "sha256:592c9caf4cc240546409d5df799e4fe8531170c73305c07a39b852bb4bd7e942"
+      }
+    },
+    "diagnostics": ""
+  },
+  "policy_actions": [
+    [
+      "root"
+    ],
+    [],
+    [
+      "root"
+    ]
+  ],
+  "passed": true
+}

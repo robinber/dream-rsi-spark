@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dream-rsi-spark"
+version = "0.2.0"
+description = "Dream-RSI section 3: online CUDA exploration, frozen replay, and executable policy revision on DGX Spark"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+dream-rsi = "dream_rsi.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dream_rsi = ["kernels/*.cu", "kernels/*.cuh", "kernels/*.in"]
+
+[project.urls]
+Repository = "https://github.com/robinber/dream-rsi-spark"
+Documentation = "https://github.com/robinber/dream-rsi-spark#readme"
+"Original Dream-RSI" = "https://github.com/zhengkid/Dream-RSI"

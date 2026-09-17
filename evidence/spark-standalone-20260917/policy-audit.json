@@ -1,0 +1,200 @@
+{
+  "audit_schema": 1,
+  "status": "PASS",
+  "audited_utc": "2026-09-17T09:57:11.813019+00:00",
+  "scope": "Read-only archive reconstruction and static policy review. No model, GPU, or generated policy was executed by this audit.",
+  "checks_passed": 272,
+  "check_categories": [
+    "M includes incumbent",
+    "actual Qwen policy revision archived",
+    "all actual GPU evaluations accounted",
+    "all actual agent calls accounted",
+    "all frozen worlds evaluated",
+    "archived source manifest equals current deliverable",
+    "argmax with first candidate retained on ties",
+    "completed batch prefix only",
+    "control has its own original history",
+    "control uses initial policy",
+    "developer frozen full history",
+    "developer receives complete preceding feedback",
+    "developer starts from current incumbent",
+    "earliest recorded continuation exact",
+    "equation one independently recomputed",
+    "evaluated policy is valid",
+    "evaluated source hash",
+    "exact request body",
+    "final selected source exact",
+    "first control is shared exactly",
+    "fixed evaluator settings",
+    "fixed harness",
+    "fixed model for successful calls",
+    "fixed role prompt",
+    "fixed runtime image",
+    "fixed sampling limits",
+    "fixed strict schema",
+    "logical costs count shared first world for both",
+    "model candidate saved without substitution",
+    "non-thinking configuration fixed",
+    "one child per parent in stable order",
+    "online counts and limit",
+    "online legal batch",
+    "online public configuration",
+    "original history only",
+    "parallel model requests overlap in each two-parent batch",
+    "parent lineage exact",
+    "phase frozen pool IDs",
+    "physical attempts plus one root",
+    "policy source hash",
+    "primary parent",
+    "remaining generation configuration fixed",
+    "replay legal batch",
+    "replay original history IDs",
+    "replay totals and limit",
+    "replay trace N and k",
+    "reported attempts match worlds",
+    "reported quality matches nodes",
+    "revealed IDs",
+    "root identical across adaptive and control",
+    "root-inclusive quality",
+    "selected source redeployed to cycle two",
+    "two completed phases",
+    "two completed worlds",
+    "unweighted mean independently recomputed",
+    "workspace hash",
+    "independent selected replay exactly equals archived final evaluation"
+  ],
+  "phases": [
+    {
+      "cycle": 1,
+      "selected": "fe8ab459cd2a86a8c24fd39f55a2df5d4ca9d08b9f4d14930d31c6feee6f5f4a",
+      "candidates": [
+        {
+          "name": "initial",
+          "sha256": "ba36db6a7df8e8691bb706cf6da3ce70418e307ef095b1d76a5d190b83509790",
+          "mean": 1.384371312429057,
+          "worlds": [
+            {
+              "world_id": "world-1",
+              "N": 3,
+              "k": 2,
+              "quality": 1.3993713124290572,
+              "penalty": 0.03,
+              "bonus": 0.015,
+              "score": 1.384371312429057
+            }
+          ]
+        },
+        {
+          "name": "revision-1-1",
+          "sha256": "fe8ab459cd2a86a8c24fd39f55a2df5d4ca9d08b9f4d14930d31c6feee6f5f4a",
+          "mean": 1.3993713124290572,
+          "worlds": [
+            {
+              "world_id": "world-1",
+              "N": 1,
+              "k": 1,
+              "quality": 1.3993713124290572,
+              "penalty": 0.01,
+              "bonus": 0.01,
+              "score": 1.3993713124290572
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cycle": 2,
+      "selected": "fe8ab459cd2a86a8c24fd39f55a2df5d4ca9d08b9f4d14930d31c6feee6f5f4a",
+      "candidates": [
+        {
+          "name": "revision-1-1",
+          "sha256": "fe8ab459cd2a86a8c24fd39f55a2df5d4ca9d08b9f4d14930d31c6feee6f5f4a",
+          "mean": 16.548429814094334,
+          "worlds": [
+            {
+              "world_id": "world-1",
+              "N": 1,
+              "k": 1,
+              "quality": 1.3993713124290572,
+              "penalty": 0.01,
+              "bonus": 0.01,
+              "score": 1.3993713124290572
+            },
+            {
+              "world_id": "world-2",
+              "N": 1,
+              "k": 1,
+              "quality": 31.69748831575961,
+              "penalty": 0.01,
+              "bonus": 0.01,
+              "score": 31.69748831575961
+            }
+          ]
+        },
+        {
+          "name": "revision-2-1",
+          "sha256": "2c91d31cf8751a08c290f7d2ff89bfb6e2e635e92725ce692df4e126c7cdcf23",
+          "mean": 16.548429814094334,
+          "worlds": [
+            {
+              "world_id": "world-1",
+              "N": 1,
+              "k": 1,
+              "quality": 1.3993713124290572,
+              "penalty": 0.01,
+              "bonus": 0.01,
+              "score": 1.3993713124290572
+            },
+            {
+              "world_id": "world-2",
+              "N": 1,
+              "k": 1,
+              "quality": 31.69748831575961,
+              "penalty": 0.01,
+              "bonus": 0.01,
+              "score": 31.69748831575961
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "agent_calls": {
+    "total": 9,
+    "discovery": 7,
+    "development": 2,
+    "succeeded": 9,
+    "candidate_errors": 0,
+    "infrastructure_errors": 0
+  },
+  "gpu_evaluations": {
+    "calls": 8,
+    "valid": 5,
+    "invalid": 3,
+    "infrastructure_errors": 0
+  },
+  "physical_attempts": 7,
+  "logical_attempts": {
+    "adaptive": 4,
+    "fixed": 6
+  },
+  "parallel_discovery_intervals": [
+    {
+      "world_id": "world-1",
+      "overlap_seconds": 333.324883
+    },
+    {
+      "world_id": "control-2",
+      "overlap_seconds": 249.385327
+    }
+  ],
+  "local_source_manifest_matches": true,
+  "independent_selected_replay_included": true,
+  "observations": [
+    "Phase 1 improvement is exactly 0.015 in the replay objective with unchanged root quality.",
+    "Phase 2 revisions tie: both stop after the invalid first child in world-1, while world-2 is fully revealed after its only child, before another decision can test the proposed continuation.",
+    "The retained policy always selects root once then stops; it does not adapt to later measured improvement.",
+    "The fixed control obtains a higher second-cycle best score using three attempts instead of one.",
+    "Developer prose contains incorrect arithmetic and claims about unrecorded continuations; actual replay scores are correct."
+  ]
+}

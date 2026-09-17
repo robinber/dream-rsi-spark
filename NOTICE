@@ -1,0 +1,23 @@
+Dream-RSI on DGX Spark
+Copyright (c) 2026 robinber
+
+This is an independent implementation of the method described in:
+Tong Zheng et al., "Dream-RSI: Recursive Self-Improvement through Evolving
+Worlds" (2026).
+Original repository: https://github.com/zhengkid/Dream-RSI
+Paper revision used: 4149ea9181ab1db80f85717ffda2c9f0f130e85b
+
+The project is not the official Dream-RSI implementation and is not affiliated
+with the paper's authors or their institutions. The paper, figures, logos,
+model weights, container images, and third-party documentation are not
+redistributed here. Their respective licenses and terms are not replaced by
+this project's MIT License.
+
+Qwen3.8-27B-FP8 is provided by the Qwen team. vLLM provides the serving runtime.
+NVIDIA provides DGX Spark, CUDA, and the referenced CUDA container image.
+Exact source links and revisions are listed in docs/REFERENCES.md.
+
+Implementation code and documentation were developed with AI coding assistance.
+The archived discovery kernels and policy revisions were produced by the
+recorded Qwen model; their narrative proposals are not endorsed as factual
+claims. Tests, measured results, and source reviews are identified separately.

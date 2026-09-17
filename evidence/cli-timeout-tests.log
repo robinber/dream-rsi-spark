@@ -1,0 +1,9 @@
+test_accepting_bad_candidates_fails_the_milestone (test_cli.BenchmarkReportTests.test_accepting_bad_candidates_fails_the_milestone) ... ok
+test_known_failures_must_be_rejected_for_the_expected_reason (test_cli.BenchmarkReportTests.test_known_failures_must_be_rejected_for_the_expected_reason) ... ok
+test_missing_compiler_cannot_pass_negative_tests (test_cli.BenchmarkReportTests.test_missing_compiler_cannot_pass_negative_tests) ... ok
+test_default_and_explicit_agent_timeouts_reach_the_model_adapter (test_cli.RunArgumentTests.test_default_and_explicit_agent_timeouts_reach_the_model_adapter) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.011s
+
+OK

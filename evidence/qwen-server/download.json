@@ -1,0 +1,18 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "-d",
+    "--name",
+    "dream-rsi-qwen-download",
+    "--mount",
+    "type=volume,source=dream-rsi-qwen-cache,target=/root/.cache/huggingface",
+    "--entrypoint",
+    "python3",
+    "vllm/vllm-openai@sha256:541e0e475418de6178b45c0d9ef420fb6be79bf43130a4d552cb668e425f4d27",
+    "-u",
+    "-c",
+    "from huggingface_hub import snapshot_download; print(snapshot_download(repo_id=\"Qwen/Qwen3.8-27B-FP8\",revision=\"017b9c7af6b5689d5dd426a76e0bc077eb5ca20a\",max_workers=8),flush=True)"
+  ],
+  "container_id": "5f1e5fc39776e9d3cb1ec32700fa29c77a58489cc9c04e0f04769fc79c942747"
+}

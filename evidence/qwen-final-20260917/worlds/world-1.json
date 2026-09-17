@@ -1,0 +1,139 @@
+{
+  "id": "world-1",
+  "nodes": [
+    {
+      "id": "root",
+      "parent": null,
+      "ordinal": 0,
+      "workspace": {
+        "candidate.cuh": "#pragma once\n#include <cuda_runtime.h>\n#include <cstddef>\n\n// Contract: enqueue sum(input[i] * input[i]) into output[0] on stream.\n// n may be zero. Input is read-only. The output need not be initialized.\n__global__ void dream_seed_reduce(const float* input, float* output, size_t n) {\n    __shared__ float partial[256];\n    float sum = 0.0f;\n    for (size_t i = threadIdx.x; i < n; i += blockDim.x) {\n        const float value = input[i];\n        sum += value * value;\n    }\n    partial[threadIdx.x] = sum;\n    __syncthreads();\n    for (unsigned stride = 128; stride; stride >>= 1) {\n        if (threadIdx.x < stride) partial[threadIdx.x] += partial[threadIdx.x + stride];\n        __syncthreads();\n    }\n    if (threadIdx.x == 0) output[0] = partial[0];\n}\n\ninline cudaError_t dream_launch(const float* input, float* output, size_t n,\n                               cudaStream_t stream) {\n    dream_seed_reduce<<<1, 256, 0, stream>>>(input, output, n);\n    return cudaGetLastError();\n}\n",
+        "proposal.md": "Initial single-block reference kernel."
+      },
+      "result": {
+        "diagnostics": "",
+        "metrics": {
+          "absolute_tolerance": 1e-06,
+          "architecture": "sm_121",
+          "backend": "cuda",
+          "compile_flags": [
+            "-O3",
+            "-std=c++17",
+            "-arch=sm_121"
+          ],
+          "compiler_path": "/usr/local/cuda/bin/nvcc",
+          "compiler_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:57:39_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0",
+          "correctness_cases": 60,
+          "device": {
+            "compute_capability": "12.1",
+            "driver_version": 13000,
+            "name": "NVIDIA GB10",
+            "runtime_version": 13000,
+            "sm_count": 48,
+            "total_memory_bytes": 130663165952
+          },
+          "elapsed_seconds": 2.1442968290066347,
+          "event_timing_scope": "supplied CUDA stream only; diagnostic, not scored",
+          "geometric_mean_ms": 0.7133711953515447,
+          "harness_sha256": "bcc225aa7fc723b978fc213c5799d5fb0bab8f1540447639a63a72bdebf69d37",
+          "input_seed": 2260139342041159782,
+          "relative_tolerance": 0.0005,
+          "remote": {
+            "host": "spark",
+            "image": "sha256:9dee1ceedf5f3641897a79f57f67d39888e267122f5fa67792dd6a9402f3203c"
+          },
+          "repeats": 10,
+          "schema_version": 2,
+          "score_units": "1/ms",
+          "source_sha256": "5283c9bfdb0bc51828e7b8b351f86fd9abc016aca90d7aaba1cd482597e32b7d",
+          "timing_clock": "std::chrono::steady_clock",
+          "timing_excludes": [
+            "harness allocation",
+            "input transfer",
+            "output reset",
+            "correctness validation"
+          ],
+          "timing_includes": [
+            "candidate host launch",
+            "CUDA-event recording",
+            "device synchronization"
+          ],
+          "timing_scope": "synchronized_host_launch_latency",
+          "timings": [
+            {
+              "event_max_ms": 0.0417280010879,
+              "event_median_ms": 0.0395999997854,
+              "event_min_ms": 0.0390079990029,
+              "max_ms": 0.047856,
+              "median_ms": 0.0441515,
+              "min_ms": 0.043536,
+              "n": 65537,
+              "samples": 10
+            },
+            {
+              "event_max_ms": 0.599839985371,
+              "event_median_ms": 0.589248001575,
+              "event_min_ms": 0.587296009064,
+              "max_ms": 0.605805,
+              "median_ms": 0.5940615,
+              "min_ms": 0.591934,
+              "n": 1048583,
+              "samples": 10
+            },
+            {
+              "event_max_ms": 13.8447036743,
+              "event_median_ms": 13.8347201347,
+              "event_min_ms": 13.8298883438,
+              "max_ms": 13.850755,
+              "median_ms": 13.8410755,
+              "min_ms": 13.836148,
+              "n": 8388609,
+              "samples": 10
+            }
+          ],
+          "warmups": 10
+        },
+        "score": 1.4017947549833527,
+        "valid": true
+      },
+      "generation": {},
+      "workspace_sha256": "01d2f7d3cc7451cf90737b7c22e819ba582fe59930b93ebf7f11a920a8b453f0"
+    },
+    {
+      "id": "n1",
+      "parent": "root",
+      "ordinal": 1,
+      "workspace": {
+        "candidate.cuh": "",
+        "proposal.md": ""
+      },
+      "result": {
+        "diagnostics": "Malformed Qwen candidate: generation did not finish normally (possibly token limit)",
+        "metrics": {},
+        "score": 0,
+        "valid": false
+      },
+      "generation": {
+        "actual_model": "Qwen/Qwen3.8-27B-FP8",
+        "elapsed_seconds": 1054.9912175000645,
+        "id": "8696a1e564dd415f80554bf0cb6b7eaf",
+        "requested_model": "Qwen/Qwen3.8-27B-FP8",
+        "role": "discovery",
+        "status": "candidate_error",
+        "usage": {
+          "completion_tokens": 8192,
+          "prompt_tokens": 6524,
+          "prompt_tokens_details": null,
+          "total_tokens": 14716
+        }
+      },
+      "workspace_sha256": "df81a4a99948d7593f659dee52a447c2a12ab24f82d64245587fcdecd2ac5799"
+    }
+  ],
+  "batches": [
+    [
+      "root"
+    ]
+  ],
+  "policy_sha256": "ba36db6a7df8e8691bb706cf6da3ce70418e307ef095b1d76a5d190b83509790",
+  "history_ids": []
+}

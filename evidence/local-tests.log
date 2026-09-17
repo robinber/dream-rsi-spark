@@ -1,0 +1,27 @@
+test_accepting_bad_candidates_fails_the_milestone (test_cli.BenchmarkReportTests.test_accepting_bad_candidates_fails_the_milestone) ... ok
+test_known_failures_must_be_rejected_for_the_expected_reason (test_cli.BenchmarkReportTests.test_known_failures_must_be_rejected_for_the_expected_reason) ... ok
+test_missing_compiler_cannot_pass_negative_tests (test_cli.BenchmarkReportTests.test_missing_compiler_cannot_pass_negative_tests) ... ok
+test_noop_wrong_answer_and_output_overwrite_are_rejected (test_gpu.CudaIntegrationTests.test_noop_wrong_answer_and_output_overwrite_are_rejected) ... skipped 'nvcc is unavailable; no GPU result is simulated'
+test_offstream_work_is_included_in_primary_launch_latency (test_gpu.CudaIntegrationTests.test_offstream_work_is_included_in_primary_launch_latency) ... skipped 'nvcc is unavailable; no GPU result is simulated'
+test_seed_and_parallel_variant_pass_real_cuda_harness (test_gpu.CudaIntegrationTests.test_seed_and_parallel_variant_pass_real_cuda_harness) ... skipped 'nvcc is unavailable; no GPU result is simulated'
+test_candidate_does_not_inherit_orchestrator_secrets (test_gpu.EvaluationLifecycleTests.test_candidate_does_not_inherit_orchestrator_secrets) ... ok
+test_compile_failure_nonzero_benchmark_and_timeout_remain_invalid (test_gpu.EvaluationLifecycleTests.test_compile_failure_nonzero_benchmark_and_timeout_remain_invalid) ... ok
+test_gpu_lock_times_out_instead_of_overlapping (test_gpu.EvaluationLifecycleTests.test_gpu_lock_times_out_instead_of_overlapping) ... ok
+test_missing_compiler_never_uses_cpu_fallback (test_gpu.EvaluationLifecycleTests.test_missing_compiler_never_uses_cpu_fallback) ... ok
+test_process_output_limit_rejects_noisy_candidate (test_gpu.EvaluationLifecycleTests.test_process_output_limit_rejects_noisy_candidate) ... ok
+test_process_timeout_reaps_child (test_gpu.EvaluationLifecycleTests.test_process_timeout_reaps_child) ... ok
+test_success_captures_hashes_compiler_flags_and_cleans_build_directory (test_gpu.EvaluationLifecycleTests.test_success_captures_hashes_compiler_flags_and_cleans_build_directory) ... ok
+test_variant_parameters_reject_invalid_launch_shapes (test_gpu.EvaluationLifecycleTests.test_variant_parameters_reject_invalid_launch_shapes) ... ok
+test_events_are_diagnostics_and_never_determine_score (test_gpu.ProtocolTests.test_events_are_diagnostics_and_never_determine_score) ... ok
+test_rejects_duplicate_keys_and_provenance_overwrite (test_gpu.ProtocolTests.test_rejects_duplicate_keys_and_provenance_overwrite) ... ok
+test_rejects_incomplete_or_extra_output (test_gpu.ProtocolTests.test_rejects_incomplete_or_extra_output) ... ok
+test_rejects_legacy_timing_scope_and_invalid_event_diagnostics (test_gpu.ProtocolTests.test_rejects_legacy_timing_scope_and_invalid_event_diagnostics) ... ok
+test_rejects_missing_checks_device_or_workload (test_gpu.ProtocolTests.test_rejects_missing_checks_device_or_workload) ... ok
+test_rejects_nonfinite_zero_negative_boolean_and_huge_timing (test_gpu.ProtocolTests.test_rejects_nonfinite_zero_negative_boolean_and_huge_timing) ... ok
+test_rejects_oversized_and_excessively_nested_json (test_gpu.ProtocolTests.test_rejects_oversized_and_excessively_nested_json) ... ok
+test_score_is_reciprocal_geometric_mean_milliseconds (test_gpu.ProtocolTests.test_score_is_reciprocal_geometric_mean_milliseconds) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.195s
+
+OK (skipped=3)

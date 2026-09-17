@@ -1,0 +1,10 @@
+{
+  "timestamp_utc": "2026-09-17T07:47:59.106556+00:00",
+  "action": "Stopped dedicated dream-rsi-qwen server after first complete response; next batch had already begun.",
+  "reason": "First discovery used all 8192 output tokens as reasoning, returned no content, finish_reason=length after1051.2575904169353seconds. New independent run will use fixed low reasoning effort.",
+  "original_model": "Qwen/Qwen3.8-27B-FP8",
+  "original_reasoning_effort": "medium",
+  "original_archive_preserved": true,
+  "next_batch_effect": "Two subsequent discovery requests received server HTTP500. No completed online world or offline phase.",
+  "no_pilot_speedup_claim": true
+}

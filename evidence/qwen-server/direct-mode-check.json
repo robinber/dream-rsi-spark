@@ -1,0 +1,10 @@
+{
+  "scope": "Render/tokenize only, no model inference.",
+  "enable_thinking": false,
+  "reasoning_effort_field": "low; inactive in template because thinking is disabled",
+  "decoded": {
+    "prefix": "<|im_start|>system\nYou are the fixed discovery agent in a Dream-RSI CUDA experiment.\nReturn exactly one JSON object with two nonempty strings: source and proposal.\nsource is the COMPLETE candidate.cuh file, not a patch. proposal is proposal.md:\nexplain the mechanism, measured historical evidence, specific change, novelty,\nexpected benefit and",
+    "suffix": "\": 2}, \"parent_id\": \"root\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+  },
+  "render_request_id": "chatcmpl-9144ac31d30aaf04"
+}

@@ -1,0 +1,10 @@
+{
+  "Id": "sha256:13ea1736637f9e6b51299222e1355b8ef399bbe4954fd3867073203896af71e3",
+  "RepoTags": [
+    "dream-rsi-spark:publication"
+  ],
+  "RepoDigests": [],
+  "Architecture": "arm64",
+  "Os": "linux",
+  "Created": "2026-09-17T13:24:36.914701054+02:00"
+}

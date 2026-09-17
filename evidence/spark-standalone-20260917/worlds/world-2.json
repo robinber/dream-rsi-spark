@@ -1,0 +1,221 @@
+{
+  "id": "world-2",
+  "nodes": [
+    {
+      "id": "root",
+      "parent": null,
+      "ordinal": 0,
+      "workspace": {
+        "candidate.cuh": "#pragma once\n#include <cuda_runtime.h>\n#include <cstddef>\n\n// Contract: enqueue sum(input[i] * input[i]) into output[0] on stream.\n// n may be zero. Input is read-only. The output need not be initialized.\n__global__ void dream_seed_reduce(const float* input, float* output, size_t n) {\n    __shared__ float partial[256];\n    float sum = 0.0f;\n    for (size_t i = threadIdx.x; i < n; i += blockDim.x) {\n        const float value = input[i];\n        sum += value * value;\n    }\n    partial[threadIdx.x] = sum;\n    __syncthreads();\n    for (unsigned stride = 128; stride; stride >>= 1) {\n        if (threadIdx.x < stride) partial[threadIdx.x] += partial[threadIdx.x + stride];\n        __syncthreads();\n    }\n    if (threadIdx.x == 0) output[0] = partial[0];\n}\n\ninline cudaError_t dream_launch(const float* input, float* output, size_t n,\n                               cudaStream_t stream) {\n    dream_seed_reduce<<<1, 256, 0, stream>>>(input, output, n);\n    return cudaGetLastError();\n}\n",
+        "proposal.md": "Initial single-block reference kernel."
+      },
+      "result": {
+        "diagnostics": "",
+        "metrics": {
+          "absolute_tolerance": 1e-06,
+          "architecture": "sm_121",
+          "backend": "cuda",
+          "compile_flags": [
+            "-O3",
+            "-std=c++17",
+            "-arch=sm_121"
+          ],
+          "compiler_path": "/usr/local/cuda/bin/nvcc",
+          "compiler_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:57:39_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0",
+          "correctness_cases": 60,
+          "device": {
+            "compute_capability": "12.1",
+            "driver_version": 13000,
+            "name": "NVIDIA GB10",
+            "runtime_version": 13000,
+            "sm_count": 48,
+            "total_memory_bytes": 130663165952
+          },
+          "elapsed_seconds": 2.230593660962768,
+          "event_timing_scope": "supplied CUDA stream only; diagnostic, not scored",
+          "geometric_mean_ms": 0.7146066173560323,
+          "harness_sha256": "bcc225aa7fc723b978fc213c5799d5fb0bab8f1540447639a63a72bdebf69d37",
+          "input_seed": 9194065800533067964,
+          "relative_tolerance": 0.0005,
+          "remote": {
+            "host": "local",
+            "image": "sha256:7b4d640e9181b6984a8e416d1f3fa4cf36ad0132b53de67fbb5650dd519d4f4b"
+          },
+          "repeats": 10,
+          "schema_version": 2,
+          "score_units": "1/ms",
+          "source_sha256": "5283c9bfdb0bc51828e7b8b351f86fd9abc016aca90d7aaba1cd482597e32b7d",
+          "timing_clock": "std::chrono::steady_clock",
+          "timing_excludes": [
+            "harness allocation",
+            "input transfer",
+            "output reset",
+            "correctness validation"
+          ],
+          "timing_includes": [
+            "candidate host launch",
+            "CUDA-event recording",
+            "device synchronization"
+          ],
+          "timing_scope": "synchronized_host_launch_latency",
+          "timings": [
+            {
+              "event_max_ms": 0.0417600013316,
+              "event_median_ms": 0.0398080013692,
+              "event_min_ms": 0.0392640009522,
+              "max_ms": 0.047886,
+              "median_ms": 0.0444225,
+              "min_ms": 0.044014,
+              "n": 65537,
+              "samples": 10
+            },
+            {
+              "event_max_ms": 0.596063971519,
+              "event_median_ms": 0.589087992907,
+              "event_min_ms": 0.588352024555,
+              "max_ms": 0.601501,
+              "median_ms": 0.593717,
+              "min_ms": 0.593116,
+              "n": 1048583,
+              "samples": 10
+            },
+            {
+              "event_max_ms": 13.8400640488,
+              "event_median_ms": 13.8302879333,
+              "event_min_ms": 13.8203201294,
+              "max_ms": 13.845729,
+              "median_ms": 13.836257,
+              "min_ms": 13.825985,
+              "n": 8388609,
+              "samples": 10
+            }
+          ],
+          "warmups": 10
+        },
+        "score": 1.3993713124290572,
+        "valid": true
+      },
+      "generation": {},
+      "workspace_sha256": "01d2f7d3cc7451cf90737b7c22e819ba582fe59930b93ebf7f11a920a8b453f0"
+    },
+    {
+      "id": "n1",
+      "parent": "root",
+      "ordinal": 1,
+      "workspace": {
+        "candidate.cuh": "#pragma once\n#include <cuda_runtime.h>\n#include <cstddef>\n\nnamespace {\n\nconstexpr int MAX_BLOCKS = 128;\nconstexpr int THREADS = 256;\n\n__global__ void stage1_kernel(const float* __restrict__ input, float* __restrict__ partials, size_t n) {\n    __shared__ float sdata[THREADS];\n    float sum = 0.0f;\n    \n    size_t tid = threadIdx.x;\n    size_t gid = blockIdx.x * blockDim.x + threadIdx.x;\n    size_t stride = gridDim.x * blockDim.x;\n    \n    for (size_t i = gid; i < n; i += stride) {\n        float v = input[i];\n        sum += v * v;\n    }\n    \n    sdata[tid] = sum;\n    __syncthreads();\n    \n    for (unsigned int s = THREADS / 2; s > 0; s >>= 1) {\n        if (tid < s) {\n            sdata[tid] += sdata[tid + s];\n        }\n        __syncthreads();\n    }\n    \n    if (tid == 0) {\n        partials[blockIdx.x] = sdata[0];\n    }\n}\n\n__global__ void stage2_kernel(const float* __restrict__ partials, float* __restrict__ output, int num_partials) {\n    __shared__ float sdata[THREADS];\n    float sum = 0.0f;\n    \n    size_t tid = threadIdx.x;\n    \n    // Load partials. Note: num_partials is always a multiple of 1, but may be less than THREADS.\n    // We ensure that threads beyond num_partials contribute 0.\n    if (tid < num_partials) {\n        sum = partials[tid];\n    }\n    \n    sdata[tid] = sum;\n    __syncthreads();\n    \n    for (unsigned int s = THREADS / 2; s > 0; s >>= 1) {\n        if (tid < s) {\n            sdata[tid] += sdata[tid + s];\n        }\n        __syncthreads();\n    }\n    \n    if (tid == 0) {\n        output[0] = sdata[0];\n    }\n}\n\nfloat* get_partial_buffer() {\n    static float* d_partials = nullptr;\n    if (!d_partials) {\n        cudaMalloc(&d_partials, MAX_BLOCKS * sizeof(float));\n    }\n    return d_partials;\n}\n\n} // namespace\n\ninline cudaError_t dream_launch(const float* input, float* output, size_t n, cudaStream_t stream) {\n    if (n == 0) {\n        // For n=0, the sum is 0. We need to write 0 to output.\n        // We can launch a small kernel to do this, or handle it in stage1/2.\n        // Stage1 with 1 block, 1 thread? No, stage1 writes to partials[blockIdx.x].\n        // If we launch stage1 with 1 block, it writes partials[0]=0.\n        // Then stage2 reads partials[0] and writes to output.\n        // This works.\n        // However, to minimize latency for n=0, we could potentially use a simpler path.\n        // But reusing the same kernels is safer and the latency for n=0 is likely negligible compared to large n.\n        // Let's just use the general path with max_blocks=1 for n=0? Or just the general path.\n        // The general path calculates num_blocks. For n=0, num_blocks should be at least 1 to write the zero.\n        // If we launch with 1 block, it works.\n    }\n\n    int num_blocks = (n + THREADS - 1) / THREADS;\n    if (num_blocks > MAX_BLOCKS) num_blocks = MAX_BLOCKS;\n    if (num_blocks < 1) num_blocks = 1;\n\n    float* d_partials = get_partial_buffer();\n    if (!d_partials) return cudaGetLastError();\n\n    stage1_kernel<<<num_blocks, THREADS, 0, stream>>>(input, d_partials, n);\n    cudaError_t err = cudaGetLastError();\n    if (err != cudaSuccess) return err;\n\n    stage2_kernel<<<1, THREADS, 0, stream>>>(d_partials, output, num_blocks);\n    err = cudaGetLastError();\n    if (err != cudaSuccess) return err;\n\n    return cudaSuccess;\n}\n",
+        "proposal.md": "## Mechanism\nThe root implementation uses a single CUDA block (1×256 threads), which limits parallelism to one SM. For large `n` (e.g., 8,388,609), this results in high latency (13.8 ms) because 256 threads process millions of elements in a strided loop. A two-stage reduction distributes the input across many blocks (Stage 1) to utilize all 48 SMs, then reduces the partial sums in a second kernel (Stage 2). This reduces GPU execution time significantly for large inputs. Since the score is based on the geometric mean of latencies, and the large `n` case dominates the penalty, improving its latency is critical. To avoid the pitfalls of previous attempts (n1, n2, n3) which failed due to incorrect handling of the "
+      },
+      "result": {
+        "diagnostics": "",
+        "metrics": {
+          "absolute_tolerance": 1e-06,
+          "architecture": "sm_121",
+          "backend": "cuda",
+          "compile_flags": [
+            "-O3",
+            "-std=c++17",
+            "-arch=sm_121"
+          ],
+          "compiler_path": "/usr/local/cuda/bin/nvcc",
+          "compiler_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:57:39_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0",
+          "correctness_cases": 60,
+          "device": {
+            "compute_capability": "12.1",
+            "driver_version": 13000,
+            "name": "NVIDIA GB10",
+            "runtime_version": 13000,
+            "sm_count": 48,
+            "total_memory_bytes": 130663165952
+          },
+          "elapsed_seconds": 1.8613079310161993,
+          "event_timing_scope": "supplied CUDA stream only; diagnostic, not scored",
+          "geometric_mean_ms": 0.03154824098484838,
+          "harness_sha256": "bcc225aa7fc723b978fc213c5799d5fb0bab8f1540447639a63a72bdebf69d37",
+          "input_seed": 3354663217876814958,
+          "relative_tolerance": 0.0005,
+          "remote": {
+            "host": "local",
+            "image": "sha256:7b4d640e9181b6984a8e416d1f3fa4cf36ad0132b53de67fbb5650dd519d4f4b"
+          },
+          "repeats": 10,
+          "schema_version": 2,
+          "score_units": "1/ms",
+          "source_sha256": "28a500e37e0cf643eeb292613411516b4a26c9f60ec85136a418b13522e47fd6",
+          "timing_clock": "std::chrono::steady_clock",
+          "timing_excludes": [
+            "harness allocation",
+            "input transfer",
+            "output reset",
+            "correctness validation"
+          ],
+          "timing_includes": [
+            "candidate host launch",
+            "CUDA-event recording",
+            "device synchronization"
+          ],
+          "timing_scope": "synchronized_host_launch_latency",
+          "timings": [
+            {
+              "event_max_ms": 0.00751999998465,
+              "event_median_ms": 0.00643199984916,
+              "event_min_ms": 0.00528000015765,
+              "max_ms": 0.013472,
+              "median_ms": 0.011176,
+              "min_ms": 0.009872,
+              "n": 65537,
+              "samples": 10
+            },
+            {
+              "event_max_ms": 0.0174720007926,
+              "event_median_ms": 0.0117920003831,
+              "event_min_ms": 0.011327999644,
+              "max_ms": 0.022784,
+              "median_ms": 0.016376,
+              "min_ms": 0.016048,
+              "n": 1048583,
+              "samples": 10
+            },
+            {
+              "event_max_ms": 0.172031998634,
+              "event_median_ms": 0.165232002735,
+              "event_min_ms": 0.161696001887,
+              "max_ms": 0.178095,
+              "median_ms": 0.171566,
+              "min_ms": 0.167583,
+              "n": 8388609,
+              "samples": 10
+            }
+          ],
+          "warmups": 10
+        },
+        "score": 31.69748831575961,
+        "valid": true
+      },
+      "generation": {
+        "actual_model": "Qwen/Qwen3.8-27B-FP8",
+        "elapsed_seconds": 174.96729162998963,
+        "id": "a7c4199d2ecd4d369ccf8cfe1e84deec",
+        "requested_model": "Qwen/Qwen3.8-27B-FP8",
+        "role": "discovery",
+        "status": "succeeded",
+        "usage": {
+          "completion_tokens": 1264,
+          "prompt_tokens": 17397,
+          "prompt_tokens_details": null,
+          "total_tokens": 18661
+        }
+      },
+      "workspace_sha256": "307cd54f4031451461c892af592eed4aa456d5441d8a7fa4140c857113245db3"
+    }
+  ],
+  "batches": [
+    [
+      "root"
+    ]
+  ],
+  "policy_sha256": "fe8ab459cd2a86a8c24fd39f55a2df5d4ca9d08b9f4d14930d31c6feee6f5f4a",
+  "history_ids": [
+    "world-1"
+  ]
+}

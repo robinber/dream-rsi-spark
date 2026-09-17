@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "Please cite the original Dream-RSI paper for the method, and this repository for this independent Spark implementation."
+type: software
+title: "Dream-RSI on DGX Spark: an independent section-3 implementation"
+version: 0.2.0
+date-released: 2026-09-17
+license: MIT
+repository-code: "https://github.com/robinber/dream-rsi-spark"
+url: "https://github.com/robinber/dream-rsi-spark"
+authors:
+  - name: "robinber"
+preferred-citation:
+  type: article
+  title: "Dream-RSI: Recursive Self-Improvement through Evolving Worlds"
+  year: 2026
+  journal: "Preprint"
+  url: "https://github.com/zhengkid/Dream-RSI/blob/4149ea9181ab1db80f85717ffda2c9f0f130e85b/papers/Dream-RSI.pdf"
+  authors:
+    - family-names: Zheng
+      given-names: Tong
+    - family-names: Wu
+      given-names: Xidong
+    - family-names: Zhang
+      given-names: Zheng
+    - family-names: He
+      given-names: Zhankui
+    - family-names: Zhang
+      given-names: Chaoyi
+    - family-names: Coleman
+      given-names: Benjamin
+    - family-names: Wei
+      given-names: Ruoqiao
+    - family-names: Bai
+      given-names: Di
+    - family-names: Liu
+      given-names: Haolin
+    - family-names: Liu
+      given-names: Rui
+    - family-names: Wang
+      given-names: Xue
+    - family-names: Zhuan
+      given-names: Yue
+    - family-names: Kang
+      given-names: Wang-Cheng
+    - family-names: Xiang
+      given-names: Renkai
+    - family-names: Huang
+      given-names: Heng
+    - family-names: Cheng
+      given-names: Xinwu
+    - family-names: Guo
+      given-names: Yunsong

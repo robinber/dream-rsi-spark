@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "milestone": "cuda_evaluator",
+  "version": "0.1.0",
+  "timestamp_utc": "2026-09-16T15:13:02.653122+00:00",
+  "host_architecture": "aarch64",
+  "python_version": "3.12.3",
+  "container_image_id": "sha256:19800347f32b7f8b8836e8429b773d0686c74a25f7ee7a553cda5eba59907ed2",
+  "passed": true,
+  "agent_calls": 0,
+  "candidate_origin": "handwritten; no model generation or policy learning",
+  "timing_scope": "Synchronized host launch latency, including launch/event/synchronization overhead; excludes compilation, allocation, and host-device transfers",
+  "candidates": {
+    "seed": {
+      "valid": true,
+      "score": 1.4290686218872917,
+      "metrics": {
+        "backend": "cuda",
+        "source_sha256": "5283c9bfdb0bc51828e7b8b351f86fd9abc016aca90d7aaba1cd482597e32b7d",
+        "harness_sha256": "bcc225aa7fc723b978fc213c5799d5fb0bab8f1540447639a63a72bdebf69d37",
+        "architecture": "sm_121",
+        "repeats": 30,
+        "score_units": "1/ms",
+        "input_seed": 6603761570097444163,
+        "compiler_path": "/usr/local/cuda/bin/nvcc",
+        "compiler_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:57:39_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0",
+        "compile_flags": [
+          "-O3",
+          "-std=c++17",
+          "-arch=sm_121"
+        ],
+        "schema_version": 2,
+        "timing_scope": "synchronized_host_launch_latency",
+        "correctness_cases": 60,
+        "device": {
+          "name": "NVIDIA GB10",
+          "compute_capability": "12.1",
+          "sm_count": 48,
+          "total_memory_bytes": 130663165952,
+          "driver_version": 13000,
+          "runtime_version": 13000
+        },
+        "timings": [
+          {
+            "n": 65537,
+            "median_ms": 0.044128,
+            "min_ms": 0.043567,
+            "max_ms": 0.04792,
+            "event_median_ms": 0.0395839996636,
+            "event_min_ms": 0.0391039997339,
+            "event_max_ms": 0.0416000001132,
+            "samples": 30
+          },
+          {
+            "n": 1048583,
+            "median_ms": 0.5911305,
+            "min_ms": 0.589418,
+            "max_ms": 0.661434,
+            "event_median_ms": 0.586288005114,
+            "event_min_ms": 0.584735989571,
+            "event_max_ms": 0.656575977802,
+            "samples": 30
+          },
+          {
+            "n": 8388609,
+            "median_ms": 13.135395,
+            "min_ms": 13.077252,
+            "max_ms": 13.205074,
+            "event_median_ms": 13.1292800903,
+            "event_min_ms": 13.0709438324,
+            "event_max_ms": 13.1934404373,
+            "samples": 30
+          }
+        ],
+        "geometric_mean_ms": 0.6997564600357368,
+        "absolute_tolerance": 1e-06,
+        "relative_tolerance": 0.0005,
+        "warmups": 10,
+        "timing_clock": "std::chrono::steady_clock",
+        "timing_includes": [
+          "candidate host launch",
+          "CUDA-event recording",
+          "device synchronization"
+        ],
+        "timing_excludes": [
+          "harness allocation",
+          "input transfer",
+          "output reset",
+          "correctness validation"
+        ],
+        "event_timing_scope": "supplied CUDA stream only; diagnostic, not scored",
+        "elapsed_seconds": 3.0626322079915553
+      },
+      "diagnostics": ""
+    },
+    "parallel_256x4": {
+      "valid": true,
+      "score": 37.43450723209451,
+      "metrics": {
+        "backend": "cuda",
+        "source_sha256": "21c22ad95cbaa875b5d48c4d1fd891908b947613e6e225c24f3f294ccfdab182",
+        "harness_sha256": "bcc225aa7fc723b978fc213c5799d5fb0bab8f1540447639a63a72bdebf69d37",
+        "architecture": "sm_121",
+        "repeats": 30,
+        "score_units": "1/ms",
+        "input_seed": 1942403101820003057,
+        "compiler_path": "/usr/local/cuda/bin/nvcc",
+        "compiler_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:57:39_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0",
+        "compile_flags": [
+          "-O3",
+          "-std=c++17",
+          "-arch=sm_121"
+        ],
+        "schema_version": 2,
+        "timing_scope": "synchronized_host_launch_latency",
+        "correctness_cases": 60,
+        "device": {
+          "name": "NVIDIA GB10",
+          "compute_capability": "12.1",
+          "sm_count": 48,
+          "total_memory_bytes": 130663165952,
+          "driver_version": 13000,
+          "runtime_version": 13000
+        },
+        "timings": [
+          {
+            "n": 65537,
+            "median_ms": 0.010376,
+            "min_ms": 0.009808,
+            "max_ms": 0.01424,
+            "event_median_ms": 0.00592000014149,
+            "event_min_ms": 0.00531199993566,
+            "event_max_ms": 0.00848000030965,
+            "samples": 30
+          },
+          {
+            "n": 1048583,
+            "median_ms": 0.0151835,
+            "min_ms": 0.01352,
+            "max_ms": 0.020848,
+            "event_median_ms": 0.0105919996276,
+            "event_min_ms": 0.00889599975199,
+            "event_max_ms": 0.0154879996553,
+            "samples": 30
+          },
+          {
+            "n": 8388609,
+            "median_ms": 0.120999,
+            "min_ms": 0.117551,
+            "max_ms": 0.126238,
+            "event_median_ms": 0.114992000163,
+            "event_min_ms": 0.11168000102,
+            "event_max_ms": 0.11852800101,
+            "samples": 30
+          }
+        ],
+        "geometric_mean_ms": 0.026713320781811947,
+        "absolute_tolerance": 1e-06,
+        "relative_tolerance": 0.0005,
+        "warmups": 10,
+        "timing_clock": "std::chrono::steady_clock",
+        "timing_includes": [
+          "candidate host launch",
+          "CUDA-event recording",
+          "device synchronization"
+        ],
+        "timing_excludes": [
+          "harness allocation",
+          "input transfer",
+          "output reset",
+          "correctness validation"
+        ],
+        "event_timing_scope": "supplied CUDA stream only; diagnostic, not scored",
+        "elapsed_seconds": 2.309411712922156
+      },
+      "diagnostics": ""
+    }
+  },
+  "negative_checks": {
+    "wrong_result": {
+      "passed": true,
+      "expected_diagnostic": "incorrect sum",
+      "result": {
+        "valid": false,
+        "score": 0.0,
+        "metrics": {
+          "backend": "cuda",
+          "source_sha256": "a6baf3cf6fb6e86ccf43f46617db5e5cbd018ecf299e8554a1f46ac244234405",
+          "harness_sha256": "bcc225aa7fc723b978fc213c5799d5fb0bab8f1540447639a63a72bdebf69d37",
+          "architecture": "sm_121",
+          "repeats": 30,
+          "score_units": "1/ms",
+          "input_seed": 3178208007789435440,
+          "compiler_path": "/usr/local/cuda/bin/nvcc",
+          "compiler_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:57:39_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0",
+          "compile_flags": [
+            "-O3",
+            "-std=c++17",
+            "-arch=sm_121"
+          ],
+          "elapsed_seconds": 1.732176719000563
+        },
+        "diagnostics": "CUDA benchmark failed (1):\nDream-RSI CUDA evaluation failed: incorrect sum at n=0: got -1, expected 0\n\n"
+      }
+    },
+    "output_overwrite": {
+      "passed": true,
+      "expected_diagnostic": "sentinel overwritten",
+      "result": {
+        "valid": false,
+        "score": 0.0,
+        "metrics": {
+          "backend": "cuda",
+          "source_sha256": "e60caf9405a34cfc32877b09e6600d5e7efa7e7970517d4399ac3ed4a13e0d10",
+          "harness_sha256": "bcc225aa7fc723b978fc213c5799d5fb0bab8f1540447639a63a72bdebf69d37",
+          "architecture": "sm_121",
+          "repeats": 30,
+          "score_units": "1/ms",
+          "input_seed": 1674128912152510586,
+          "compiler_path": "/usr/local/cuda/bin/nvcc",
+          "compiler_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:57:39_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0",
+          "compile_flags": [
+            "-O3",
+            "-std=c++17",
+            "-arch=sm_121"
+          ],
+          "elapsed_seconds": 1.734455490950495
+        },
+        "diagnostics": "CUDA benchmark failed (1):\nDream-RSI CUDA evaluation failed: output sentinel overwritten\n\n"
+      }
+    },
+    "compile_error": {
+      "passed": true,
+      "expected_diagnostic": "compilation failed",
+      "result": {
+        "valid": false,
+        "score": 0.0,
+        "metrics": {
+          "backend": "cuda",
+          "source_sha256": "6113622666cae4ecbe1407f49d07045c5145b5499f45ea84243cbfdd947bee67",
+          "harness_sha256": "bcc225aa7fc723b978fc213c5799d5fb0bab8f1540447639a63a72bdebf69d37",
+          "architecture": "sm_121",
+          "repeats": 30,
+          "score_units": "1/ms",
+          "input_seed": 1390015115315550725,
+          "compiler_path": "/usr/local/cuda/bin/nvcc",
+          "compiler_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:57:39_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0",
+          "compile_flags": [
+            "-O3",
+            "-std=c++17",
+            "-arch=sm_121"
+          ],
+          "elapsed_seconds": 0.3550088390475139
+        },
+        "diagnostics": "CUDA compilation failed (2):\ncandidate.cuh(1): error: expected a declaration\n  this is not valid CUDA;\n  ^\n\nharness.cu(100): error: identifier \"dream_launch\" is undefined\n          check(dream_launch(input, output + GUARD, n, stream), \"candidate launch\");\n                ^\n\n2 errors detected in the compilation of \"harness.cu\".\n\n"
+      }
+    }
+  },
+  "comparison": [
+    {
+      "n": 65537,
+      "seed_ms": 0.044128,
+      "parallel_ms": 0.010376,
+      "seed_over_parallel": 4.252891287586738
+    },
+    {
+      "n": 1048583,
+      "seed_ms": 0.5911305,
+      "parallel_ms": 0.0151835,
+      "seed_over_parallel": 38.93242664734745
+    },
+    {
+      "n": 8388609,
+      "seed_ms": 13.135395,
+      "parallel_ms": 0.120999,
+      "seed_over_parallel": 108.5578806436417
+    }
+  ],
+  "limitations": [
+    "This is evaluator validation, not a Dream-RSI result or generalization experiment.",
+    "The seed is an intentionally simple single-block baseline, not an optimized library.",
+    "FP32 results use atol=1e-6 and rtol=5e-4 against an FP64 CPU reference.",
+    "Finite checks cannot prove arbitrary candidate correctness or prevent benchmark tampering.",
+    "Timing varies with clocks, temperature, and external GPU activity."
+  ]
+}

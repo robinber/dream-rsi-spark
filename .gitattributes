@@ -1,0 +1,3 @@
+# Preserve verbatim experimental artifacts, including their original whitespace.
+evidence/** -whitespace
+results/** -whitespace

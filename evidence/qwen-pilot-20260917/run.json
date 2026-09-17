@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "started_utc": "2026-09-17T07:28:56.573815+00:00",
+  "paper_commit": "4149ea9181ab1db80f85717ffda2c9f0f130e85b",
+  "method": "section 3, equation (1)",
+  "config": {
+    "workers": 2,
+    "online_rounds": 2,
+    "replay_rounds": 2,
+    "versions": 2,
+    "beta1": 0.01,
+    "beta2": 0.01,
+    "policy_timeout": 30
+  },
+  "cycles": 2,
+  "fixed_baseline": true,
+  "history_ids": [],
+  "agent": {
+    "adapter": "local-qwen-chat-completions",
+    "endpoint": "http://127.0.0.1:18000/v1/chat/completions",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "timeout": 1800.0,
+    "max_tokens": 8192,
+    "temperature": 1.0,
+    "expected_model_revision": "017b9c7af6b5689d5dd426a76e0bc077eb5ca20a",
+    "checkpoint_bytes_attested_by_api": false,
+    "generation": {
+      "top_p": 0.95,
+      "top_k": 20,
+      "reasoning_effort": "medium",
+      "enable_thinking": true,
+      "preserve_thinking": false
+    },
+    "harness_sha256": "bcc225aa7fc723b978fc213c5799d5fb0bab8f1540447639a63a72bdebf69d37",
+    "prompt_sha256": {
+      "discovery": "98edbb2f4aec0568b4fedbfe1f8e1348d1d39ae1e89aed795cc147414c45113e",
+      "development": "4feafb540a0c39fc75657308e0a1f5406766398a3b9d17f251811d48b4353f65"
+    }
+  },
+  "source_sha256": {
+    "__init__.py": "667d4a15b970b851e20d17510224670c14646cfb6d5a1e388ca6b9cc6da8bf41",
+    "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "agents.py": "77687ee3e3bfd568cc8c37c8c659afa1ef8078251477c9cc012a99b52da17cba",
+    "cli.py": "54f0179ce2ef4f001e5b3cf93413df6fdc84cfd130ba372bbfaef1b4a622cd9c",
+    "core.py": "1596d60077fdef870304aa21fb8a93953dd74591c931da834585de6edfd6ea6a",
+    "gpu.py": "155b29bd654ee3b3cf6bf263680f5f0bdfe240177275120c11a315d3b0112404",
+    "kernels/harness.cu": "bcc225aa7fc723b978fc213c5799d5fb0bab8f1540447639a63a72bdebf69d37",
+    "kernels/seed.cuh": "5283c9bfdb0bc51828e7b8b351f86fd9abc016aca90d7aaba1cd482597e32b7d",
+    "kernels/variant.cuh.in": "34aa4336d8c264e768ccc15e8d45100c952380a4e11cc4d61a50f86e349fb936",
+    "policy.py": "8efa2e254d7332cb2358eba5759d0666929f9eb78797fdeee1104a4927f864e6",
+    "remote.py": "c6e448b0676a19f32e6a9f0b2c030a892aef6622d2d898c8b1f41a6520a544b3",
+    "remote_worker.py": "2ac1b256ee70a55247236fb592fd67b0ea32187aed5da29f58a7e42301351700",
+    "run.py": "84b3d3912041aec081e21b38e37846364fe6c05ac1f92e6273dcbc22585ac3df"
+  },
+  "runtime": {
+    "image": "sha256:df6b47dd89430cef2af4e3f3101db7c396625c0ab9a1d756fb85ecf635b885a1",
+    "host": "spark",
+    "evaluator": {
+      "nvcc": "nvcc",
+      "arch": "sm_121",
+      "repeats": 10,
+      "timeout": 120
+    }
+  },
+  "score": "reciprocal geometric mean of median synchronized host launch milliseconds",
+  "baseline_first_world": "shared with adaptive; charged logically to both, executed once",
+  "timing_schedule": "all batch generations finish before any batch GPU evaluation",
+  "error": "RuntimeError: Qwen infrastructure failure; see /workspace/dream-rsi Qwen HTTP 500; response retained in /workspace/dream-rsi",
+  "completed_online_worlds": 0,
+  "completed_phases": 0,
+  "agent_calls": {
+    "total": 3,
+    "discovery": 3,
+    "development": 0,
+    "succeeded": 0,
+    "candidate_errors": 1,
+    "infrastructure_errors": 2
+  },
+  "gpu_evaluations": {
+    "calls": 1,
+    "valid": 1,
+    "invalid": 0,
+    "infrastructure_errors": 0
+  },
+  "logical_attempts": {
+    "adaptive": 0,
+    "fixed": 0
+  }
+}

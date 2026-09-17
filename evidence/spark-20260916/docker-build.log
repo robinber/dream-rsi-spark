@@ -1,0 +1,216 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 823B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for nvcr.io/nvidia/cuda:13.0.1-devel-ubuntu24.04@sha256:7d2f6a8c2071d911524f95061a0db363e24d27aa51ec831fcccf9e76eb72bc92
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 100B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM nvcr.io/nvidia/cuda:13.0.1-devel-ubuntu24.04@sha256:7d2f6a8c2071d911524f95061a0db363e24d27aa51ec831fcccf9e76eb72bc92
+#4 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 59.83kB done
+#5 DONE 0.0s
+
+#6 [2/4] RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 ca-certificates     && rm -rf /var/lib/apt/lists/*     && useradd --uid 10001 --create-home dream     && mkdir /data && chown dream:dream /data
+#6 0.212 Get:1 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa  InRelease [1576 B]
+#6 0.333 Get:2 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa  Packages [1702 kB]
+#6 0.348 Get:3 http://ports.ubuntu.com/ubuntu-ports noble InRelease [256 kB]
+#6 0.929 Get:4 http://ports.ubuntu.com/ubuntu-ports noble-updates InRelease [126 kB]
+#6 1.060 Get:5 http://ports.ubuntu.com/ubuntu-ports noble-backports InRelease [126 kB]
+#6 1.190 Get:6 http://ports.ubuntu.com/ubuntu-ports noble-security InRelease [126 kB]
+#6 1.336 Get:7 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 Packages [1776 kB]
+#6 1.781 Get:8 http://ports.ubuntu.com/ubuntu-ports noble/restricted arm64 Packages [113 kB]
+#6 1.789 Get:9 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 Packages [19.0 MB]
+#6 3.294 Get:10 http://ports.ubuntu.com/ubuntu-ports noble/multiverse arm64 Packages [274 kB]
+#6 3.308 Get:11 http://ports.ubuntu.com/ubuntu-ports noble-updates/restricted arm64 Packages [2858 kB]
+#6 3.554 Get:12 http://ports.ubuntu.com/ubuntu-ports noble-updates/multiverse arm64 Packages [94.8 kB]
+#6 3.560 Get:13 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 Packages [2194 kB]
+#6 3.733 Get:14 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 Packages [1630 kB]
+#6 3.854 Get:15 http://ports.ubuntu.com/ubuntu-ports noble-backports/main arm64 Packages [48.9 kB]
+#6 3.856 Get:16 http://ports.ubuntu.com/ubuntu-ports noble-backports/multiverse arm64 Packages [671 B]
+#6 3.856 Get:17 http://ports.ubuntu.com/ubuntu-ports noble-backports/universe arm64 Packages [36.3 kB]
+#6 3.861 Get:18 http://ports.ubuntu.com/ubuntu-ports noble-security/universe arm64 Packages [1618 kB]
+#6 3.980 Get:19 http://ports.ubuntu.com/ubuntu-ports noble-security/multiverse arm64 Packages [87.7 kB]
+#6 3.993 Get:20 http://ports.ubuntu.com/ubuntu-ports noble-security/main arm64 Packages [1316 kB]
+#6 4.088 Get:21 http://ports.ubuntu.com/ubuntu-ports noble-security/restricted arm64 Packages [2717 kB]
+#6 4.432 Fetched 36.1 MB in 4s (8472 kB/s)
+#6 4.432 Reading package lists...
+#6 4.937 W: https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+#6 4.962 Reading package lists...
+#6 5.464 Building dependency tree...
+#6 5.624 Reading state information...
+#6 5.800 The following additional packages will be installed:
+#6 5.800   libpython3-stdlib libpython3.12-minimal libpython3.12-stdlib media-types
+#6 5.801   netbase python3-minimal python3.12 python3.12-minimal tzdata
+#6 5.801 Suggested packages:
+#6 5.801   python3-doc python3-tk python3-venv python3.12-venv python3.12-doc
+#6 5.801   binfmt-support
+#6 5.863 The following NEW packages will be installed:
+#6 5.863   libpython3-stdlib libpython3.12-minimal libpython3.12-stdlib media-types
+#6 5.863   netbase python3 python3-minimal python3.12 python3.12-minimal tzdata
+#6 5.863 The following packages will be upgraded:
+#6 5.864   ca-certificates
+#6 6.074 1 upgraded, 10 newly installed, 0 to remove and 109 not upgraded.
+#6 6.074 Need to get 6298 kB of archives.
+#6 6.074 After this operation, 26.5 MB of additional disk space will be used.
+#6 6.074 Get:1 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libpython3.12-minimal arm64 3.12.3-1ubuntu0.17 [835 kB]
+#6 6.887 Get:2 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 python3.12-minimal arm64 3.12.3-1ubuntu0.17 [2253 kB]
+#6 7.241 Get:3 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 python3-minimal arm64 3.12.3-0ubuntu2.1 [27.4 kB]
+#6 7.242 Get:4 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 media-types all 10.1.0 [27.5 kB]
+#6 7.243 Get:5 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 netbase all 6.4 [13.1 kB]
+#6 7.244 Get:6 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 tzdata all 2026c-0ubuntu0.24.04.1 [280 kB]
+#6 7.285 Get:7 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libpython3.12-stdlib arm64 3.12.3-1ubuntu0.17 [2039 kB]
+#6 7.465 Get:8 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 python3.12 arm64 3.12.3-1ubuntu0.17 [651 kB]
+#6 7.549 Get:9 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libpython3-stdlib arm64 3.12.3-0ubuntu2.1 [10.1 kB]
+#6 7.549 Get:10 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 python3 arm64 3.12.3-0ubuntu2.1 [23.0 kB]
+#6 7.551 Get:11 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 ca-certificates all 20260601~24.04.1 [139 kB]
+#6 7.722 debconf: delaying package configuration, since apt-utils is not installed
+#6 7.752 Fetched 6298 kB in 2s (3621 kB/s)
+#6 7.799 Selecting previously unselected package libpython3.12-minimal:arm64.
+#6 7.799 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 14869 files and directories currently installed.)
+#6 7.807 Preparing to unpack .../libpython3.12-minimal_3.12.3-1ubuntu0.17_arm64.deb ...
+#6 7.813 Unpacking libpython3.12-minimal:arm64 (3.12.3-1ubuntu0.17) ...
+#6 7.927 Selecting previously unselected package python3.12-minimal.
+#6 7.929 Preparing to unpack .../python3.12-minimal_3.12.3-1ubuntu0.17_arm64.deb ...
+#6 7.938 Unpacking python3.12-minimal (3.12.3-1ubuntu0.17) ...
+#6 8.023 Setting up libpython3.12-minimal:arm64 (3.12.3-1ubuntu0.17) ...
+#6 8.053 Setting up python3.12-minimal (3.12.3-1ubuntu0.17) ...
+#6 8.464 Selecting previously unselected package python3-minimal.
+#6 8.464 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 15180 files and directories currently installed.)
+#6 8.468 Preparing to unpack .../0-python3-minimal_3.12.3-0ubuntu2.1_arm64.deb ...
+#6 8.475 Unpacking python3-minimal (3.12.3-0ubuntu2.1) ...
+#6 8.516 Selecting previously unselected package media-types.
+#6 8.518 Preparing to unpack .../1-media-types_10.1.0_all.deb ...
+#6 8.524 Unpacking media-types (10.1.0) ...
+#6 8.574 Selecting previously unselected package netbase.
+#6 8.576 Preparing to unpack .../2-netbase_6.4_all.deb ...
+#6 8.582 Unpacking netbase (6.4) ...
+#6 8.634 Selecting previously unselected package tzdata.
+#6 8.635 Preparing to unpack .../3-tzdata_2026c-0ubuntu0.24.04.1_all.deb ...
+#6 8.641 Unpacking tzdata (2026c-0ubuntu0.24.04.1) ...
+#6 8.725 Selecting previously unselected package libpython3.12-stdlib:arm64.
+#6 8.727 Preparing to unpack .../4-libpython3.12-stdlib_3.12.3-1ubuntu0.17_arm64.deb ...
+#6 8.733 Unpacking libpython3.12-stdlib:arm64 (3.12.3-1ubuntu0.17) ...
+#6 8.820 Selecting previously unselected package python3.12.
+#6 8.822 Preparing to unpack .../5-python3.12_3.12.3-1ubuntu0.17_arm64.deb ...
+#6 8.828 Unpacking python3.12 (3.12.3-1ubuntu0.17) ...
+#6 8.867 Selecting previously unselected package libpython3-stdlib:arm64.
+#6 8.869 Preparing to unpack .../6-libpython3-stdlib_3.12.3-0ubuntu2.1_arm64.deb ...
+#6 8.876 Unpacking libpython3-stdlib:arm64 (3.12.3-0ubuntu2.1) ...
+#6 8.922 Setting up python3-minimal (3.12.3-0ubuntu2.1) ...
+#6 9.080 Selecting previously unselected package python3.
+#6 9.080 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 16150 files and directories currently installed.)
+#6 9.085 Preparing to unpack .../python3_3.12.3-0ubuntu2.1_arm64.deb ...
+#6 9.094 Unpacking python3 (3.12.3-0ubuntu2.1) ...
+#6 9.156 Preparing to unpack .../ca-certificates_20260601~24.04.1_all.deb ...
+#6 9.176 Unpacking ca-certificates (20260601~24.04.1) over (20240203) ...
+#6 9.742 Setting up media-types (10.1.0) ...
+#6 9.768 Setting up tzdata (2026c-0ubuntu0.24.04.1) ...
+#6 9.813 
+#6 9.813 Current default time zone: 'Etc/UTC'
+#6 9.815 Local time is now:      Wed Sep 16 15:12:49 UTC 2026.
+#6 9.815 Universal Time is now:  Wed Sep 16 15:12:49 UTC 2026.
+#6 9.815 Run 'dpkg-reconfigure tzdata' if you wish to change it.
+#6 9.815 
+#6 9.831 Setting up ca-certificates (20260601~24.04.1) ...
+#6 10.96 Updating certificates in /etc/ssl/certs...
+#6 11.55 rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+#6 11.55 14 added, 39 removed; done.
+#6 11.59 Setting up netbase (6.4) ...
+#6 11.64 Setting up libpython3.12-stdlib:arm64 (3.12.3-1ubuntu0.17) ...
+#6 11.66 Setting up python3.12 (3.12.3-1ubuntu0.17) ...
+#6 12.09 Setting up libpython3-stdlib:arm64 (3.12.3-0ubuntu2.1) ...
+#6 12.11 Setting up python3 (3.12.3-0ubuntu2.1) ...
+#6 12.19 Processing triggers for ca-certificates (20260601~24.04.1) ...
+#6 12.20 Updating certificates in /etc/ssl/certs...
+#6 12.56 0 added, 0 removed; done.
+#6 12.56 Running hooks in /etc/ca-certificates/update.d...
+#6 12.56 done.
+#6 DONE 12.8s
+
+#7 [3/4] COPY . /opt/dream-rsi
+#7 DONE 0.1s
+
+#8 [4/4] WORKDIR /data
+#8 DONE 0.0s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.3s done
+#9 writing image sha256:19800347f32b7f8b8836e8429b773d0686c74a25f7ee7a553cda5eba59907ed2
+#9 writing image sha256:19800347f32b7f8b8836e8429b773d0686c74a25f7ee7a553cda5eba59907ed2 done
+#9 naming to docker.io/library/dream-rsi-spark:milestone1 done
+#9 DONE 0.3s

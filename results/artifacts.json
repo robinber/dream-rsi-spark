@@ -1,0 +1,18 @@
+[
+  {
+    "artifact": "adaptive-best",
+    "world": "world-2",
+    "node": "n1",
+    "source_sha256": "28a500e37e0cf643eeb292613411516b4a26c9f60ec85136a418b13522e47fd6",
+    "score": 31.69748831575961,
+    "origin": "verbatim Qwen output; proposal claims are not independently endorsed"
+  },
+  {
+    "artifact": "fixed-best",
+    "world": "control-2",
+    "node": "n3",
+    "source_sha256": "079008a7d36ffd340c577a4c474b2e6d70fb25743bd36b5f042d12a0c517d9c4",
+    "score": 33.36619868530515,
+    "origin": "verbatim Qwen output; proposal claims are not independently endorsed"
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "status": "complete",
+  "comparisons": [
+    {
+      "cycle": 1,
+      "adaptive_best": 1.3993713124290572,
+      "adaptive_attempts": 3,
+      "adaptive_rounds": 2,
+      "online_policy_sha256": "ba36db6a7df8e8691bb706cf6da3ce70418e307ef095b1d76a5d190b83509790",
+      "fixed_best": 1.3993713124290572,
+      "fixed_attempts": 3,
+      "fixed_rounds": 2,
+      "shared_world": true
+    },
+    {
+      "cycle": 2,
+      "adaptive_best": 31.69748831575961,
+      "adaptive_attempts": 1,
+      "adaptive_rounds": 1,
+      "online_policy_sha256": "fe8ab459cd2a86a8c24fd39f55a2df5d4ca9d08b9f4d14930d31c6feee6f5f4a",
+      "fixed_best": 33.36619868530515,
+      "fixed_attempts": 3,
+      "fixed_rounds": 2,
+      "shared_world": false
+    }
+  ],
+  "output": "/data"
+}
+Measuring the initial CUDA workspace…
+Cycle 1/2: online exploration with initial…
+Cycle 1/2: replaying 2 policy versions on 1 worlds…
+Cycle 2/2: online exploration with revision-1-1…
+Cycle 2/2: replaying 2 policy versions on 2 worlds…
+Cycle 2/2: fixed-policy control…

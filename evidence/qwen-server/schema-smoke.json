@@ -1,0 +1,45 @@
+{
+  "request": {
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return exactly this object: {\"source\":\"ready\",\"proposal\":\"schema check\"}"
+      }
+    ],
+    "max_tokens": 128,
+    "temperature": 0,
+    "chat_template_kwargs": {
+      "enable_thinking": false,
+      "preserve_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "dream_rsi_candidate",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "proposal": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "proposal"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "stream": false
+  },
+  "response_text": "{\"id\":\"chatcmpl-9805a731b0ecdb33\",\"object\":\"chat.completion\",\"created\":1789636563,\"model\":\"Qwen/Qwen3.8-27B-FP8\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"source\\\":\\\"ready\\\",\\\"proposal\\\":\\\"schema check\\\"}\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.1.dev19754+g3a0914114-707a4255\",\"usage\":{\"prompt_tokens\":27,\"total_tokens\":38,\"completion_tokens\":11,\"prompt_tokens_details\":null},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+  "http_status": 200,
+  "elapsed_seconds": 1.4891234419774264,
+  "scope": "Serving/schema check only; not a Dream-RSI candidate."
+}

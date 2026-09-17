@@ -1,0 +1,39 @@
+#pragma once
+#include <cuda_runtime.h>
+#include <cstddef>
+
+constexpr unsigned DREAM_BLOCK = @BLOCK@;
+constexpr unsigned DREAM_ITEMS = @ITEMS@;
+
+__global__ void dream_parallel_reduce(const float* input, float* output, size_t n) {
+    __shared__ float partial[DREAM_BLOCK];
+    float sum = 0.0f;
+    for (size_t base = size_t(blockIdx.x) * DREAM_BLOCK * DREAM_ITEMS;
+         base < n; base += size_t(gridDim.x) * DREAM_BLOCK * DREAM_ITEMS) {
+        #pragma unroll
+        for (unsigned item = 0; item < DREAM_ITEMS; ++item) {
+            const size_t i = base + threadIdx.x + size_t(item) * DREAM_BLOCK;
+            if (i < n) {
+                const float value = input[i];
+                sum += value * value;
+            }
+        }
+    }
+    partial[threadIdx.x] = sum;
+    __syncthreads();
+    for (unsigned stride = DREAM_BLOCK / 2; stride; stride >>= 1) {
+        if (threadIdx.x < stride) partial[threadIdx.x] += partial[threadIdx.x + stride];
+        __syncthreads();
+    }
+    if (threadIdx.x == 0) atomicAdd(output, partial[0]);
+}
+
+inline cudaError_t dream_launch(const float* input, float* output, size_t n,
+                               cudaStream_t stream) {
+    const cudaError_t reset = cudaMemsetAsync(output, 0, sizeof(float), stream);
+    if (reset != cudaSuccess || n == 0) return reset;
+    const size_t needed = (n + DREAM_BLOCK * DREAM_ITEMS - 1) / (DREAM_BLOCK * DREAM_ITEMS);
+    const unsigned blocks = unsigned(needed < 1024 ? needed : 1024);
+    dream_parallel_reduce<<<blocks, DREAM_BLOCK, 0, stream>>>(input, output, n);
+    return cudaGetLastError();
+}
