@@ -12,7 +12,7 @@ from ..policy import Policy, PolicyError
 from .block import Block, load
 from .mock import GAP
 from .replay import Rules
-from .task import CandidateError, _ProgramSession, count_bins, digest, make_streams, pack, static_errors
+from .task import CandidateError, _ProgramSession, count_bins, digest, pack, static_errors
 
 
 HAND_WRITTEN = {f"gap-{low}-{high}": GAP.format(low=low, high=high)
@@ -83,9 +83,10 @@ def charged_september(block: Block):
 
 
 def audit(block: Block, runtime, workers=4, progress=lambda message: None):
+    if not block.closed() or not any(event["kind"] == "champions" for event in block.ledger.events):
+        raise ValueError("the audit uses unseen streams; close generation and freeze champions with measure first")
     records = programs(block)
-    spec, seed = block.protocol["streams"], block.protocol["master_seed"]
-    streams = {name: make_streams(name, spec[name], seed) for name in spec}
+    streams = {name: block.streams(name) for name in block.protocol["streams"]}
     timeout = block.protocol["sandbox"]["response_timeout"]
     sources = {record["source_sha256"]: record["source"] for record in records}
     root = World.restore(load(block.output / "roots" / "search.json")).root.source

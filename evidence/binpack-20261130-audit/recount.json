@@ -18,6 +18,7 @@
     "code_changed_since_prepare": [
       "binpack/__main__.py",
       "binpack/audit.py",
+      "binpack/block.py",
       "binpack/recount.py",
       "binpack/report.py"
     ]
@@ -132,6 +133,7 @@
         "wall_seconds cover whole batches; parallel call seconds are not summed as wall time",
         "costs of censored arms are never used as costs to target",
         "a call without reported usage is charged at its upper bound",
+        "calls, tokens and evaluations of an arm come from the ledger, attempts discarded by a failure included; wall_seconds and failures cover completed batches",
         "schema 1 matched cost buckets by name prefix and added arm:independent_extension to selector_from_scratch.independent; schema 2 matches exact buckets"
       ]
     ],
@@ -139,7 +141,7 @@
       null,
       {
         "at_prepare": "3da58af6dd1b019dbb8a64be5387c8ac2c5720ecb4b046c2b16bc3c68eeefa51",
-        "now": "4964a9c2ebb661cc23c6e8368ee144d3f1a858642d6cef2328caa672036fddb9"
+        "now": "2afcda48bbbc3c0892e6669a05cd17f04217bb482230be9e0491ead434667c97"
       }
     ],
     "schema": [

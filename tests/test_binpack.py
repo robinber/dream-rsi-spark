@@ -24,7 +24,7 @@ from dream_rsi.binpack.preflight import run as preflight
 from dream_rsi.binpack.replay import (OFFICIAL_EVAL_SHA256, Rules, archive_diagnostics, coverage, october,
                                       pareto_summary, rollout, september, synthetic_worlds)
 from dream_rsi.binpack.recount import differences, intact, recount
-from dream_rsi.binpack.report import build, compose, in_bucket, kendall, outcome
+from dream_rsi.binpack.report import LEDGER_COSTS, actual, build, compose, in_bucket, kendall, outcome, reconciled
 from dream_rsi.binpack.task import (BEST_FIT, CandidateError, Evaluator, FixtureRuntime, SandboxRuntime, Stream, WORKER,
                                     best_fit_bins, count_bins, digest, make_streams, pack, static_errors)
 from dream_rsi.core import INITIAL_POLICY, Node, World, replay
@@ -323,6 +323,8 @@ class BlockTests(unittest.TestCase):
                 block.collect()
             stops = block.online(seal)
             self.assertEqual(set(stops), {*sealed["panel"], CONTROL})
+            with self.assertRaisesRegex(ValueError, "freeze champions"):
+                audit(block, RUNTIME)
             block.extend(seal)
             fresh = [r for r in instance.requests[before:]]
             block.measure(seal)
@@ -470,7 +472,16 @@ class BlockTests(unittest.TestCase):
             self.assertGreaterEqual(usage["infrastructure_errors"], 1)
             self.assertGreaterEqual(usage["bounded_usage_calls"], 1)
             block.measure(seal)
-            build(block)
+            report = build(block)
+        for arm, result in report["results"].items():
+            ledger = report["costs"]["by_bucket"][f"arm:{arm}"]
+            self.assertEqual({key: result["actually_spent"][key] for key in LEDGER_COSTS},
+                             {key: ledger[key] for key in LEDGER_COSTS}, arm)
+        discarded = {arm: result["actually_spent"]["calls"] - len(result["scores"])
+                     for arm, result in report["results"].items()}
+        self.assertEqual(sum(discarded.values()), usage["calls"] - 9 - sum(
+            len(result["scores"]) for result in report["results"].values()))
+        self.assertGreaterEqual(max(discarded.values()), 1)
 
     def test_operator_stop_and_deadline_refuse_calls(self):
         clock = [1000.0]
@@ -522,7 +533,8 @@ class BlockTests(unittest.TestCase):
 
     def test_prepare_rejects_unknown_or_unsupported_protocols(self):
         for config in ({"targets": 1}, {"block_caps": {"call": 1}}, {"model": "other"},
-                       {"october": {"betas": [0.5]}}, {"archive_branch_lengths": [1]}):
+                       {"october": {"betas": [0.5]}}, {"archive_branch_lengths": [1]}, {"sampling": {"top_p": 0.5}},
+                       {"sampling": {"top_k": 5}}, {"sampling": {"thinking": True}}):
             with self.assertRaises(ValueError):
                 Block.prepare(self.output / digest(config)[:8], config, sandbox_image=RUNTIME.image)
 
@@ -757,6 +769,28 @@ class ReportTests(unittest.TestCase):
         self.assertEqual((full["cost_to_target"]["calls"], full["quality"]), (3, 103.0))
         cut = outcome(state, 101.0, 2, 1e-9)
         self.assertEqual((cut["reached"], cut["cost_to_target"], cut["quality"]), (False, None, 100.2))
+
+    def test_discarded_attempt_is_charged_to_the_retry_and_counts_toward_the_target_cost(self):
+        ledger = Ledger(Path("absent.jsonl"))
+
+        def call(second, status="succeeded"):
+            ledger.events.append({"kind": "call", "bucket": "arm:x", "call": str(second), "status": status, "seconds": 1.0,
+                                  "utc": f"2026-01-01T00:00:{second:02d}+00:00", "input_bound": 900, "output_bound": 90,
+                                  "usage": None if status == "infrastructure_error" else
+                                  {"prompt_tokens": 10, "completion_tokens": 5}})
+
+        call(1)
+        call(3, "infrastructure_error")
+        call(5)
+        call(9, "infrastructure_error")
+        state = {**self.state([[100.0], [101.0]]), "bucket": "arm:x"}
+        for step, second in zip(state["steps"], (2, 6)):
+            step["finished_utc"] = f"2026-01-01T00:00:{second:02d}.500000+00:00"
+        merged = reconciled(state, ledger.usage)
+        self.assertEqual([step["cost"]["calls"] for step in merged["steps"]], [1, 2])
+        result = outcome(merged, 101.0, 2, 1e-9)
+        self.assertEqual((result["cost_to_target"]["calls"], result["cost_to_target"]["input_tokens"]), (3, 920))
+        self.assertEqual((actual(merged)["calls"], actual(merged)["input_tokens"]), (4, 1820))
 
     def test_exact_target_is_reached_at_full_precision(self):
         self.assertTrue(outcome(self.state([[101.0]]), 101.0, 4, 1e-9)["reached"])

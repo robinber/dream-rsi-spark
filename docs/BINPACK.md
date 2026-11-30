@@ -48,7 +48,7 @@ The published block also has its own [standalone verifier](../evidence/binpack-2
 
 `recount` and `audit` read a finished block and change nothing in it.
 
-`online` refuses a wrong seal, a changed archive, changed code, prompts, streams or protocol. `freeze` refuses when a fresh search exists. `streams()` refuses the held-out and transfer sets until champions are written. `ledger.jsonl` is hash-chained. `touch OUTPUT/STOP` stops before the next call; `SIGTERM` stops and removes sandbox containers. After an infrastructure failure the command exits with status 3 and the same command resumes: each policy must reproduce its recorded prefix, lost calls stay charged at their upper bound, and the retried call reuses its frozen seed.
+`online` refuses a wrong seal, a changed archive, changed code, prompts, streams or protocol. `freeze` refuses when a fresh search exists. `streams()` refuses the held-out and transfer sets until champions are written. `ledger.jsonl` is hash-chained. `touch OUTPUT/STOP` stops before the next call; `SIGTERM` stops and removes sandbox containers. After an infrastructure failure the command exits with status 3 and the same command resumes: each policy must reproduce its recorded prefix, lost calls stay charged at their upper bound, and the retried call reuses its frozen seed. The report charges a discarded attempt to the step that retried it.
 
 ## Task and isolation
 
@@ -184,7 +184,7 @@ The defaults are the settings of the recorded block: same streams, prompts, seed
 {"name": "my-block", "master_seed": "my-block-1"}
 ```
 
-`prepare` refuses unknown keys, and nothing can change after it. The four `preregistration_sha256` values in the defaults identify the documents of the recorded block.
+`prepare` refuses unknown keys and the sampling settings that the client fixes (`top_p`, `top_k`, `thinking`). Nothing can change after it. The four `preregistration_sha256` values in the defaults identify the documents of the recorded block.
 
 ### 5. Audit a finished block on a CPU
 
@@ -192,7 +192,7 @@ The defaults are the settings of the recorded block: same streams, prompts, seed
 binpack audit --output /data/block --sandbox-image "$SANDBOX" --audit-file /data/candidate-audit.json
 ```
 
-`audit` reruns every recorded program on all five stream sets inside the sandbox, checks that the recorded bin counts come back, and compares packings with Best Fit. It is a post-hoc analysis: it uses the held-out and transfer streams of the block for programs that the block had not selected.
+`audit` needs a block that `measure` has closed. It reruns every recorded program on all five stream sets inside the sandbox, checks that the recorded bin counts come back, and compares packings with Best Fit. It is a post-hoc analysis: it uses the held-out and transfer streams of the block for programs that the block had not selected.
 
 Compare the October scores of a block with the unmodified official package, offline:
 

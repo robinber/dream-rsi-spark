@@ -24,8 +24,8 @@ original experiment. [Publication provenance](PUBLICATION.md).
 | Environment | Discovered | Passed | Skipped |
 |---|---:|---:|---|
 | Spark, driver image of the recorded block, 2026-11-30 | 138 | 135 | 3 CUDA tests: no `nvcc` in that image |
-| Publication copy, `python:3.12-slim-bookworm`, offline read-only container, 2026-11-30 | 152 | 149 | 3 CUDA tests |
-| Publication copy, `python:3.11-slim-bookworm`, same conditions, 2026-11-30 | 152 | 149 | 3 CUDA tests |
+| Publication copy, `python:3.12-slim-bookworm`, offline read-only container, 2026-11-30 | 153 | 150 | 3 CUDA tests |
+| Publication copy, `python:3.11-slim-bookworm`, same conditions, 2026-11-30 | 153 | 150 | 3 CUDA tests |
 
 The Spark row is the operator's record of the bench as it ran; its log is not published.
 On that Spark, `preflight` also passed 27 of 27 isolation and evaluator checks before the

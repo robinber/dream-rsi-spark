@@ -1,6 +1,7 @@
 """Pre-registered outcomes, rank agreement and separated costs."""
 from __future__ import annotations
 
+from datetime import datetime
 import math
 from pathlib import Path
 
@@ -11,6 +12,7 @@ from .panel import PANEL_SIZE
 from .task import BEST_FIT, digest
 
 COSTS = ("calls", "input_tokens", "output_tokens", "wall_seconds", "evaluations", "failures")
+LEDGER_COSTS = ("calls", "input_tokens", "output_tokens", "evaluations")
 
 
 def kendall(names, left, right):
@@ -31,14 +33,36 @@ def sign(a, b, tolerance):
     return 0 if abs(a - b) <= tolerance else (1 if a > b else -1)
 
 
+def reconciled(state, usage):
+    """Steps with their ledger cost: attempts discarded by a failure are charged to the step that retried them."""
+    buckets = {state["bucket"]}
+    if "seeded_from" in state:
+        buckets.add(f"arm:{state['seeded_from']}")
+
+    def between(start, end=None):
+        return usage(lambda event: event["bucket"] in buckets
+                     and (start is None or datetime.fromisoformat(event["utc"]) > start)
+                     and (end is None or datetime.fromisoformat(event["utc"]) <= end))
+
+    steps, previous = [], None
+    for step in state["steps"]:
+        finished = datetime.fromisoformat(step["finished_utc"])
+        window = between(previous, finished)
+        steps.append({**step, "cost": {**step["cost"], **{key: window[key] for key in LEDGER_COSTS}}})
+        previous = finished
+    rest = between(previous)
+    return {**state, "steps": steps, "unretried": {key: rest[key] for key in LEDGER_COSTS}}
+
+
 def outcome(state, target, budget, tolerance):
     """Everything an arm paid and reached within the common number of discoveries."""
     quality = World.restore(state["world"]).root.score
     cumulative = dict.fromkeys(COSTS, 0)
-    crossing = None
+    crossing, discoveries = None, 0
     for step in state["steps"]:
-        if cumulative["calls"] + step["paid"] > budget:
+        if discoveries + step["paid"] > budget:
             break
+        discoveries += step["paid"]
         for key in COSTS:
             cumulative[key] += step["cost"][key]
         for score in step["scores"]:
@@ -55,6 +79,8 @@ def actual(state):
     for step in state["steps"]:
         for key in COSTS:
             spent[key] += step["cost"][key]
+    for key, value in state["unretried"].items():
+        spent[key] += value
     return spent
 
 
@@ -73,7 +99,8 @@ def compose(block: Block):
     protocol, output = block.protocol, block.output
     sealed = load(output / "sealed.json")
     tolerance, target = protocol["tie_tolerance"], protocol["target"]
-    states = {path.stem: load(path) for path in sorted((output / "searches").glob("*.json"))}
+    states = {path.stem: reconciled(load(path), block.ledger.usage)
+              for path in sorted((output / "searches").glob("*.json"))}
     offered = {name: state.get("offered", len(state["world"]["nodes"]) - 1) for name, state in states.items()}
     arms = [arm for arm in (*sealed["panel"], CONTROL) if arm in states]
     budget = min((offered[arm] for arm in arms), default=0)
@@ -183,6 +210,8 @@ def compose(block: Block):
               "notes": ["wall_seconds cover whole batches; parallel call seconds are not summed as wall time",
                         "costs of censored arms are never used as costs to target",
                         "a call without reported usage is charged at its upper bound",
+                        "calls, tokens and evaluations of an arm come from the ledger, attempts discarded by a failure "
+                        "included; wall_seconds and failures cover completed batches",
                         "schema 1 matched cost buckets by name prefix and added arm:independent_extension to "
                         "selector_from_scratch.independent; schema 2 matches exact buckets"]}
     if protocol["simulated"]:

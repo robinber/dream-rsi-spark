@@ -186,6 +186,8 @@ class Block:
             protocol["sandbox"]["image"] = sandbox_image
         if protocol["model"] != MODEL_ID:
             raise ValueError(f"the client requires the exact model {MODEL_ID}")
+        if any(protocol["sampling"][key] != DEFAULTS["sampling"][key] for key in ("top_p", "top_k", "thinking")):
+            raise ValueError("the client sends fixed top_p, top_k and thinking settings")
         if sum(protocol["archive_branch_lengths"]) < 2:
             raise ValueError("an archive needs at least two discoveries")
         if list(protocol["october"]["betas"]) != [0.0, 0.25, 0.5, 0.75, 1.0]:

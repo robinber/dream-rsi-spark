@@ -72,14 +72,17 @@ print(source_manifest() == json.load(open('evidence/binpack-20261130/manifest.js
 git worktree remove ../as-run
 ```
 
-Later commits change four files of the recorded source tree, as `recount` reports:
-`binpack/report.py` (exact cost buckets), `binpack/__main__.py` (commands), and the new
-`binpack/recount.py` and `binpack/audit.py`.
+Later commits change five files of the recorded source tree, as `recount` reports:
+`binpack/report.py` (exact cost buckets, discarded attempts charged from the ledger),
+`binpack/block.py` (refusal of sampling overrides that the client does not send),
+`binpack/__main__.py` (commands), and the new `binpack/recount.py` and `binpack/audit.py`.
+The ledger charge and the refusal concern resumed or customized runs. The recorded block
+had no failed call and used the defaults, so only the counter changes.
 
 | `src/dream_rsi/binpack/report.py` | SHA-256 |
 |---|---|
 | As run, matching buckets by prefix | `3da58af6dd1b019dbb8a64be5387c8ac2c5720ecb4b046c2b16bc3c68eeefa51` |
-| Corrected, matching exact buckets | `4964a9c2ebb661cc23c6e8368ee144d3f1a858642d6cef2328caa672036fddb9` |
+| Corrected | `2afcda48bbbc3c0892e6669a05cd17f04217bb482230be9e0491ead434667c97` |
 
 **Historical counter.** The stored [report.json](../evidence/binpack-20261130/report.json)
 keeps its wrong value of 22 calls. The corrected value, 13, is in a separate
