@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "protocol_sha256": "df20c9c1f373e9883b4d682cbac186cdb0a0ed03c34c6465c0910f46c34072fe",
+  "source_sha256": {
+    "__init__.py": "667d4a15b970b851e20d17510224670c14646cfb6d5a1e388ca6b9cc6da8bf41",
+    "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "agents.py": "ab6c2fe1de67a465493b3d88f194131e31955ad08db52591e4ed1c1cb6a4faf7",
+    "binpack/__init__.py": "884060d2396203fc98cb883c2c5ee6245e45ebed63bb6781050fc0c9f2ae28b6",
+    "binpack/__main__.py": "7f352760c762535ea94306f253fb5d72369b0ec490c53cde249e4f17d7aa9a06",
+    "binpack/agent.py": "fb393d8e70d1b47853a1594ff73df6c0c6b87d379004accd1045b9d2daeafa94",
+    "binpack/block.py": "a5dc16e136bb2b90050ee0b484d6381a5906dd5d3c13add70f4e924d26f712b9",
+    "binpack/mock.py": "587c00970521c18ac3bbf30c8904b5ff749acde957bd9af35d4fcbf2ede7e92a",
+    "binpack/official/eval.py": "a7dd979919350dada6fae417545ae717815075815b28b351b02d5da2f60eebf4",
+    "binpack/panel.py": "f51bf5b42ef31c35461704cd8091f535e2d9a519584b5c256c355ce312b83ce0",
+    "binpack/preflight.py": "c01a7ba25eac833369c7d5091e86bce83b4db991fa9fe5dc7e615aca715a6347",
+    "binpack/replay.py": "3d4cb0a1dda10bd17e89e5ecba9fdb6696dd18f37c81a214cd4f949ec7d03c16",
+    "binpack/report.py": "3da58af6dd1b019dbb8a64be5387c8ac2c5720ecb4b046c2b16bc3c68eeefa51",
+    "binpack/task.py": "ea7e5656952497edfbe1d5f2562e523cdbc53e47269218f5a689db90db0cc1d9",
+    "binpack/worker.py": "9a4209662b3fce44364dc2fa1f34a9bcf32ef4a5ed09dc800545a22e0e811e85",
+    "cli.py": "5d8b95fee21cc10211cc877149a9e6fa0811a53c57dd905134eff0dd41cb64b8",
+    "core.py": "1596d60077fdef870304aa21fb8a93953dd74591c931da834585de6edfd6ea6a",
+    "gpu.py": "155b29bd654ee3b3cf6bf263680f5f0bdfe240177275120c11a315d3b0112404",
+    "kernels/harness.cu": "bcc225aa7fc723b978fc213c5799d5fb0bab8f1540447639a63a72bdebf69d37",
+    "kernels/seed.cuh": "5283c9bfdb0bc51828e7b8b351f86fd9abc016aca90d7aaba1cd482597e32b7d",
+    "kernels/variant.cuh.in": "34aa4336d8c264e768ccc15e8d45100c952380a4e11cc4d61a50f86e349fb936",
+    "policy.py": "8efa2e254d7332cb2358eba5759d0666929f9eb78797fdeee1104a4927f864e6",
+    "remote.py": "79a4774fb1b876b048b60a07d9a85072b8aa34b97abdf2db5e4336ed7f4f0832",
+    "remote_worker.py": "2ac1b256ee70a55247236fb592fd67b0ea32187aed5da29f58a7e42301351700",
+    "run.py": "84b3d3912041aec081e21b38e37846364fe6c05ac1f92e6273dcbc22585ac3df"
+  },
+  "worker_sha256": "9a4209662b3fce44364dc2fa1f34a9bcf32ef4a5ed09dc800545a22e0e811e85",
+  "prompts_sha256": {
+    "discovery": "c1f6b50ca207472385701ddc77254ee718063509d62825f9fba21c0491487b5d",
+    "development": "7455f9cebe1d25217c386345a3ed4682e67cb71b4b07654d1c9fcd8b364a53a5"
+  },
+  "official_commit": "8ec35bd2538220517ce1bfca4282db21b8c518db",
+  "official_eval_sha256": "a7dd979919350dada6fae417545ae717815075815b28b351b02d5da2f60eebf4",
+  "streams_sha256": {
+    "development": "c894ad7d241445f4846e5d65f3e5285f34dce4ebde6dcc792f7b696b5c726156",
+    "ranking": "64bbd05024011f184b8713e23ff366005f008e36438804f5df34ffa8d4547bf1",
+    "search": "b2b4ef764b6ccba36eb5ba71a6919ca41340b9667528750bc69770d70de3e4b4",
+    "heldout": "e11601c07025198c5164f9af7e0c7158c713ff4b2488ec4d3bb7290d332b917d",
+    "transfer": "7729e6265ce1e8b971464441d5354a0c32c3f533e8840063a62605db73b905f0"
+  },
+  "arm_order": [
+    "independent",
+    "best_leaf",
+    "fixed_stop",
+    "revised",
+    "fixed_september"
+  ],
+  "root_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823",
+  "fourth_arm_fallback": {
+    "path": "evidence/spark-standalone-20260917/selected_policy.py",
+    "sha256": "fe8ab459cd2a86a8c24fd39f55a2df5d4ca9d08b9f4d14930d31c6feee6f5f4a",
+    "commit": "e73862b68425a1cecc152ab0f0890c77a4dfda7c",
+    "origin": "revision-1-1 of the 2026-09-17 CUDA pilot",
+    "rule": "used only when this block's single revision is invalid or duplicates another panel policy; its results are never credited to that revision, and its September cost is not in this ledger",
+    "name": "historical_20260917",
+    "embedded_sha256": "fe8ab459cd2a86a8c24fd39f55a2df5d4ca9d08b9f4d14930d31c6feee6f5f4a",
+    "position": "takes the revised slot in arm order and tie priority"
+  },
+  "fixed_policies_sha256": {
+    "independent": "62813d8aa99a497cbd490664820d7433aae34cb6f59ceaee9da918666b512edd",
+    "best_leaf": "0e78978106ad9418e0f4a5c6283ee209fc543704cef0b1ca7d2a025e34d9b291",
+    "fixed_september": "ba36db6a7df8e8691bb706cf6da3ce70418e307ef095b1d76a5d190b83509790"
+  },
+  "seed_rule": "int(sha256(master_seed|owner|ordinal)[:8 hex], 16) % 2**31",
+  "created_utc": "2026-11-30T14:29:43.348878+00:00",
+  "driver_image": "sha256:cbc18287ae67e1f842d84b02e435eb3f7e7feabb6ef67b4262a3af16b5669d66",
+  "python": "3.12.16",
+  "machine": "aarch64"
+}

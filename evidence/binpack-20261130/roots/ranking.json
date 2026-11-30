@@ -1,0 +1,60 @@
+{
+  "id": "root-ranking",
+  "nodes": [
+    {
+      "id": "root",
+      "parent": null,
+      "ordinal": 0,
+      "workspace": {
+        "candidate.cuh": "def priority(item, bins):\n    return [-(remaining - item) for remaining in bins]\n",
+        "proposal.md": "Best Fit."
+      },
+      "result": {
+        "diagnostics": "",
+        "metrics": {
+          "best_fit_bins": [
+            216,
+            206,
+            211,
+            210,
+            206,
+            210,
+            212,
+            212
+          ],
+          "bins": [
+            216,
+            206,
+            211,
+            210,
+            206,
+            210,
+            212,
+            212
+          ],
+          "evaluation_seconds": 2.1265939611475915,
+          "lower_bounds": [
+            205,
+            197,
+            201,
+            201,
+            197,
+            200,
+            202,
+            201
+          ],
+          "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823",
+          "stream_set": "ranking",
+          "streams_sha256": "64bbd05024011f184b8713e23ff366005f008e36438804f5df34ffa8d4547bf1"
+        },
+        "score": 100.0,
+        "valid": true
+      },
+      "generation": {},
+      "workspace_sha256": "00843711d4122e8fcb900ea0551c0586d110877dc6b2efd3529e6ef5ab0ac2fd"
+    }
+  ],
+  "batches": [],
+  "policy_sha256": "",
+  "history_ids": []
+}

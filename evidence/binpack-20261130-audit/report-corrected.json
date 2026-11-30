@@ -1,0 +1,2031 @@
+{
+  "schema": 2,
+  "simulated": false,
+  "target": 101.0,
+  "seal_sha256": "49522b9d9ce813c1fc9f432582db4f3b961aafd21655008ab841a3e49a9fe0a7",
+  "common_budget_discoveries": 4,
+  "offered_discoveries": {
+    "best_leaf": 4,
+    "fixed_september": 4,
+    "fixed_stop": 4,
+    "independent": 4,
+    "independent_extension": 13,
+    "revised": 4
+  },
+  "panel_complete": true,
+  "panel": [
+    "independent",
+    "best_leaf",
+    "fixed_september",
+    "revised"
+  ],
+  "fourth_arm": {
+    "local_revision_status": "accepted",
+    "local_revision_reason": null,
+    "local_revision_sha256": "355904db5dbea9b15818cac3b0841d4fcc2a9c744d63572d6a89a8ffd9675af4",
+    "local_revision_cost": {
+      "calls": 1,
+      "input_tokens": 1176,
+      "output_tokens": 172,
+      "call_seconds": 22.277723351027817,
+      "candidate_errors": 0,
+      "infrastructure_errors": 0,
+      "lost_calls": 0,
+      "bounded_usage_calls": 0,
+      "evaluations": 0,
+      "valid_evaluations": 0,
+      "invalid_evaluations": 0,
+      "evaluation_seconds": 0.0,
+      "replay_seconds": 11.617521529784426,
+      "policy_seconds": 0.0
+    },
+    "local_revision_duplicate_of": [],
+    "fallback_applied": false,
+    "arm": "revised",
+    "distinct_policies": 4
+  },
+  "results": {
+    "best_leaf": {
+      "reached": false,
+      "cost_to_target": null,
+      "quality": 100.0,
+      "spent": {
+        "calls": 4,
+        "input_tokens": 3386,
+        "output_tokens": 728,
+        "wall_seconds": 103.91511429776438,
+        "evaluations": 4,
+        "failures": 0
+      },
+      "offered_discoveries": 4,
+      "status": "complete",
+      "stop": "max_discoveries",
+      "policy_error": null,
+      "final": {
+        "reached": false,
+        "cost_to_target": null,
+        "quality": 100.0,
+        "spent": {
+          "calls": 4,
+          "input_tokens": 3386,
+          "output_tokens": 728,
+          "wall_seconds": 103.91511429776438,
+          "evaluations": 4,
+          "failures": 0
+        }
+      },
+      "actually_spent": {
+        "calls": 4,
+        "input_tokens": 3386,
+        "output_tokens": 728,
+        "wall_seconds": 103.91511429776438,
+        "evaluations": 4,
+        "failures": 0
+      },
+      "seeded_discoveries": 0,
+      "scores": [
+        100.0,
+        45.827115749078416,
+        100.0,
+        99.58574553228405
+      ],
+      "champion": {
+        "node": "root",
+        "score": 100.0,
+        "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823"
+      },
+      "unseen": {
+        "heldout": {
+          "score": 100.0,
+          "valid": true,
+          "bins": [
+            218,
+            218,
+            209,
+            211,
+            212,
+            215,
+            212,
+            215,
+            208,
+            209,
+            216,
+            216,
+            214,
+            213,
+            209,
+            206,
+            219,
+            209,
+            208,
+            214
+          ]
+        },
+        "transfer": {
+          "score": 100.0,
+          "valid": true,
+          "bins": [
+            419,
+            411,
+            414,
+            422,
+            421,
+            424,
+            423,
+            427,
+            419,
+            427
+          ]
+        }
+      }
+    },
+    "fixed_september": {
+      "reached": false,
+      "cost_to_target": null,
+      "quality": 100.0,
+      "spent": {
+        "calls": 4,
+        "input_tokens": 2870,
+        "output_tokens": 454,
+        "wall_seconds": 57.557177894050255,
+        "evaluations": 4,
+        "failures": 0
+      },
+      "offered_discoveries": 4,
+      "status": "complete",
+      "stop": "max_discoveries",
+      "policy_error": null,
+      "final": {
+        "reached": false,
+        "cost_to_target": null,
+        "quality": 100.0,
+        "spent": {
+          "calls": 4,
+          "input_tokens": 2870,
+          "output_tokens": 454,
+          "wall_seconds": 57.557177894050255,
+          "evaluations": 4,
+          "failures": 0
+        }
+      },
+      "actually_spent": {
+        "calls": 4,
+        "input_tokens": 2870,
+        "output_tokens": 454,
+        "wall_seconds": 57.557177894050255,
+        "evaluations": 4,
+        "failures": 0
+      },
+      "seeded_discoveries": 0,
+      "scores": [
+        100.0,
+        99.58693342848487,
+        42.075,
+        100.0
+      ],
+      "champion": {
+        "node": "root",
+        "score": 100.0,
+        "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823"
+      },
+      "unseen": {
+        "heldout": {
+          "score": 100.0,
+          "valid": true,
+          "bins": [
+            218,
+            218,
+            209,
+            211,
+            212,
+            215,
+            212,
+            215,
+            208,
+            209,
+            216,
+            216,
+            214,
+            213,
+            209,
+            206,
+            219,
+            209,
+            208,
+            214
+          ]
+        },
+        "transfer": {
+          "score": 100.0,
+          "valid": true,
+          "bins": [
+            419,
+            411,
+            414,
+            422,
+            421,
+            424,
+            423,
+            427,
+            419,
+            427
+          ]
+        }
+      }
+    },
+    "fixed_stop": {
+      "reached": false,
+      "cost_to_target": null,
+      "quality": 100.0,
+      "spent": {
+        "calls": 1,
+        "input_tokens": 573,
+        "output_tokens": 233,
+        "wall_seconds": 32.86349290795624,
+        "evaluations": 1,
+        "failures": 0
+      },
+      "offered_discoveries": 4,
+      "status": "complete",
+      "stop": "policy_stop",
+      "policy_error": null,
+      "final": {
+        "reached": false,
+        "cost_to_target": null,
+        "quality": 100.0,
+        "spent": {
+          "calls": 1,
+          "input_tokens": 573,
+          "output_tokens": 233,
+          "wall_seconds": 32.86349290795624,
+          "evaluations": 1,
+          "failures": 0
+        }
+      },
+      "actually_spent": {
+        "calls": 1,
+        "input_tokens": 573,
+        "output_tokens": 233,
+        "wall_seconds": 32.86349290795624,
+        "evaluations": 1,
+        "failures": 0
+      },
+      "seeded_discoveries": 0,
+      "scores": [
+        59.49731408409492
+      ],
+      "champion": {
+        "node": "root",
+        "score": 100.0,
+        "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823"
+      },
+      "unseen": {
+        "heldout": {
+          "score": 100.0,
+          "valid": true,
+          "bins": [
+            218,
+            218,
+            209,
+            211,
+            212,
+            215,
+            212,
+            215,
+            208,
+            209,
+            216,
+            216,
+            214,
+            213,
+            209,
+            206,
+            219,
+            209,
+            208,
+            214
+          ]
+        },
+        "transfer": {
+          "score": 100.0,
+          "valid": true,
+          "bins": [
+            419,
+            411,
+            414,
+            422,
+            421,
+            424,
+            423,
+            427,
+            419,
+            427
+          ]
+        }
+      }
+    },
+    "independent": {
+      "reached": false,
+      "cost_to_target": null,
+      "quality": 100.0,
+      "spent": {
+        "calls": 4,
+        "input_tokens": 2292,
+        "output_tokens": 802,
+        "wall_seconds": 112.70352846989408,
+        "evaluations": 4,
+        "failures": 0
+      },
+      "offered_discoveries": 4,
+      "status": "complete",
+      "stop": "max_discoveries",
+      "policy_error": null,
+      "final": {
+        "reached": false,
+        "cost_to_target": null,
+        "quality": 100.0,
+        "spent": {
+          "calls": 4,
+          "input_tokens": 2292,
+          "output_tokens": 802,
+          "wall_seconds": 112.70352846989408,
+          "evaluations": 4,
+          "failures": 0
+        }
+      },
+      "actually_spent": {
+        "calls": 4,
+        "input_tokens": 2292,
+        "output_tokens": 802,
+        "wall_seconds": 112.70352846989408,
+        "evaluations": 4,
+        "failures": 0
+      },
+      "seeded_discoveries": 0,
+      "scores": [
+        88.17252932866809,
+        100.0,
+        42.075,
+        100.0
+      ],
+      "champion": {
+        "node": "root",
+        "score": 100.0,
+        "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823"
+      },
+      "unseen": {
+        "heldout": {
+          "score": 100.0,
+          "valid": true,
+          "bins": [
+            218,
+            218,
+            209,
+            211,
+            212,
+            215,
+            212,
+            215,
+            208,
+            209,
+            216,
+            216,
+            214,
+            213,
+            209,
+            206,
+            219,
+            209,
+            208,
+            214
+          ]
+        },
+        "transfer": {
+          "score": 100.0,
+          "valid": true,
+          "bins": [
+            419,
+            411,
+            414,
+            422,
+            421,
+            424,
+            423,
+            427,
+            419,
+            427
+          ]
+        }
+      }
+    },
+    "independent_extension": {
+      "reached": false,
+      "cost_to_target": null,
+      "quality": 100.0,
+      "spent": {
+        "calls": 13,
+        "input_tokens": 7449,
+        "output_tokens": 2763,
+        "wall_seconds": 376.2737138608936,
+        "evaluations": 13,
+        "failures": 0
+      },
+      "offered_discoveries": 13,
+      "status": "complete",
+      "stop": "max_discoveries",
+      "policy_error": null,
+      "final": {
+        "reached": false,
+        "cost_to_target": null,
+        "quality": 100.0,
+        "spent": {
+          "calls": 13,
+          "input_tokens": 7449,
+          "output_tokens": 2763,
+          "wall_seconds": 376.2737138608936,
+          "evaluations": 13,
+          "failures": 0
+        }
+      },
+      "actually_spent": {
+        "calls": 13,
+        "input_tokens": 7449,
+        "output_tokens": 2763,
+        "wall_seconds": 376.2737138608936,
+        "evaluations": 13,
+        "failures": 0
+      },
+      "seeded_discoveries": 4,
+      "scores": [
+        88.17252932866809,
+        100.0,
+        42.075,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        99.2927976980376
+      ],
+      "champion": {
+        "node": "root",
+        "score": 100.0,
+        "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823"
+      },
+      "unseen": {
+        "heldout": {
+          "score": 100.0,
+          "valid": true,
+          "bins": [
+            218,
+            218,
+            209,
+            211,
+            212,
+            215,
+            212,
+            215,
+            208,
+            209,
+            216,
+            216,
+            214,
+            213,
+            209,
+            206,
+            219,
+            209,
+            208,
+            214
+          ]
+        },
+        "transfer": {
+          "score": 100.0,
+          "valid": true,
+          "bins": [
+            419,
+            411,
+            414,
+            422,
+            421,
+            424,
+            423,
+            427,
+            419,
+            427
+          ]
+        }
+      }
+    },
+    "revised": {
+      "reached": false,
+      "cost_to_target": null,
+      "quality": 100.0,
+      "spent": {
+        "calls": 4,
+        "input_tokens": 3885,
+        "output_tokens": 366,
+        "wall_seconds": 53.140463792020455,
+        "evaluations": 4,
+        "failures": 0
+      },
+      "offered_discoveries": 4,
+      "status": "complete",
+      "stop": "max_discoveries",
+      "policy_error": null,
+      "final": {
+        "reached": false,
+        "cost_to_target": null,
+        "quality": 100.0,
+        "spent": {
+          "calls": 4,
+          "input_tokens": 3885,
+          "output_tokens": 366,
+          "wall_seconds": 53.140463792020455,
+          "evaluations": 4,
+          "failures": 0
+        }
+      },
+      "actually_spent": {
+        "calls": 4,
+        "input_tokens": 3885,
+        "output_tokens": 366,
+        "wall_seconds": 53.140463792020455,
+        "evaluations": 4,
+        "failures": 0
+      },
+      "seeded_discoveries": 0,
+      "scores": [
+        96.07283324391888,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "champion": {
+        "node": "root",
+        "score": 100.0,
+        "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823"
+      },
+      "unseen": {
+        "heldout": {
+          "score": 100.0,
+          "valid": true,
+          "bins": [
+            218,
+            218,
+            209,
+            211,
+            212,
+            215,
+            212,
+            215,
+            208,
+            209,
+            216,
+            216,
+            214,
+            213,
+            209,
+            206,
+            219,
+            209,
+            208,
+            214
+          ]
+        },
+        "transfer": {
+          "score": 100.0,
+          "valid": true,
+          "bins": [
+            419,
+            411,
+            414,
+            422,
+            421,
+            424,
+            423,
+            427,
+            419,
+            427
+          ]
+        }
+      }
+    }
+  },
+  "uniform_panel_choice": {
+    "arms": [
+      "independent",
+      "best_leaf",
+      "fixed_september",
+      "revised"
+    ],
+    "expected_quality": 100.0,
+    "expected_spent": {
+      "calls": 4.0,
+      "input_tokens": 3108.25,
+      "output_tokens": 587.5,
+      "wall_seconds": 81.82907111343229,
+      "evaluations": 4.0,
+      "failures": 0.0
+    },
+    "expected_actually_spent": {
+      "calls": 4.0,
+      "input_tokens": 3108.25,
+      "output_tokens": 587.5,
+      "wall_seconds": 81.82907111343229,
+      "evaluations": 4.0,
+      "failures": 0.0
+    },
+    "probability_target": 0.0,
+    "conditional_cost_to_target": null
+  },
+  "fixed_stop": {
+    "reached": false,
+    "cost_to_target": null,
+    "quality": 100.0,
+    "spent": {
+      "calls": 1,
+      "input_tokens": 573,
+      "output_tokens": 233,
+      "wall_seconds": 32.86349290795624,
+      "evaluations": 1,
+      "failures": 0
+    },
+    "offered_discoveries": 4,
+    "status": "complete",
+    "stop": "policy_stop",
+    "policy_error": null,
+    "final": {
+      "reached": false,
+      "cost_to_target": null,
+      "quality": 100.0,
+      "spent": {
+        "calls": 1,
+        "input_tokens": 573,
+        "output_tokens": 233,
+        "wall_seconds": 32.86349290795624,
+        "evaluations": 1,
+        "failures": 0
+      }
+    },
+    "actually_spent": {
+      "calls": 1,
+      "input_tokens": 573,
+      "output_tokens": 233,
+      "wall_seconds": 32.86349290795624,
+      "evaluations": 1,
+      "failures": 0
+    },
+    "seeded_discoveries": 0,
+    "scores": [
+      59.49731408409492
+    ],
+    "champion": {
+      "node": "root",
+      "score": 100.0,
+      "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823"
+    },
+    "unseen": {
+      "heldout": {
+        "score": 100.0,
+        "valid": true,
+        "bins": [
+          218,
+          218,
+          209,
+          211,
+          212,
+          215,
+          212,
+          215,
+          208,
+          209,
+          216,
+          216,
+          214,
+          213,
+          209,
+          206,
+          219,
+          209,
+          208,
+          214
+        ]
+      },
+      "transfer": {
+        "score": 100.0,
+        "valid": true,
+        "bins": [
+          419,
+          411,
+          414,
+          422,
+          421,
+          424,
+          423,
+          427,
+          419,
+          427
+        ]
+      }
+    }
+  },
+  "independent_extension": {
+    "reached": false,
+    "cost_to_target": null,
+    "quality": 100.0,
+    "spent": {
+      "calls": 13,
+      "input_tokens": 7449,
+      "output_tokens": 2763,
+      "wall_seconds": 376.2737138608936,
+      "evaluations": 13,
+      "failures": 0
+    },
+    "offered_discoveries": 13,
+    "status": "complete",
+    "stop": "max_discoveries",
+    "policy_error": null,
+    "final": {
+      "reached": false,
+      "cost_to_target": null,
+      "quality": 100.0,
+      "spent": {
+        "calls": 13,
+        "input_tokens": 7449,
+        "output_tokens": 2763,
+        "wall_seconds": 376.2737138608936,
+        "evaluations": 13,
+        "failures": 0
+      }
+    },
+    "actually_spent": {
+      "calls": 13,
+      "input_tokens": 7449,
+      "output_tokens": 2763,
+      "wall_seconds": 376.2737138608936,
+      "evaluations": 13,
+      "failures": 0
+    },
+    "seeded_discoveries": 4,
+    "scores": [
+      88.17252932866809,
+      100.0,
+      42.075,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      99.2927976980376
+    ],
+    "champion": {
+      "node": "root",
+      "score": 100.0,
+      "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823"
+    },
+    "unseen": {
+      "heldout": {
+        "score": 100.0,
+        "valid": true,
+        "bins": [
+          218,
+          218,
+          209,
+          211,
+          212,
+          215,
+          212,
+          215,
+          208,
+          209,
+          216,
+          216,
+          214,
+          213,
+          209,
+          206,
+          219,
+          209,
+          208,
+          214
+        ]
+      },
+      "transfer": {
+        "score": 100.0,
+        "valid": true,
+        "bins": [
+          419,
+          411,
+          414,
+          422,
+          421,
+          424,
+          423,
+          427,
+          419,
+          427
+        ]
+      }
+    }
+  },
+  "selectors": {
+    "september": {
+      "order": [
+        "independent",
+        "revised",
+        "fixed_september",
+        "best_leaf"
+      ],
+      "first": [
+        "independent",
+        "revised"
+      ],
+      "undefined": [],
+      "convention_pick": "independent",
+      "convention_result": {
+        "reached": false,
+        "cost_to_target": null,
+        "quality": 100.0,
+        "spent": {
+          "calls": 4,
+          "input_tokens": 2292,
+          "output_tokens": 802,
+          "wall_seconds": 112.70352846989408,
+          "evaluations": 4,
+          "failures": 0
+        },
+        "offered_discoveries": 4,
+        "status": "complete",
+        "stop": "max_discoveries",
+        "policy_error": null,
+        "final": {
+          "reached": false,
+          "cost_to_target": null,
+          "quality": 100.0,
+          "spent": {
+            "calls": 4,
+            "input_tokens": 2292,
+            "output_tokens": 802,
+            "wall_seconds": 112.70352846989408,
+            "evaluations": 4,
+            "failures": 0
+          }
+        },
+        "actually_spent": {
+          "calls": 4,
+          "input_tokens": 2292,
+          "output_tokens": 802,
+          "wall_seconds": 112.70352846989408,
+          "evaluations": 4,
+          "failures": 0
+        },
+        "seeded_discoveries": 0,
+        "scores": [
+          88.17252932866809,
+          100.0,
+          42.075,
+          100.0
+        ],
+        "champion": {
+          "node": "root",
+          "score": 100.0,
+          "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823"
+        },
+        "unseen": {
+          "heldout": {
+            "score": 100.0,
+            "valid": true,
+            "bins": [
+              218,
+              218,
+              209,
+              211,
+              212,
+              215,
+              212,
+              215,
+              208,
+              209,
+              216,
+              216,
+              214,
+              213,
+              209,
+              206,
+              219,
+              209,
+              208,
+              214
+            ]
+          },
+          "transfer": {
+            "score": 100.0,
+            "valid": true,
+            "bins": [
+              419,
+              411,
+              414,
+              422,
+              421,
+              424,
+              423,
+              427,
+              419,
+              427
+            ]
+          }
+        }
+      },
+      "uniform_over_tied_first": {
+        "arms": [
+          "independent",
+          "revised"
+        ],
+        "expected_quality": 100.0,
+        "expected_spent": {
+          "calls": 4.0,
+          "input_tokens": 3088.5,
+          "output_tokens": 584.0,
+          "wall_seconds": 82.92199613095727,
+          "evaluations": 4.0,
+          "failures": 0.0
+        },
+        "expected_actually_spent": {
+          "calls": 4.0,
+          "input_tokens": 3088.5,
+          "output_tokens": 584.0,
+          "wall_seconds": 82.92199613095727,
+          "evaluations": 4.0,
+          "failures": 0.0
+        },
+        "probability_target": 0.0,
+        "conditional_cost_to_target": null
+      }
+    },
+    "october": {
+      "order": [
+        "independent",
+        "fixed_september",
+        "best_leaf",
+        "revised"
+      ],
+      "first": [
+        "independent"
+      ],
+      "undefined": [],
+      "convention_pick": "independent",
+      "convention_result": {
+        "reached": false,
+        "cost_to_target": null,
+        "quality": 100.0,
+        "spent": {
+          "calls": 4,
+          "input_tokens": 2292,
+          "output_tokens": 802,
+          "wall_seconds": 112.70352846989408,
+          "evaluations": 4,
+          "failures": 0
+        },
+        "offered_discoveries": 4,
+        "status": "complete",
+        "stop": "max_discoveries",
+        "policy_error": null,
+        "final": {
+          "reached": false,
+          "cost_to_target": null,
+          "quality": 100.0,
+          "spent": {
+            "calls": 4,
+            "input_tokens": 2292,
+            "output_tokens": 802,
+            "wall_seconds": 112.70352846989408,
+            "evaluations": 4,
+            "failures": 0
+          }
+        },
+        "actually_spent": {
+          "calls": 4,
+          "input_tokens": 2292,
+          "output_tokens": 802,
+          "wall_seconds": 112.70352846989408,
+          "evaluations": 4,
+          "failures": 0
+        },
+        "seeded_discoveries": 0,
+        "scores": [
+          88.17252932866809,
+          100.0,
+          42.075,
+          100.0
+        ],
+        "champion": {
+          "node": "root",
+          "score": 100.0,
+          "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823"
+        },
+        "unseen": {
+          "heldout": {
+            "score": 100.0,
+            "valid": true,
+            "bins": [
+              218,
+              218,
+              209,
+              211,
+              212,
+              215,
+              212,
+              215,
+              208,
+              209,
+              216,
+              216,
+              214,
+              213,
+              209,
+              206,
+              219,
+              209,
+              208,
+              214
+            ]
+          },
+          "transfer": {
+            "score": 100.0,
+            "valid": true,
+            "bins": [
+              419,
+              411,
+              414,
+              422,
+              421,
+              424,
+              423,
+              427,
+              419,
+              427
+            ]
+          }
+        }
+      },
+      "uniform_over_tied_first": {
+        "arms": [
+          "independent"
+        ],
+        "expected_quality": 100.0,
+        "expected_spent": {
+          "calls": 4.0,
+          "input_tokens": 2292.0,
+          "output_tokens": 802.0,
+          "wall_seconds": 112.70352846989408,
+          "evaluations": 4.0,
+          "failures": 0.0
+        },
+        "expected_actually_spent": {
+          "calls": 4.0,
+          "input_tokens": 2292.0,
+          "output_tokens": 802.0,
+          "wall_seconds": 112.70352846989408,
+          "evaluations": 4.0,
+          "failures": 0.0
+        },
+        "probability_target": 0.0,
+        "conditional_cost_to_target": null
+      }
+    },
+    "quality_only": {
+      "order": [
+        "independent",
+        "best_leaf",
+        "fixed_september",
+        "revised"
+      ],
+      "first": [
+        "independent",
+        "best_leaf",
+        "fixed_september",
+        "revised"
+      ],
+      "undefined": [],
+      "convention_pick": "independent",
+      "convention_result": {
+        "reached": false,
+        "cost_to_target": null,
+        "quality": 100.0,
+        "spent": {
+          "calls": 4,
+          "input_tokens": 2292,
+          "output_tokens": 802,
+          "wall_seconds": 112.70352846989408,
+          "evaluations": 4,
+          "failures": 0
+        },
+        "offered_discoveries": 4,
+        "status": "complete",
+        "stop": "max_discoveries",
+        "policy_error": null,
+        "final": {
+          "reached": false,
+          "cost_to_target": null,
+          "quality": 100.0,
+          "spent": {
+            "calls": 4,
+            "input_tokens": 2292,
+            "output_tokens": 802,
+            "wall_seconds": 112.70352846989408,
+            "evaluations": 4,
+            "failures": 0
+          }
+        },
+        "actually_spent": {
+          "calls": 4,
+          "input_tokens": 2292,
+          "output_tokens": 802,
+          "wall_seconds": 112.70352846989408,
+          "evaluations": 4,
+          "failures": 0
+        },
+        "seeded_discoveries": 0,
+        "scores": [
+          88.17252932866809,
+          100.0,
+          42.075,
+          100.0
+        ],
+        "champion": {
+          "node": "root",
+          "score": 100.0,
+          "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823"
+        },
+        "unseen": {
+          "heldout": {
+            "score": 100.0,
+            "valid": true,
+            "bins": [
+              218,
+              218,
+              209,
+              211,
+              212,
+              215,
+              212,
+              215,
+              208,
+              209,
+              216,
+              216,
+              214,
+              213,
+              209,
+              206,
+              219,
+              209,
+              208,
+              214
+            ]
+          },
+          "transfer": {
+            "score": 100.0,
+            "valid": true,
+            "bins": [
+              419,
+              411,
+              414,
+              422,
+              421,
+              424,
+              423,
+              427,
+              419,
+              427
+            ]
+          }
+        }
+      },
+      "uniform_over_tied_first": {
+        "arms": [
+          "independent",
+          "best_leaf",
+          "fixed_september",
+          "revised"
+        ],
+        "expected_quality": 100.0,
+        "expected_spent": {
+          "calls": 4.0,
+          "input_tokens": 3108.25,
+          "output_tokens": 587.5,
+          "wall_seconds": 81.82907111343229,
+          "evaluations": 4.0,
+          "failures": 0.0
+        },
+        "expected_actually_spent": {
+          "calls": 4.0,
+          "input_tokens": 3108.25,
+          "output_tokens": 587.5,
+          "wall_seconds": 81.82907111343229,
+          "evaluations": 4.0,
+          "failures": 0.0
+        },
+        "probability_target": 0.0,
+        "conditional_cost_to_target": null
+      }
+    }
+  },
+  "rank_agreement": {
+    "september": {
+      "versus_primary": {
+        "tau_b": null,
+        "reason": "a ranking is constant, the denominator is zero"
+      },
+      "versus_quality_only": {
+        "tau_b": null,
+        "reason": "a ranking is constant, the denominator is zero"
+      }
+    },
+    "october": {
+      "versus_primary": {
+        "tau_b": null,
+        "reason": "a ranking is constant, the denominator is zero"
+      },
+      "versus_quality_only": {
+        "tau_b": null,
+        "reason": "a ranking is constant, the denominator is zero"
+      }
+    },
+    "quality_only": {
+      "versus_primary": {
+        "tau_b": null,
+        "reason": "a ranking is constant, the denominator is zero"
+      },
+      "versus_quality_only": {
+        "tau_b": null,
+        "reason": "a ranking is constant, the denominator is zero"
+      }
+    }
+  },
+  "root_unseen": {
+    "heldout": {
+      "score": 100.0,
+      "valid": true,
+      "bins": [
+        218,
+        218,
+        209,
+        211,
+        212,
+        215,
+        212,
+        215,
+        208,
+        209,
+        216,
+        216,
+        214,
+        213,
+        209,
+        206,
+        219,
+        209,
+        208,
+        214
+      ]
+    },
+    "transfer": {
+      "score": 100.0,
+      "valid": true,
+      "bins": [
+        419,
+        411,
+        414,
+        422,
+        421,
+        424,
+        423,
+        427,
+        419,
+        427
+      ]
+    }
+  },
+  "archive_diagnostics": [
+    {
+      "world": "development",
+      "discoveries": 4,
+      "valid": 4,
+      "best": 100.0,
+      "root": 100.0,
+      "branch_lengths": [
+        2,
+        2
+      ],
+      "october_scorable": true,
+      "notes": [
+        "no recorded discovery improves on the Best Fit root"
+      ]
+    },
+    {
+      "world": "ranking",
+      "discoveries": 4,
+      "valid": 4,
+      "best": 100.0,
+      "root": 100.0,
+      "branch_lengths": [
+        2,
+        2
+      ],
+      "october_scorable": true,
+      "notes": [
+        "all recorded discoveries have the same score; quality cannot separate policies",
+        "no recorded discovery improves on the Best Fit root",
+        "october: attainment of every valid cell exceeds 0.95; the reward mostly ranks request counts"
+      ]
+    }
+  ],
+  "coverage": {
+    "independent": {
+      "requests": 4,
+      "covered_by_same_lineage": 2,
+      "fraction": 0.5,
+      "requests_before_first_uncovered": 2,
+      "requests_after_end_of_archive": 0,
+      "uncovered": [
+        {
+          "round": 3,
+          "parent": "root",
+          "parent_archive_id": "root",
+          "covered": false,
+          "after_end_of_archive": false
+        },
+        {
+          "round": 4,
+          "parent": "root",
+          "parent_archive_id": "root",
+          "covered": false,
+          "after_end_of_archive": false
+        }
+      ],
+      "fraction_before_end_of_archive": 0.5
+    },
+    "best_leaf": {
+      "requests": 4,
+      "covered_by_same_lineage": 4,
+      "fraction": 1.0,
+      "requests_before_first_uncovered": 4,
+      "requests_after_end_of_archive": 0,
+      "uncovered": [],
+      "fraction_before_end_of_archive": 1.0
+    },
+    "fixed_september": {
+      "requests": 4,
+      "covered_by_same_lineage": 4,
+      "fraction": 1.0,
+      "requests_before_first_uncovered": 4,
+      "requests_after_end_of_archive": 0,
+      "uncovered": [],
+      "fraction_before_end_of_archive": 1.0
+    },
+    "revised": {
+      "requests": 4,
+      "covered_by_same_lineage": 2,
+      "fraction": 0.5,
+      "requests_before_first_uncovered": 2,
+      "requests_after_end_of_archive": 0,
+      "uncovered": [
+        {
+          "round": 3,
+          "parent": "n2",
+          "parent_archive_id": "n3",
+          "covered": false,
+          "after_end_of_archive": false
+        },
+        {
+          "round": 4,
+          "parent": "n2",
+          "parent_archive_id": "n3",
+          "covered": false,
+          "after_end_of_archive": false
+        }
+      ],
+      "fraction_before_end_of_archive": 0.5
+    }
+  },
+  "undefined_scores": {},
+  "seal_warnings": [
+    "independent: 2/4 requests covered",
+    "revised: 2/4 requests covered",
+    "september: tied first ['independent', 'revised']",
+    "quality_only: tied first ['independent', 'best_leaf', 'fixed_september', 'revised']"
+  ],
+  "costs": {
+    "by_bucket": {
+      "arm:best_leaf": {
+        "calls": 4,
+        "input_tokens": 3386,
+        "output_tokens": 728,
+        "call_seconds": 93.25491461739875,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 4,
+        "valid_evaluations": 4,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 10.608352064387873,
+        "replay_seconds": 0.0,
+        "policy_seconds": 0.18965596100315452
+      },
+      "arm:fixed_september": {
+        "calls": 4,
+        "input_tokens": 2870,
+        "output_tokens": 454,
+        "call_seconds": 60.31522083631717,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 4,
+        "valid_evaluations": 4,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 9.74066079664044,
+        "replay_seconds": 0.0,
+        "policy_seconds": 0.19500094885006547
+      },
+      "arm:fixed_stop": {
+        "calls": 1,
+        "input_tokens": 573,
+        "output_tokens": 233,
+        "call_seconds": 29.676026446046308,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 1,
+        "valid_evaluations": 1,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 3.1736005349084735,
+        "replay_seconds": 0.0,
+        "policy_seconds": 0.1954744670074433
+      },
+      "arm:independent": {
+        "calls": 4,
+        "input_tokens": 2292,
+        "output_tokens": 802,
+        "call_seconds": 102.2913479260169,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 4,
+        "valid_evaluations": 4,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 10.362848542630672,
+        "replay_seconds": 0.0,
+        "policy_seconds": 0.17702210485003889
+      },
+      "arm:independent_extension": {
+        "calls": 9,
+        "input_tokens": 5157,
+        "output_tokens": 1961,
+        "call_seconds": 250.07264381600544,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 9,
+        "valid_evaluations": 9,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 13.379895148798823,
+        "replay_seconds": 0.0,
+        "policy_seconds": 0.006714276038110256
+      },
+      "arm:revised": {
+        "calls": 4,
+        "input_tokens": 3885,
+        "output_tokens": 366,
+        "call_seconds": 47.71430193190463,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 4,
+        "valid_evaluations": 4,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 5.373653559014201,
+        "replay_seconds": 0.0,
+        "policy_seconds": 0.20127401198260486
+      },
+      "comparison:distinctness": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "call_seconds": 0.0,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 0,
+        "valid_evaluations": 0,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 0.0,
+        "replay_seconds": 7.953561984933913,
+        "policy_seconds": 0.0
+      },
+      "comparison:replay-scores": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "call_seconds": 0.0,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 0,
+        "valid_evaluations": 0,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 0.0,
+        "replay_seconds": 6.3948120411951095,
+        "policy_seconds": 0.0
+      },
+      "comparison:seal": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "call_seconds": 0.0,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 0,
+        "valid_evaluations": 0,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 0.0,
+        "replay_seconds": 0.0,
+        "policy_seconds": 0.0
+      },
+      "development:revision": {
+        "calls": 1,
+        "input_tokens": 1176,
+        "output_tokens": 172,
+        "call_seconds": 22.277723351027817,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 0,
+        "valid_evaluations": 0,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 0.0,
+        "replay_seconds": 11.617521529784426,
+        "policy_seconds": 0.0
+      },
+      "development:stop-tuning": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "call_seconds": 0.0,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 0,
+        "valid_evaluations": 0,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 0.0,
+        "replay_seconds": 4.254733544075862,
+        "policy_seconds": 0.0
+      },
+      "measurement:heldout": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "call_seconds": 0.0,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 1,
+        "valid_evaluations": 1,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 8.7547527118586,
+        "replay_seconds": 0.0,
+        "policy_seconds": 0.0
+      },
+      "measurement:transfer": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "call_seconds": 0.0,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 1,
+        "valid_evaluations": 1,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 9.080172451911494,
+        "replay_seconds": 0.0,
+        "policy_seconds": 0.0
+      },
+      "setup": {
+        "calls": 1,
+        "input_tokens": 39,
+        "output_tokens": 20,
+        "call_seconds": 2.6413443819619715,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 0,
+        "valid_evaluations": 0,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 0.0,
+        "replay_seconds": 0.0,
+        "policy_seconds": 0.0
+      },
+      "shared:archive-development": {
+        "calls": 4,
+        "input_tokens": 2929,
+        "output_tokens": 472,
+        "call_seconds": 63.94146232190542,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 4,
+        "valid_evaluations": 4,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 6.018852704903111,
+        "replay_seconds": 0.0,
+        "policy_seconds": 3.444799222052097e-05
+      },
+      "shared:archive-ranking": {
+        "calls": 4,
+        "input_tokens": 2857,
+        "output_tokens": 470,
+        "call_seconds": 63.064297976205125,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 4,
+        "valid_evaluations": 4,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 7.2382937031798065,
+        "replay_seconds": 0.0,
+        "policy_seconds": 1.647905446588993e-05
+      },
+      "shared:root": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "call_seconds": 0.0,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 3,
+        "valid_evaluations": 3,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 5.733517091255635,
+        "replay_seconds": 0.0,
+        "policy_seconds": 0.0
+      }
+    },
+    "per_arm": {
+      "independent": {
+        "calls": 4,
+        "input_tokens": 2292,
+        "output_tokens": 802,
+        "call_seconds": 102.2913479260169,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 4,
+        "valid_evaluations": 4,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 10.362848542630672,
+        "replay_seconds": 0.0,
+        "policy_seconds": 0.17702210485003889
+      },
+      "best_leaf": {
+        "calls": 4,
+        "input_tokens": 3386,
+        "output_tokens": 728,
+        "call_seconds": 93.25491461739875,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 4,
+        "valid_evaluations": 4,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 10.608352064387873,
+        "replay_seconds": 0.0,
+        "policy_seconds": 0.18965596100315452
+      },
+      "fixed_september": {
+        "calls": 4,
+        "input_tokens": 2870,
+        "output_tokens": 454,
+        "call_seconds": 60.31522083631717,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 4,
+        "valid_evaluations": 4,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 9.74066079664044,
+        "replay_seconds": 0.0,
+        "policy_seconds": 0.19500094885006547
+      },
+      "revised": {
+        "calls": 4,
+        "input_tokens": 3885,
+        "output_tokens": 366,
+        "call_seconds": 47.71430193190463,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 4,
+        "valid_evaluations": 4,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 5.373653559014201,
+        "replay_seconds": 0.0,
+        "policy_seconds": 0.20127401198260486
+      },
+      "fixed_stop": {
+        "calls": 1,
+        "input_tokens": 573,
+        "output_tokens": 233,
+        "call_seconds": 29.676026446046308,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 1,
+        "valid_evaluations": 1,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 3.1736005349084735,
+        "replay_seconds": 0.0,
+        "policy_seconds": 0.1954744670074433
+      },
+      "independent_extension": {
+        "calls": 9,
+        "input_tokens": 5157,
+        "output_tokens": 1961,
+        "call_seconds": 250.07264381600544,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 9,
+        "valid_evaluations": 9,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 13.379895148798823,
+        "replay_seconds": 0.0,
+        "policy_seconds": 0.006714276038110256
+      }
+    },
+    "shared": {
+      "calls": 8,
+      "input_tokens": 5786,
+      "output_tokens": 942,
+      "call_seconds": 127.00576029811054,
+      "candidate_errors": 0,
+      "infrastructure_errors": 0,
+      "lost_calls": 0,
+      "bounded_usage_calls": 0,
+      "evaluations": 11,
+      "valid_evaluations": 11,
+      "invalid_evaluations": 0,
+      "evaluation_seconds": 18.990663499338552,
+      "replay_seconds": 0.0,
+      "policy_seconds": 5.0927046686410904e-05
+    },
+    "development": {
+      "calls": 1,
+      "input_tokens": 1176,
+      "output_tokens": 172,
+      "call_seconds": 22.277723351027817,
+      "candidate_errors": 0,
+      "infrastructure_errors": 0,
+      "lost_calls": 0,
+      "bounded_usage_calls": 0,
+      "evaluations": 0,
+      "valid_evaluations": 0,
+      "invalid_evaluations": 0,
+      "evaluation_seconds": 0.0,
+      "replay_seconds": 15.872255073860288,
+      "policy_seconds": 0.0
+    },
+    "comparison_instrumentation": {
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "call_seconds": 0.0,
+      "candidate_errors": 0,
+      "infrastructure_errors": 0,
+      "lost_calls": 0,
+      "bounded_usage_calls": 0,
+      "evaluations": 0,
+      "valid_evaluations": 0,
+      "invalid_evaluations": 0,
+      "evaluation_seconds": 0.0,
+      "replay_seconds": 14.348374026129022,
+      "policy_seconds": 0.0
+    },
+    "blind_measurement": {
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "call_seconds": 0.0,
+      "candidate_errors": 0,
+      "infrastructure_errors": 0,
+      "lost_calls": 0,
+      "bounded_usage_calls": 0,
+      "evaluations": 2,
+      "valid_evaluations": 2,
+      "invalid_evaluations": 0,
+      "evaluation_seconds": 17.834925163770095,
+      "replay_seconds": 0.0,
+      "policy_seconds": 0.0
+    },
+    "setup": {
+      "calls": 1,
+      "input_tokens": 39,
+      "output_tokens": 20,
+      "call_seconds": 2.6413443819619715,
+      "candidate_errors": 0,
+      "infrastructure_errors": 0,
+      "lost_calls": 0,
+      "bounded_usage_calls": 0,
+      "evaluations": 0,
+      "valid_evaluations": 0,
+      "invalid_evaluations": 0,
+      "evaluation_seconds": 0.0,
+      "replay_seconds": 0.0,
+      "policy_seconds": 0.0
+    },
+    "everything": {
+      "calls": 36,
+      "input_tokens": 25164,
+      "output_tokens": 5678,
+      "call_seconds": 735.2492836047895,
+      "candidate_errors": 0,
+      "infrastructure_errors": 0,
+      "lost_calls": 0,
+      "bounded_usage_calls": 0,
+      "evaluations": 39,
+      "valid_evaluations": 39,
+      "invalid_evaluations": 0,
+      "evaluation_seconds": 89.46459930948913,
+      "replay_seconds": 30.22062909998931,
+      "policy_seconds": 0.9651926967781037
+    },
+    "selector_from_scratch": {
+      "independent": {
+        "calls": 13,
+        "input_tokens": 9254,
+        "output_tokens": 1916,
+        "call_seconds": 251.57483157515526,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 12,
+        "valid_evaluations": 12,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 23.61999495071359,
+        "replay_seconds": 18.012333570979536,
+        "policy_seconds": 0.1770730318967253
+      },
+      "best_leaf": {
+        "calls": 13,
+        "input_tokens": 10348,
+        "output_tokens": 1842,
+        "call_seconds": 242.53839826653711,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 12,
+        "valid_evaluations": 12,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 23.86549847247079,
+        "replay_seconds": 18.012333570979536,
+        "policy_seconds": 0.18970688804984093
+      },
+      "fixed_september": {
+        "calls": 13,
+        "input_tokens": 9832,
+        "output_tokens": 1568,
+        "call_seconds": 209.59870448545553,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 12,
+        "valid_evaluations": 12,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 22.997807204723358,
+        "replay_seconds": 18.012333570979536,
+        "policy_seconds": 0.19505187589675188
+      },
+      "revised": {
+        "calls": 13,
+        "input_tokens": 10847,
+        "output_tokens": 1480,
+        "call_seconds": 196.997785581043,
+        "candidate_errors": 0,
+        "infrastructure_errors": 0,
+        "lost_calls": 0,
+        "bounded_usage_calls": 0,
+        "evaluations": 12,
+        "valid_evaluations": 12,
+        "invalid_evaluations": 0,
+        "evaluation_seconds": 18.63079996709712,
+        "replay_seconds": 18.012333570979536,
+        "policy_seconds": 0.20132493902929127
+      }
+    },
+    "fixed_stop_from_scratch": {
+      "calls": 5,
+      "input_tokens": 3502,
+      "output_tokens": 705,
+      "call_seconds": 93.61748876795173,
+      "candidate_errors": 0,
+      "infrastructure_errors": 0,
+      "lost_calls": 0,
+      "bounded_usage_calls": 0,
+      "evaluations": 5,
+      "valid_evaluations": 5,
+      "invalid_evaluations": 0,
+      "evaluation_seconds": 9.192453239811584,
+      "replay_seconds": 4.254733544075862,
+      "policy_seconds": 0.19550891499966383
+    },
+    "fixed_september_marginal": {
+      "calls": 4,
+      "input_tokens": 2870,
+      "output_tokens": 454,
+      "call_seconds": 60.31522083631717,
+      "candidate_errors": 0,
+      "infrastructure_errors": 0,
+      "lost_calls": 0,
+      "bounded_usage_calls": 0,
+      "evaluations": 4,
+      "valid_evaluations": 4,
+      "invalid_evaluations": 0,
+      "evaluation_seconds": 9.74066079664044,
+      "replay_seconds": 0.0,
+      "policy_seconds": 0.19500094885006547
+    },
+    "archives": {
+      "calls": 8,
+      "input_tokens": 5786,
+      "output_tokens": 942,
+      "call_seconds": 127.00576029811054,
+      "candidate_errors": 0,
+      "infrastructure_errors": 0,
+      "lost_calls": 0,
+      "bounded_usage_calls": 0,
+      "evaluations": 8,
+      "valid_evaluations": 8,
+      "invalid_evaluations": 0,
+      "evaluation_seconds": 13.257146408082917,
+      "replay_seconds": 0.0,
+      "policy_seconds": 5.0927046686410904e-05
+    }
+  },
+  "clock": {
+    "started_utc": "2026-11-30T13:53:33+00:00",
+    "deadline_utc": "2026-11-30T16:53:33+00:00",
+    "started": 1796046813.0,
+    "deadline": 1796057613.0
+  },
+  "last_event_utc": "2026-11-30T16:18:19.004277+00:00",
+  "report_code_sha256": {
+    "at_prepare": "3da58af6dd1b019dbb8a64be5387c8ac2c5720ecb4b046c2b16bc3c68eeefa51",
+    "now": "2afcda48bbbc3c0892e6669a05cd17f04217bb482230be9e0491ead434667c97"
+  },
+  "unit_of_inference": "one block; streams, calls and batches are not independent replicates",
+  "notes": [
+    "wall_seconds cover whole batches; parallel call seconds are not summed as wall time",
+    "costs of censored arms are never used as costs to target",
+    "a call without reported usage is charged at its upper bound",
+    "calls, tokens and evaluations of an arm come from the ledger, attempts discarded by a failure included; wall_seconds and failures cover completed batches",
+    "schema 1 matched cost buckets by name prefix and added arm:independent_extension to selector_from_scratch.independent; schema 2 matches exact buckets"
+  ]
+}

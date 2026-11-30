@@ -1,0 +1,3656 @@
+{
+  "schema": 1,
+  "sealed_utc": "2026-11-30T16:07:11.110086+00:00",
+  "simulated": false,
+  "manifest_sha256": "5d9c531582c6e0884fb5b30774b608b860b71ee24649e3884ed7b81bab914b12",
+  "protocol_sha256": "df20c9c1f373e9883b4d682cbac186cdb0a0ed03c34c6465c0910f46c34072fe",
+  "ledger_head": "543763952d83c6e215747e3af53a0b7478b247f753d54afb6b4430b05cb84448",
+  "archives_sha256": {
+    "development": "09caf77dfe2f8e26cb5bfb7e32d04adb8dc75a70d6408f7a65474d78ebf979e5",
+    "ranking": "4693d7b11543155beeb75f3d11b76ac57f7aee79b8efe1035fb3cc3454ff68b0"
+  },
+  "target": 101.0,
+  "policies": {
+    "independent": {
+      "sha256": "62813d8aa99a497cbd490664820d7433aae34cb6f59ceaee9da918666b512edd",
+      "source": "def select(observation):\n    root = observation[\"root\"]\n    return [root] if root in observation[\"legal_parents\"] else []\n"
+    },
+    "best_leaf": {
+      "sha256": "0e78978106ad9418e0f4a5c6283ee209fc543704cef0b1ca7d2a025e34d9b291",
+      "source": "INITIAL_BRANCHES = 2\n\n\ndef select(observation):\n    root = observation[\"root\"]\n    legal = observation[\"legal_parents\"]\n    nodes = observation[\"nodes\"]\n    opened = sum(node[\"parent\"] == root for node in nodes)\n    if opened < INITIAL_BRANCHES and root in legal:\n        return [root]\n    leaves = [node for node in nodes if node[\"id\"] != root and node[\"id\"] in legal]\n    if not leaves:\n        return []\n    best = max(leaves, key=lambda node: (node[\"result\"][\"valid\"], node[\"result\"][\"score\"], -node[\"ordinal\"]))\n    return [best[\"id\"]]\n"
+    },
+    "fixed_september": {
+      "sha256": "ba36db6a7df8e8691bb706cf6da3ce70418e307ef095b1d76a5d190b83509790",
+      "source": "def select(observation):\n    width = observation[\"config\"][\"workers\"]\n    root = observation[\"root\"]\n    leaves = [node for node in observation[\"legal_parents\"] if node != root]\n    if len(leaves) < width:\n        return [root] + leaves[:width - 1]\n    return leaves[:width]\n"
+    },
+    "revised": {
+      "sha256": "355904db5dbea9b15818cac3b0841d4fcc2a9c744d63572d6a89a8ffd9675af4",
+      "source": "def select(observation):\n    workers = observation[\"config\"][\"workers\"]\n    legal = observation[\"legal_parents\"]\n    root = observation[\"root\"]\n    leaves = [n for n in legal if n != root]\n    \n    if len(leaves) > 0 and len(leaves) <= workers:\n        return leaves\n    \n    if root in legal:\n        return [root]\n    \n    return legal[:workers]"
+    },
+    "fixed_stop": {
+      "sha256": "ebd4f6254febba5e9fb72a8c17b640a98a2fd1ce37e494d454d28278e221369a",
+      "source": "def september(observation):\n    width = observation[\"config\"][\"workers\"]\n    root = observation[\"root\"]\n    leaves = [node for node in observation[\"legal_parents\"] if node != root]\n    if len(leaves) < width:\n        return [root] + leaves[:width - 1]\n    return leaves[:width]\n\n\nMAX_DISCOVERIES = 1\nPATIENCE = 1\n\n\ndef select(observation):\n    nodes = observation[\"nodes\"]\n    made = len(nodes) - 1\n    best = max(node[\"result\"][\"score\"] for node in nodes)\n    first_best = next(node[\"ordinal\"] for node in nodes if node[\"result\"][\"score\"] == best)\n    if made >= MAX_DISCOVERIES or made - first_best >= PATIENCE:\n        return []\n    return september(observation)[:MAX_DISCOVERIES - made]\n"
+    }
+  },
+  "panel": [
+    "independent",
+    "best_leaf",
+    "fixed_september",
+    "revised"
+  ],
+  "fourth_arm": {
+    "local_revision_status": "accepted",
+    "local_revision_reason": null,
+    "local_revision_sha256": "355904db5dbea9b15818cac3b0841d4fcc2a9c744d63572d6a89a8ffd9675af4",
+    "local_revision_cost": {
+      "calls": 1,
+      "input_tokens": 1176,
+      "output_tokens": 172,
+      "call_seconds": 22.277723351027817,
+      "candidate_errors": 0,
+      "infrastructure_errors": 0,
+      "lost_calls": 0,
+      "bounded_usage_calls": 0,
+      "evaluations": 0,
+      "valid_evaluations": 0,
+      "invalid_evaluations": 0,
+      "evaluation_seconds": 0.0,
+      "replay_seconds": 11.617521529784426,
+      "policy_seconds": 0.0
+    },
+    "local_revision_duplicate_of": [],
+    "fallback_applied": false,
+    "arm": "revised",
+    "distinct_policies": 4
+  },
+  "stop_tuning": {
+    "chosen": {
+      "max_discoveries": 1,
+      "patience": 1,
+      "policy_sha256": "ebd4f6254febba5e9fb72a8c17b640a98a2fd1ce37e494d454d28278e221369a",
+      "paid_to_target": [
+        null
+      ],
+      "reached": 0,
+      "quality": [
+        100.0
+      ],
+      "mean_quality": 100.0,
+      "requested": 1,
+      "uncovered_requests": 0
+    },
+    "grid": [
+      {
+        "max_discoveries": 1,
+        "patience": 1,
+        "policy_sha256": "ebd4f6254febba5e9fb72a8c17b640a98a2fd1ce37e494d454d28278e221369a",
+        "paid_to_target": [
+          null
+        ],
+        "reached": 0,
+        "quality": [
+          100.0
+        ],
+        "mean_quality": 100.0,
+        "requested": 1,
+        "uncovered_requests": 0
+      },
+      {
+        "max_discoveries": 1,
+        "patience": 2,
+        "policy_sha256": "d9dafc55ef087dfc36db089de5c59ca159f57c93183e4cf1977088c613b353bd",
+        "paid_to_target": [
+          null
+        ],
+        "reached": 0,
+        "quality": [
+          100.0
+        ],
+        "mean_quality": 100.0,
+        "requested": 1,
+        "uncovered_requests": 0
+      },
+      {
+        "max_discoveries": 1,
+        "patience": 3,
+        "policy_sha256": "320df8a78f64c8c452d39c1c7d718d200978b82baf1988e238fcd41a9074d66c",
+        "paid_to_target": [
+          null
+        ],
+        "reached": 0,
+        "quality": [
+          100.0
+        ],
+        "mean_quality": 100.0,
+        "requested": 1,
+        "uncovered_requests": 0
+      },
+      {
+        "max_discoveries": 1,
+        "patience": 4,
+        "policy_sha256": "9863479a23a439fa8287aaa250d0e06083c6c5bf54efdc88bbf4d283cc4105bd",
+        "paid_to_target": [
+          null
+        ],
+        "reached": 0,
+        "quality": [
+          100.0
+        ],
+        "mean_quality": 100.0,
+        "requested": 1,
+        "uncovered_requests": 0
+      },
+      {
+        "max_discoveries": 2,
+        "patience": 1,
+        "policy_sha256": "4c6d6af4cf655f563e0b7ffd53b554f3c8157bbfede1917941fdce8790eaf2a7",
+        "paid_to_target": [
+          null
+        ],
+        "reached": 0,
+        "quality": [
+          100.0
+        ],
+        "mean_quality": 100.0,
+        "requested": 1,
+        "uncovered_requests": 0
+      },
+      {
+        "max_discoveries": 2,
+        "patience": 2,
+        "policy_sha256": "4f3555a6c6643b5c5ceaa7a2f93fa7886361877cbca46d15778deb373253e4e9",
+        "paid_to_target": [
+          null
+        ],
+        "reached": 0,
+        "quality": [
+          100.0
+        ],
+        "mean_quality": 100.0,
+        "requested": 2,
+        "uncovered_requests": 0
+      },
+      {
+        "max_discoveries": 2,
+        "patience": 3,
+        "policy_sha256": "83a4367acd3cfd7cc88bb3135f09c524ad5da622b9482666b3750b270be7b095",
+        "paid_to_target": [
+          null
+        ],
+        "reached": 0,
+        "quality": [
+          100.0
+        ],
+        "mean_quality": 100.0,
+        "requested": 2,
+        "uncovered_requests": 0
+      },
+      {
+        "max_discoveries": 2,
+        "patience": 4,
+        "policy_sha256": "6580ebe9f1f4d62c11acb0601ade7a72ba31914d4cda54b2a39bf8b8adfe12c6",
+        "paid_to_target": [
+          null
+        ],
+        "reached": 0,
+        "quality": [
+          100.0
+        ],
+        "mean_quality": 100.0,
+        "requested": 2,
+        "uncovered_requests": 0
+      },
+      {
+        "max_discoveries": 3,
+        "patience": 1,
+        "policy_sha256": "d679b61b39b817baf37eb3ad89983b7c63eb415bd22b724fb70fb3ee94facb4e",
+        "paid_to_target": [
+          null
+        ],
+        "reached": 0,
+        "quality": [
+          100.0
+        ],
+        "mean_quality": 100.0,
+        "requested": 1,
+        "uncovered_requests": 0
+      },
+      {
+        "max_discoveries": 3,
+        "patience": 2,
+        "policy_sha256": "3d87388f1a568e85bdbad24094867b9b827be2fb2f15e7058f8287c254259abc",
+        "paid_to_target": [
+          null
+        ],
+        "reached": 0,
+        "quality": [
+          100.0
+        ],
+        "mean_quality": 100.0,
+        "requested": 3,
+        "uncovered_requests": 0
+      },
+      {
+        "max_discoveries": 3,
+        "patience": 3,
+        "policy_sha256": "74a8385eec39650e0c9cabb4e1c90b63815563b19fcd8706c81d4e2021815184",
+        "paid_to_target": [
+          null
+        ],
+        "reached": 0,
+        "quality": [
+          100.0
+        ],
+        "mean_quality": 100.0,
+        "requested": 3,
+        "uncovered_requests": 0
+      },
+      {
+        "max_discoveries": 3,
+        "patience": 4,
+        "policy_sha256": "e4564bec683618925d4828fb7218cca28af9da8445910a4ee4c0d09ecd155016",
+        "paid_to_target": [
+          null
+        ],
+        "reached": 0,
+        "quality": [
+          100.0
+        ],
+        "mean_quality": 100.0,
+        "requested": 3,
+        "uncovered_requests": 0
+      },
+      {
+        "max_discoveries": 4,
+        "patience": 1,
+        "policy_sha256": "9b5d000700b567b718357daa5463509fac8109ef87f5e8fc6127b25a155aee73",
+        "paid_to_target": [
+          null
+        ],
+        "reached": 0,
+        "quality": [
+          100.0
+        ],
+        "mean_quality": 100.0,
+        "requested": 1,
+        "uncovered_requests": 0
+      },
+      {
+        "max_discoveries": 4,
+        "patience": 2,
+        "policy_sha256": "f0be37890543846bc176c589ca2442df6b47347a27a2877a7495711dea6f2003",
+        "paid_to_target": [
+          null
+        ],
+        "reached": 0,
+        "quality": [
+          100.0
+        ],
+        "mean_quality": 100.0,
+        "requested": 3,
+        "uncovered_requests": 0
+      },
+      {
+        "max_discoveries": 4,
+        "patience": 3,
+        "policy_sha256": "2166516d6a7f4b15204ba814900226b3bb63a61519a796e465f90c1ca0daa10b",
+        "paid_to_target": [
+          null
+        ],
+        "reached": 0,
+        "quality": [
+          100.0
+        ],
+        "mean_quality": 100.0,
+        "requested": 3,
+        "uncovered_requests": 0
+      },
+      {
+        "max_discoveries": 4,
+        "patience": 4,
+        "policy_sha256": "7dc6260bf678adcfefc1654365803b356f4a1988718f257161fd0e4cf9d9e413",
+        "paid_to_target": [
+          null
+        ],
+        "reached": 0,
+        "quality": [
+          100.0
+        ],
+        "mean_quality": 100.0,
+        "requested": 4,
+        "uncovered_requests": 0
+      }
+    ]
+  },
+  "predictions": {
+    "independent": {
+      "policy_sha256": "62813d8aa99a497cbd490664820d7433aae34cb6f59ceaee9da918666b512edd",
+      "september": 99.985,
+      "october": 0.45,
+      "quality_only": 100.0,
+      "october_undefined_reason": null,
+      "october_official_returned_reward": 0.45,
+      "october_is_sentinel": false,
+      "october_deployed_beta_reward": 0.45,
+      "october_masked_requests": 0,
+      "coverage": {
+        "requests": 4,
+        "covered_by_same_lineage": 2,
+        "fraction": 0.5,
+        "requests_before_first_uncovered": 2,
+        "requests_after_end_of_archive": 0,
+        "uncovered": [
+          {
+            "round": 3,
+            "parent": "root",
+            "parent_archive_id": "root",
+            "covered": false,
+            "after_end_of_archive": false
+          },
+          {
+            "round": 4,
+            "parent": "root",
+            "parent_archive_id": "root",
+            "covered": false,
+            "after_end_of_archive": false
+          }
+        ],
+        "fraction_before_end_of_archive": 0.5
+      },
+      "september_detail": {
+        "stop": "max_discoveries",
+        "requests": [
+          {
+            "round": 1,
+            "parent": "root",
+            "parent_archive_id": "root",
+            "covered": true,
+            "after_end_of_archive": false
+          },
+          {
+            "round": 2,
+            "parent": "root",
+            "parent_archive_id": "root",
+            "covered": true,
+            "after_end_of_archive": false
+          },
+          {
+            "round": 3,
+            "parent": "root",
+            "parent_archive_id": "root",
+            "covered": false,
+            "after_end_of_archive": false
+          },
+          {
+            "round": 4,
+            "parent": "root",
+            "parent_archive_id": "root",
+            "covered": false,
+            "after_end_of_archive": false
+          }
+        ],
+        "masked_requests": 0,
+        "batches": [
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "root"
+          ]
+        ],
+        "cells": [
+          [
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ]
+          ],
+          [],
+          []
+        ],
+        "revealed": [
+          "n1",
+          "n2"
+        ],
+        "steps": [
+          {
+            "paid": 1,
+            "scores": [
+              100.0
+            ]
+          },
+          {
+            "paid": 1,
+            "scores": [
+              100.0
+            ]
+          },
+          {
+            "paid": 1,
+            "scores": []
+          },
+          {
+            "paid": 1,
+            "scores": []
+          }
+        ],
+        "best_quality": 100.0,
+        "N": 2,
+        "k": 4,
+        "score": 99.985
+      },
+      "october_detail": {
+        "reward": 0.45,
+        "undefined_reason": null,
+        "official_returned_reward": 0.45,
+        "is_sentinel": false,
+        "unscored_worlds": [],
+        "deployed_beta_reward": 0.45,
+        "pareto": {
+          "auc": 0.5,
+          "parallel_penalty": 1.0,
+          "parallelism_weight": 0.05,
+          "reward": 0.45,
+          "method": "mean per-trace normalized budget<->attainment hypervolume minus worker-capped sequential-round penalty",
+          "n_traces_scored": 1,
+          "per_trace": [
+            {
+              "name": "ranking",
+              "run_best": 100.0,
+              "n_evaluated": 4,
+              "auc": 0.5,
+              "parallel_penalty": 1.0,
+              "front": [
+                {
+                  "beta": 0.0,
+                  "total_budget": 2.0,
+                  "attain": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        "grid": [
+          {
+            "beta": 0.0,
+            "status": "ok",
+            "per_trace": [
+              {
+                "name": "ranking",
+                "best": 100.0,
+                "total_budget": 2,
+                "decision_rounds": 2,
+                "effective_sequential_rounds": 2,
+                "batch_sizes": [
+                  1,
+                  1
+                ],
+                "run_best": 100.0,
+                "n_evaluated": 4
+              }
+            ]
+          },
+          {
+            "beta": 0.25,
+            "status": "ok",
+            "per_trace": [
+              {
+                "name": "ranking",
+                "best": 100.0,
+                "total_budget": 2,
+                "decision_rounds": 2,
+                "effective_sequential_rounds": 2,
+                "batch_sizes": [
+                  1,
+                  1
+                ],
+                "run_best": 100.0,
+                "n_evaluated": 4
+              }
+            ]
+          },
+          {
+            "beta": 0.5,
+            "status": "ok",
+            "per_trace": [
+              {
+                "name": "ranking",
+                "best": 100.0,
+                "total_budget": 2,
+                "decision_rounds": 2,
+                "effective_sequential_rounds": 2,
+                "batch_sizes": [
+                  1,
+                  1
+                ],
+                "run_best": 100.0,
+                "n_evaluated": 4
+              }
+            ]
+          },
+          {
+            "beta": 0.75,
+            "status": "ok",
+            "per_trace": [
+              {
+                "name": "ranking",
+                "best": 100.0,
+                "total_budget": 2,
+                "decision_rounds": 2,
+                "effective_sequential_rounds": 2,
+                "batch_sizes": [
+                  1,
+                  1
+                ],
+                "run_best": 100.0,
+                "n_evaluated": 4
+              }
+            ]
+          },
+          {
+            "beta": 1.0,
+            "status": "ok",
+            "per_trace": [
+              {
+                "name": "ranking",
+                "best": 100.0,
+                "total_budget": 2,
+                "decision_rounds": 2,
+                "effective_sequential_rounds": 2,
+                "batch_sizes": [
+                  1,
+                  1
+                ],
+                "run_best": 100.0,
+                "n_evaluated": 4
+              }
+            ]
+          }
+        ],
+        "trajectories": [
+          {
+            "beta": 0.0,
+            "world": "ranking",
+            "stop": "policy_stop",
+            "requests": [
+              {
+                "round": 1,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              }
+            ],
+            "masked_requests": 0,
+            "batches": [
+              [
+                "root"
+              ],
+              [
+                "root"
+              ]
+            ],
+            "cells": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ]
+              ]
+            ],
+            "revealed": [
+              "n1",
+              "n2"
+            ],
+            "steps": [
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              }
+            ],
+            "best_quality": 100.0
+          },
+          {
+            "beta": 0.25,
+            "world": "ranking",
+            "stop": "policy_stop",
+            "requests": [
+              {
+                "round": 1,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              }
+            ],
+            "masked_requests": 0,
+            "batches": [
+              [
+                "root"
+              ],
+              [
+                "root"
+              ]
+            ],
+            "cells": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ]
+              ]
+            ],
+            "revealed": [
+              "n1",
+              "n2"
+            ],
+            "steps": [
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              }
+            ],
+            "best_quality": 100.0
+          },
+          {
+            "beta": 0.5,
+            "world": "ranking",
+            "stop": "policy_stop",
+            "requests": [
+              {
+                "round": 1,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              }
+            ],
+            "masked_requests": 0,
+            "batches": [
+              [
+                "root"
+              ],
+              [
+                "root"
+              ]
+            ],
+            "cells": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ]
+              ]
+            ],
+            "revealed": [
+              "n1",
+              "n2"
+            ],
+            "steps": [
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              }
+            ],
+            "best_quality": 100.0
+          },
+          {
+            "beta": 0.75,
+            "world": "ranking",
+            "stop": "policy_stop",
+            "requests": [
+              {
+                "round": 1,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              }
+            ],
+            "masked_requests": 0,
+            "batches": [
+              [
+                "root"
+              ],
+              [
+                "root"
+              ]
+            ],
+            "cells": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ]
+              ]
+            ],
+            "revealed": [
+              "n1",
+              "n2"
+            ],
+            "steps": [
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              }
+            ],
+            "best_quality": 100.0
+          },
+          {
+            "beta": 1.0,
+            "world": "ranking",
+            "stop": "policy_stop",
+            "requests": [
+              {
+                "round": 1,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              }
+            ],
+            "masked_requests": 0,
+            "batches": [
+              [
+                "root"
+              ],
+              [
+                "root"
+              ]
+            ],
+            "cells": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ]
+              ]
+            ],
+            "revealed": [
+              "n1",
+              "n2"
+            ],
+            "steps": [
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              }
+            ],
+            "best_quality": 100.0
+          }
+        ]
+      }
+    },
+    "best_leaf": {
+      "policy_sha256": "0e78978106ad9418e0f4a5c6283ee209fc543704cef0b1ca7d2a025e34d9b291",
+      "september": 99.97,
+      "october": -0.05,
+      "quality_only": 100.0,
+      "october_undefined_reason": null,
+      "october_official_returned_reward": -0.05,
+      "october_is_sentinel": false,
+      "october_deployed_beta_reward": -0.05,
+      "october_masked_requests": 0,
+      "coverage": {
+        "requests": 4,
+        "covered_by_same_lineage": 4,
+        "fraction": 1.0,
+        "requests_before_first_uncovered": 4,
+        "requests_after_end_of_archive": 0,
+        "uncovered": [],
+        "fraction_before_end_of_archive": 1.0
+      },
+      "september_detail": {
+        "stop": "max_discoveries",
+        "requests": [
+          {
+            "round": 1,
+            "parent": "root",
+            "parent_archive_id": "root",
+            "covered": true,
+            "after_end_of_archive": false
+          },
+          {
+            "round": 2,
+            "parent": "root",
+            "parent_archive_id": "root",
+            "covered": true,
+            "after_end_of_archive": false
+          },
+          {
+            "round": 3,
+            "parent": "n1",
+            "parent_archive_id": "n1",
+            "covered": true,
+            "after_end_of_archive": false
+          },
+          {
+            "round": 4,
+            "parent": "n2",
+            "parent_archive_id": "n2",
+            "covered": true,
+            "after_end_of_archive": false
+          }
+        ],
+        "masked_requests": 0,
+        "batches": [
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "n1"
+          ],
+          [
+            "n2"
+          ]
+        ],
+        "cells": [
+          [
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "revealed": [
+          "n1",
+          "n2",
+          "n3",
+          "n4"
+        ],
+        "steps": [
+          {
+            "paid": 1,
+            "scores": [
+              100.0
+            ]
+          },
+          {
+            "paid": 1,
+            "scores": [
+              100.0
+            ]
+          },
+          {
+            "paid": 1,
+            "scores": [
+              100.0
+            ]
+          },
+          {
+            "paid": 1,
+            "scores": [
+              100.0
+            ]
+          }
+        ],
+        "best_quality": 100.0,
+        "N": 4,
+        "k": 4,
+        "score": 99.97
+      },
+      "october_detail": {
+        "reward": -0.05,
+        "undefined_reason": null,
+        "official_returned_reward": -0.05,
+        "is_sentinel": false,
+        "unscored_worlds": [],
+        "deployed_beta_reward": -0.05,
+        "pareto": {
+          "auc": 0.0,
+          "parallel_penalty": 1.0,
+          "parallelism_weight": 0.05,
+          "reward": -0.05,
+          "method": "mean per-trace normalized budget<->attainment hypervolume minus worker-capped sequential-round penalty",
+          "n_traces_scored": 1,
+          "per_trace": [
+            {
+              "name": "ranking",
+              "run_best": 100.0,
+              "n_evaluated": 4,
+              "auc": 0.0,
+              "parallel_penalty": 1.0,
+              "front": [
+                {
+                  "beta": 0.0,
+                  "total_budget": 4.0,
+                  "attain": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        "grid": [
+          {
+            "beta": 0.0,
+            "status": "ok",
+            "per_trace": [
+              {
+                "name": "ranking",
+                "best": 100.0,
+                "total_budget": 4,
+                "decision_rounds": 4,
+                "effective_sequential_rounds": 4,
+                "batch_sizes": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "run_best": 100.0,
+                "n_evaluated": 4
+              }
+            ]
+          },
+          {
+            "beta": 0.25,
+            "status": "ok",
+            "per_trace": [
+              {
+                "name": "ranking",
+                "best": 100.0,
+                "total_budget": 4,
+                "decision_rounds": 4,
+                "effective_sequential_rounds": 4,
+                "batch_sizes": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "run_best": 100.0,
+                "n_evaluated": 4
+              }
+            ]
+          },
+          {
+            "beta": 0.5,
+            "status": "ok",
+            "per_trace": [
+              {
+                "name": "ranking",
+                "best": 100.0,
+                "total_budget": 4,
+                "decision_rounds": 4,
+                "effective_sequential_rounds": 4,
+                "batch_sizes": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "run_best": 100.0,
+                "n_evaluated": 4
+              }
+            ]
+          },
+          {
+            "beta": 0.75,
+            "status": "ok",
+            "per_trace": [
+              {
+                "name": "ranking",
+                "best": 100.0,
+                "total_budget": 4,
+                "decision_rounds": 4,
+                "effective_sequential_rounds": 4,
+                "batch_sizes": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "run_best": 100.0,
+                "n_evaluated": 4
+              }
+            ]
+          },
+          {
+            "beta": 1.0,
+            "status": "ok",
+            "per_trace": [
+              {
+                "name": "ranking",
+                "best": 100.0,
+                "total_budget": 4,
+                "decision_rounds": 4,
+                "effective_sequential_rounds": 4,
+                "batch_sizes": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "run_best": 100.0,
+                "n_evaluated": 4
+              }
+            ]
+          }
+        ],
+        "trajectories": [
+          {
+            "beta": 0.0,
+            "world": "ranking",
+            "stop": "max_discoveries",
+            "requests": [
+              {
+                "round": 1,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 3,
+                "parent": "n1",
+                "parent_archive_id": "n1",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 4,
+                "parent": "n2",
+                "parent_archive_id": "n2",
+                "covered": true,
+                "after_end_of_archive": false
+              }
+            ],
+            "masked_requests": 0,
+            "batches": [
+              [
+                "root"
+              ],
+              [
+                "root"
+              ],
+              [
+                "n1"
+              ],
+              [
+                "n2"
+              ]
+            ],
+            "cells": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "revealed": [
+              "n1",
+              "n2",
+              "n3",
+              "n4"
+            ],
+            "steps": [
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              }
+            ],
+            "best_quality": 100.0
+          },
+          {
+            "beta": 0.25,
+            "world": "ranking",
+            "stop": "max_discoveries",
+            "requests": [
+              {
+                "round": 1,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 3,
+                "parent": "n1",
+                "parent_archive_id": "n1",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 4,
+                "parent": "n2",
+                "parent_archive_id": "n2",
+                "covered": true,
+                "after_end_of_archive": false
+              }
+            ],
+            "masked_requests": 0,
+            "batches": [
+              [
+                "root"
+              ],
+              [
+                "root"
+              ],
+              [
+                "n1"
+              ],
+              [
+                "n2"
+              ]
+            ],
+            "cells": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "revealed": [
+              "n1",
+              "n2",
+              "n3",
+              "n4"
+            ],
+            "steps": [
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              }
+            ],
+            "best_quality": 100.0
+          },
+          {
+            "beta": 0.5,
+            "world": "ranking",
+            "stop": "max_discoveries",
+            "requests": [
+              {
+                "round": 1,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 3,
+                "parent": "n1",
+                "parent_archive_id": "n1",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 4,
+                "parent": "n2",
+                "parent_archive_id": "n2",
+                "covered": true,
+                "after_end_of_archive": false
+              }
+            ],
+            "masked_requests": 0,
+            "batches": [
+              [
+                "root"
+              ],
+              [
+                "root"
+              ],
+              [
+                "n1"
+              ],
+              [
+                "n2"
+              ]
+            ],
+            "cells": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "revealed": [
+              "n1",
+              "n2",
+              "n3",
+              "n4"
+            ],
+            "steps": [
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              }
+            ],
+            "best_quality": 100.0
+          },
+          {
+            "beta": 0.75,
+            "world": "ranking",
+            "stop": "max_discoveries",
+            "requests": [
+              {
+                "round": 1,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 3,
+                "parent": "n1",
+                "parent_archive_id": "n1",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 4,
+                "parent": "n2",
+                "parent_archive_id": "n2",
+                "covered": true,
+                "after_end_of_archive": false
+              }
+            ],
+            "masked_requests": 0,
+            "batches": [
+              [
+                "root"
+              ],
+              [
+                "root"
+              ],
+              [
+                "n1"
+              ],
+              [
+                "n2"
+              ]
+            ],
+            "cells": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "revealed": [
+              "n1",
+              "n2",
+              "n3",
+              "n4"
+            ],
+            "steps": [
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              }
+            ],
+            "best_quality": 100.0
+          },
+          {
+            "beta": 1.0,
+            "world": "ranking",
+            "stop": "max_discoveries",
+            "requests": [
+              {
+                "round": 1,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 3,
+                "parent": "n1",
+                "parent_archive_id": "n1",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 4,
+                "parent": "n2",
+                "parent_archive_id": "n2",
+                "covered": true,
+                "after_end_of_archive": false
+              }
+            ],
+            "masked_requests": 0,
+            "batches": [
+              [
+                "root"
+              ],
+              [
+                "root"
+              ],
+              [
+                "n1"
+              ],
+              [
+                "n2"
+              ]
+            ],
+            "cells": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "revealed": [
+              "n1",
+              "n2",
+              "n3",
+              "n4"
+            ],
+            "steps": [
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              }
+            ],
+            "best_quality": 100.0
+          }
+        ]
+      }
+    },
+    "fixed_september": {
+      "policy_sha256": "ba36db6a7df8e8691bb706cf6da3ce70418e307ef095b1d76a5d190b83509790",
+      "september": 99.97333333333333,
+      "october": 0.21666666666666667,
+      "quality_only": 100.0,
+      "october_undefined_reason": null,
+      "october_official_returned_reward": 0.21666666666666667,
+      "october_is_sentinel": false,
+      "october_deployed_beta_reward": 0.21666666666666667,
+      "october_masked_requests": 5,
+      "coverage": {
+        "requests": 4,
+        "covered_by_same_lineage": 4,
+        "fraction": 1.0,
+        "requests_before_first_uncovered": 4,
+        "requests_after_end_of_archive": 0,
+        "uncovered": [],
+        "fraction_before_end_of_archive": 1.0
+      },
+      "september_detail": {
+        "stop": "max_discoveries",
+        "requests": [
+          {
+            "round": 1,
+            "parent": "root",
+            "parent_archive_id": "root",
+            "covered": true,
+            "after_end_of_archive": false
+          },
+          {
+            "round": 2,
+            "parent": "root",
+            "parent_archive_id": "root",
+            "covered": true,
+            "after_end_of_archive": false
+          },
+          {
+            "round": 2,
+            "parent": "n1",
+            "parent_archive_id": "n1",
+            "covered": true,
+            "after_end_of_archive": false
+          },
+          {
+            "round": 3,
+            "parent": "n2",
+            "parent_archive_id": "n2",
+            "covered": true,
+            "after_end_of_archive": false
+          }
+        ],
+        "masked_requests": 0,
+        "batches": [
+          [
+            "root"
+          ],
+          [
+            "root",
+            "n1"
+          ],
+          [
+            "n2"
+          ]
+        ],
+        "cells": [
+          [
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "revealed": [
+          "n1",
+          "n2",
+          "n3",
+          "n4"
+        ],
+        "steps": [
+          {
+            "paid": 1,
+            "scores": [
+              100.0
+            ]
+          },
+          {
+            "paid": 2,
+            "scores": [
+              100.0,
+              100.0
+            ]
+          },
+          {
+            "paid": 1,
+            "scores": [
+              100.0
+            ]
+          }
+        ],
+        "best_quality": 100.0,
+        "N": 4,
+        "k": 3,
+        "score": 99.97333333333333
+      },
+      "october_detail": {
+        "reward": 0.21666666666666667,
+        "undefined_reason": null,
+        "official_returned_reward": 0.21666666666666667,
+        "is_sentinel": false,
+        "unscored_worlds": [],
+        "deployed_beta_reward": 0.21666666666666667,
+        "pareto": {
+          "auc": 0.25,
+          "parallel_penalty": 0.6666666666666666,
+          "parallelism_weight": 0.05,
+          "reward": 0.21666666666666667,
+          "method": "mean per-trace normalized budget<->attainment hypervolume minus worker-capped sequential-round penalty",
+          "n_traces_scored": 1,
+          "per_trace": [
+            {
+              "name": "ranking",
+              "run_best": 100.0,
+              "n_evaluated": 4,
+              "auc": 0.25,
+              "parallel_penalty": 0.6666666666666666,
+              "front": [
+                {
+                  "beta": 0.0,
+                  "total_budget": 3.0,
+                  "attain": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        "grid": [
+          {
+            "beta": 0.0,
+            "status": "ok",
+            "per_trace": [
+              {
+                "name": "ranking",
+                "best": 100.0,
+                "total_budget": 3,
+                "decision_rounds": 2,
+                "effective_sequential_rounds": 2,
+                "batch_sizes": [
+                  1,
+                  2
+                ],
+                "run_best": 100.0,
+                "n_evaluated": 4
+              }
+            ]
+          },
+          {
+            "beta": 0.25,
+            "status": "ok",
+            "per_trace": [
+              {
+                "name": "ranking",
+                "best": 100.0,
+                "total_budget": 3,
+                "decision_rounds": 2,
+                "effective_sequential_rounds": 2,
+                "batch_sizes": [
+                  1,
+                  2
+                ],
+                "run_best": 100.0,
+                "n_evaluated": 4
+              }
+            ]
+          },
+          {
+            "beta": 0.5,
+            "status": "ok",
+            "per_trace": [
+              {
+                "name": "ranking",
+                "best": 100.0,
+                "total_budget": 3,
+                "decision_rounds": 2,
+                "effective_sequential_rounds": 2,
+                "batch_sizes": [
+                  1,
+                  2
+                ],
+                "run_best": 100.0,
+                "n_evaluated": 4
+              }
+            ]
+          },
+          {
+            "beta": 0.75,
+            "status": "ok",
+            "per_trace": [
+              {
+                "name": "ranking",
+                "best": 100.0,
+                "total_budget": 3,
+                "decision_rounds": 2,
+                "effective_sequential_rounds": 2,
+                "batch_sizes": [
+                  1,
+                  2
+                ],
+                "run_best": 100.0,
+                "n_evaluated": 4
+              }
+            ]
+          },
+          {
+            "beta": 1.0,
+            "status": "ok",
+            "per_trace": [
+              {
+                "name": "ranking",
+                "best": 100.0,
+                "total_budget": 3,
+                "decision_rounds": 2,
+                "effective_sequential_rounds": 2,
+                "batch_sizes": [
+                  1,
+                  2
+                ],
+                "run_best": 100.0,
+                "n_evaluated": 4
+              }
+            ]
+          }
+        ],
+        "trajectories": [
+          {
+            "beta": 0.0,
+            "world": "ranking",
+            "stop": "all_requests_masked",
+            "requests": [
+              {
+                "round": 1,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "n1",
+                "parent_archive_id": "n1",
+                "covered": true,
+                "after_end_of_archive": false
+              }
+            ],
+            "masked_requests": 1,
+            "batches": [
+              [
+                "root"
+              ],
+              [
+                "root",
+                "n1"
+              ]
+            ],
+            "cells": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            ],
+            "revealed": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "steps": [
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 2,
+                "scores": [
+                  100.0,
+                  100.0
+                ]
+              }
+            ],
+            "best_quality": 100.0
+          },
+          {
+            "beta": 0.25,
+            "world": "ranking",
+            "stop": "all_requests_masked",
+            "requests": [
+              {
+                "round": 1,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "n1",
+                "parent_archive_id": "n1",
+                "covered": true,
+                "after_end_of_archive": false
+              }
+            ],
+            "masked_requests": 1,
+            "batches": [
+              [
+                "root"
+              ],
+              [
+                "root",
+                "n1"
+              ]
+            ],
+            "cells": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            ],
+            "revealed": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "steps": [
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 2,
+                "scores": [
+                  100.0,
+                  100.0
+                ]
+              }
+            ],
+            "best_quality": 100.0
+          },
+          {
+            "beta": 0.5,
+            "world": "ranking",
+            "stop": "all_requests_masked",
+            "requests": [
+              {
+                "round": 1,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "n1",
+                "parent_archive_id": "n1",
+                "covered": true,
+                "after_end_of_archive": false
+              }
+            ],
+            "masked_requests": 1,
+            "batches": [
+              [
+                "root"
+              ],
+              [
+                "root",
+                "n1"
+              ]
+            ],
+            "cells": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            ],
+            "revealed": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "steps": [
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 2,
+                "scores": [
+                  100.0,
+                  100.0
+                ]
+              }
+            ],
+            "best_quality": 100.0
+          },
+          {
+            "beta": 0.75,
+            "world": "ranking",
+            "stop": "all_requests_masked",
+            "requests": [
+              {
+                "round": 1,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "n1",
+                "parent_archive_id": "n1",
+                "covered": true,
+                "after_end_of_archive": false
+              }
+            ],
+            "masked_requests": 1,
+            "batches": [
+              [
+                "root"
+              ],
+              [
+                "root",
+                "n1"
+              ]
+            ],
+            "cells": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            ],
+            "revealed": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "steps": [
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 2,
+                "scores": [
+                  100.0,
+                  100.0
+                ]
+              }
+            ],
+            "best_quality": 100.0
+          },
+          {
+            "beta": 1.0,
+            "world": "ranking",
+            "stop": "all_requests_masked",
+            "requests": [
+              {
+                "round": 1,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "n1",
+                "parent_archive_id": "n1",
+                "covered": true,
+                "after_end_of_archive": false
+              }
+            ],
+            "masked_requests": 1,
+            "batches": [
+              [
+                "root"
+              ],
+              [
+                "root",
+                "n1"
+              ]
+            ],
+            "cells": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            ],
+            "revealed": [
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "steps": [
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 2,
+                "scores": [
+                  100.0,
+                  100.0
+                ]
+              }
+            ],
+            "best_quality": 100.0
+          }
+        ]
+      }
+    },
+    "revised": {
+      "policy_sha256": "355904db5dbea9b15818cac3b0841d4fcc2a9c744d63572d6a89a8ffd9675af4",
+      "september": 99.985,
+      "october": -0.05,
+      "quality_only": 100.0,
+      "october_undefined_reason": null,
+      "october_official_returned_reward": -0.05,
+      "october_is_sentinel": false,
+      "october_deployed_beta_reward": -0.05,
+      "october_masked_requests": 0,
+      "coverage": {
+        "requests": 4,
+        "covered_by_same_lineage": 2,
+        "fraction": 0.5,
+        "requests_before_first_uncovered": 2,
+        "requests_after_end_of_archive": 0,
+        "uncovered": [
+          {
+            "round": 3,
+            "parent": "n2",
+            "parent_archive_id": "n3",
+            "covered": false,
+            "after_end_of_archive": false
+          },
+          {
+            "round": 4,
+            "parent": "n2",
+            "parent_archive_id": "n3",
+            "covered": false,
+            "after_end_of_archive": false
+          }
+        ],
+        "fraction_before_end_of_archive": 0.5
+      },
+      "september_detail": {
+        "stop": "max_discoveries",
+        "requests": [
+          {
+            "round": 1,
+            "parent": "root",
+            "parent_archive_id": "root",
+            "covered": true,
+            "after_end_of_archive": false
+          },
+          {
+            "round": 2,
+            "parent": "n1",
+            "parent_archive_id": "n1",
+            "covered": true,
+            "after_end_of_archive": false
+          },
+          {
+            "round": 3,
+            "parent": "n2",
+            "parent_archive_id": "n3",
+            "covered": false,
+            "after_end_of_archive": false
+          },
+          {
+            "round": 4,
+            "parent": "n2",
+            "parent_archive_id": "n3",
+            "covered": false,
+            "after_end_of_archive": false
+          }
+        ],
+        "masked_requests": 0,
+        "batches": [
+          [
+            "root"
+          ],
+          [
+            "n1"
+          ],
+          [
+            "n2"
+          ],
+          [
+            "n2"
+          ]
+        ],
+        "cells": [
+          [
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [],
+          []
+        ],
+        "revealed": [
+          "n1",
+          "n3"
+        ],
+        "steps": [
+          {
+            "paid": 1,
+            "scores": [
+              100.0
+            ]
+          },
+          {
+            "paid": 1,
+            "scores": [
+              100.0
+            ]
+          },
+          {
+            "paid": 1,
+            "scores": []
+          },
+          {
+            "paid": 1,
+            "scores": []
+          }
+        ],
+        "best_quality": 100.0,
+        "N": 2,
+        "k": 4,
+        "score": 99.985
+      },
+      "october_detail": {
+        "reward": -0.05,
+        "undefined_reason": null,
+        "official_returned_reward": -0.05,
+        "is_sentinel": false,
+        "unscored_worlds": [],
+        "deployed_beta_reward": -0.05,
+        "pareto": {
+          "auc": 0.0,
+          "parallel_penalty": 1.0,
+          "parallelism_weight": 0.05,
+          "reward": -0.05,
+          "method": "mean per-trace normalized budget<->attainment hypervolume minus worker-capped sequential-round penalty",
+          "n_traces_scored": 1,
+          "per_trace": [
+            {
+              "name": "ranking",
+              "run_best": 100.0,
+              "n_evaluated": 4,
+              "auc": 0.0,
+              "parallel_penalty": 1.0,
+              "front": [
+                {
+                  "beta": 0.0,
+                  "total_budget": 4.0,
+                  "attain": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        "grid": [
+          {
+            "beta": 0.0,
+            "status": "ok",
+            "per_trace": [
+              {
+                "name": "ranking",
+                "best": 100.0,
+                "total_budget": 4,
+                "decision_rounds": 4,
+                "effective_sequential_rounds": 4,
+                "batch_sizes": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "run_best": 100.0,
+                "n_evaluated": 4
+              }
+            ]
+          },
+          {
+            "beta": 0.25,
+            "status": "ok",
+            "per_trace": [
+              {
+                "name": "ranking",
+                "best": 100.0,
+                "total_budget": 4,
+                "decision_rounds": 4,
+                "effective_sequential_rounds": 4,
+                "batch_sizes": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "run_best": 100.0,
+                "n_evaluated": 4
+              }
+            ]
+          },
+          {
+            "beta": 0.5,
+            "status": "ok",
+            "per_trace": [
+              {
+                "name": "ranking",
+                "best": 100.0,
+                "total_budget": 4,
+                "decision_rounds": 4,
+                "effective_sequential_rounds": 4,
+                "batch_sizes": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "run_best": 100.0,
+                "n_evaluated": 4
+              }
+            ]
+          },
+          {
+            "beta": 0.75,
+            "status": "ok",
+            "per_trace": [
+              {
+                "name": "ranking",
+                "best": 100.0,
+                "total_budget": 4,
+                "decision_rounds": 4,
+                "effective_sequential_rounds": 4,
+                "batch_sizes": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "run_best": 100.0,
+                "n_evaluated": 4
+              }
+            ]
+          },
+          {
+            "beta": 1.0,
+            "status": "ok",
+            "per_trace": [
+              {
+                "name": "ranking",
+                "best": 100.0,
+                "total_budget": 4,
+                "decision_rounds": 4,
+                "effective_sequential_rounds": 4,
+                "batch_sizes": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "run_best": 100.0,
+                "n_evaluated": 4
+              }
+            ]
+          }
+        ],
+        "trajectories": [
+          {
+            "beta": 0.0,
+            "world": "ranking",
+            "stop": "max_discoveries",
+            "requests": [
+              {
+                "round": 1,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "n1",
+                "parent_archive_id": "n1",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 3,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 4,
+                "parent": "n3",
+                "parent_archive_id": "n2",
+                "covered": true,
+                "after_end_of_archive": false
+              }
+            ],
+            "masked_requests": 0,
+            "batches": [
+              [
+                "root"
+              ],
+              [
+                "n1"
+              ],
+              [
+                "root"
+              ],
+              [
+                "n3"
+              ]
+            ],
+            "cells": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "revealed": [
+              "n1",
+              "n3",
+              "n2",
+              "n4"
+            ],
+            "steps": [
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              }
+            ],
+            "best_quality": 100.0
+          },
+          {
+            "beta": 0.25,
+            "world": "ranking",
+            "stop": "max_discoveries",
+            "requests": [
+              {
+                "round": 1,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "n1",
+                "parent_archive_id": "n1",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 3,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 4,
+                "parent": "n3",
+                "parent_archive_id": "n2",
+                "covered": true,
+                "after_end_of_archive": false
+              }
+            ],
+            "masked_requests": 0,
+            "batches": [
+              [
+                "root"
+              ],
+              [
+                "n1"
+              ],
+              [
+                "root"
+              ],
+              [
+                "n3"
+              ]
+            ],
+            "cells": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "revealed": [
+              "n1",
+              "n3",
+              "n2",
+              "n4"
+            ],
+            "steps": [
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              }
+            ],
+            "best_quality": 100.0
+          },
+          {
+            "beta": 0.5,
+            "world": "ranking",
+            "stop": "max_discoveries",
+            "requests": [
+              {
+                "round": 1,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "n1",
+                "parent_archive_id": "n1",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 3,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 4,
+                "parent": "n3",
+                "parent_archive_id": "n2",
+                "covered": true,
+                "after_end_of_archive": false
+              }
+            ],
+            "masked_requests": 0,
+            "batches": [
+              [
+                "root"
+              ],
+              [
+                "n1"
+              ],
+              [
+                "root"
+              ],
+              [
+                "n3"
+              ]
+            ],
+            "cells": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "revealed": [
+              "n1",
+              "n3",
+              "n2",
+              "n4"
+            ],
+            "steps": [
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              }
+            ],
+            "best_quality": 100.0
+          },
+          {
+            "beta": 0.75,
+            "world": "ranking",
+            "stop": "max_discoveries",
+            "requests": [
+              {
+                "round": 1,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "n1",
+                "parent_archive_id": "n1",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 3,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 4,
+                "parent": "n3",
+                "parent_archive_id": "n2",
+                "covered": true,
+                "after_end_of_archive": false
+              }
+            ],
+            "masked_requests": 0,
+            "batches": [
+              [
+                "root"
+              ],
+              [
+                "n1"
+              ],
+              [
+                "root"
+              ],
+              [
+                "n3"
+              ]
+            ],
+            "cells": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "revealed": [
+              "n1",
+              "n3",
+              "n2",
+              "n4"
+            ],
+            "steps": [
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              }
+            ],
+            "best_quality": 100.0
+          },
+          {
+            "beta": 1.0,
+            "world": "ranking",
+            "stop": "max_discoveries",
+            "requests": [
+              {
+                "round": 1,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 2,
+                "parent": "n1",
+                "parent_archive_id": "n1",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 3,
+                "parent": "root",
+                "parent_archive_id": "root",
+                "covered": true,
+                "after_end_of_archive": false
+              },
+              {
+                "round": 4,
+                "parent": "n3",
+                "parent_archive_id": "n2",
+                "covered": true,
+                "after_end_of_archive": false
+              }
+            ],
+            "masked_requests": 0,
+            "batches": [
+              [
+                "root"
+              ],
+              [
+                "n1"
+              ],
+              [
+                "root"
+              ],
+              [
+                "n3"
+              ]
+            ],
+            "cells": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "revealed": [
+              "n1",
+              "n3",
+              "n2",
+              "n4"
+            ],
+            "steps": [
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              },
+              {
+                "paid": 1,
+                "scores": [
+                  100.0
+                ]
+              }
+            ],
+            "best_quality": 100.0
+          }
+        ]
+      }
+    }
+  },
+  "rankings": {
+    "september": {
+      "values": {
+        "independent": 99.985,
+        "best_leaf": 99.97,
+        "fixed_september": 99.97333333333333,
+        "revised": 99.985
+      },
+      "order": [
+        "independent",
+        "revised",
+        "fixed_september",
+        "best_leaf"
+      ],
+      "first": [
+        "independent",
+        "revised"
+      ],
+      "convention_pick": "independent",
+      "undefined": []
+    },
+    "october": {
+      "values": {
+        "independent": 0.45,
+        "best_leaf": -0.05,
+        "fixed_september": 0.21666666666666667,
+        "revised": -0.05
+      },
+      "order": [
+        "independent",
+        "fixed_september",
+        "best_leaf",
+        "revised"
+      ],
+      "first": [
+        "independent"
+      ],
+      "convention_pick": "independent",
+      "undefined": []
+    },
+    "quality_only": {
+      "values": {
+        "independent": 100.0,
+        "best_leaf": 100.0,
+        "fixed_september": 100.0,
+        "revised": 100.0
+      },
+      "order": [
+        "independent",
+        "best_leaf",
+        "fixed_september",
+        "revised"
+      ],
+      "first": [
+        "independent",
+        "best_leaf",
+        "fixed_september",
+        "revised"
+      ],
+      "convention_pick": "independent",
+      "undefined": []
+    }
+  },
+  "distinctness": {
+    "synthetic_worlds": [
+      "synthetic-rising",
+      "synthetic-falling",
+      "synthetic-failures",
+      "synthetic-late-branch"
+    ],
+    "pairs": [
+      {
+        "pair": [
+          "independent",
+          "best_leaf"
+        ],
+        "same_source": false,
+        "same_on_synthetic": false,
+        "same_on_archives": false
+      },
+      {
+        "pair": [
+          "independent",
+          "fixed_september"
+        ],
+        "same_source": false,
+        "same_on_synthetic": false,
+        "same_on_archives": false
+      },
+      {
+        "pair": [
+          "independent",
+          "revised"
+        ],
+        "same_source": false,
+        "same_on_synthetic": false,
+        "same_on_archives": false
+      },
+      {
+        "pair": [
+          "independent",
+          "fixed_stop"
+        ],
+        "same_source": false,
+        "same_on_synthetic": false,
+        "same_on_archives": false
+      },
+      {
+        "pair": [
+          "best_leaf",
+          "fixed_september"
+        ],
+        "same_source": false,
+        "same_on_synthetic": false,
+        "same_on_archives": false
+      },
+      {
+        "pair": [
+          "best_leaf",
+          "revised"
+        ],
+        "same_source": false,
+        "same_on_synthetic": false,
+        "same_on_archives": false
+      },
+      {
+        "pair": [
+          "best_leaf",
+          "fixed_stop"
+        ],
+        "same_source": false,
+        "same_on_synthetic": false,
+        "same_on_archives": false
+      },
+      {
+        "pair": [
+          "fixed_september",
+          "revised"
+        ],
+        "same_source": false,
+        "same_on_synthetic": false,
+        "same_on_archives": false
+      },
+      {
+        "pair": [
+          "fixed_september",
+          "fixed_stop"
+        ],
+        "same_source": false,
+        "same_on_synthetic": false,
+        "same_on_archives": false
+      },
+      {
+        "pair": [
+          "revised",
+          "fixed_stop"
+        ],
+        "same_source": false,
+        "same_on_synthetic": false,
+        "same_on_archives": false
+      }
+    ],
+    "criterion": "same source SHA-256, or the same ordered batches on every synthetic tree",
+    "synthetic_batches": {
+      "independent": [
+        [
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "root"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "root"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "root"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "root"
+          ]
+        ]
+      ],
+      "best_leaf": [
+        [
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "n2"
+          ],
+          [
+            "n3"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "n1"
+          ],
+          [
+            "n2"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "n2"
+          ],
+          [
+            "n1"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "n2"
+          ],
+          [
+            "n3"
+          ]
+        ]
+      ],
+      "fixed_september": [
+        [
+          [
+            "root"
+          ],
+          [
+            "root",
+            "n1"
+          ],
+          [
+            "n2"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "root",
+            "n1"
+          ],
+          [
+            "n2"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "root",
+            "n1"
+          ],
+          [
+            "n2"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "root",
+            "n1"
+          ],
+          [
+            "n2"
+          ]
+        ]
+      ],
+      "revised": [
+        [
+          [
+            "root"
+          ],
+          [
+            "n1"
+          ],
+          [
+            "n2"
+          ],
+          [
+            "n3"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "n1"
+          ],
+          [
+            "n2"
+          ],
+          [
+            "n3"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "n1"
+          ],
+          [
+            "n2"
+          ],
+          [
+            "n3"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "n1"
+          ],
+          [
+            "n2"
+          ],
+          [
+            "n3"
+          ]
+        ]
+      ],
+      "fixed_stop": [
+        [
+          [
+            "root"
+          ]
+        ],
+        [
+          [
+            "root"
+          ]
+        ],
+        [
+          [
+            "root"
+          ]
+        ],
+        [
+          [
+            "root"
+          ]
+        ]
+      ]
+    },
+    "all_distinct_on_synthetic": true
+  },
+  "archive_diagnostics": [
+    {
+      "world": "development",
+      "discoveries": 4,
+      "valid": 4,
+      "best": 100.0,
+      "root": 100.0,
+      "branch_lengths": [
+        2,
+        2
+      ],
+      "october_scorable": true,
+      "notes": [
+        "no recorded discovery improves on the Best Fit root"
+      ]
+    },
+    {
+      "world": "ranking",
+      "discoveries": 4,
+      "valid": 4,
+      "best": 100.0,
+      "root": 100.0,
+      "branch_lengths": [
+        2,
+        2
+      ],
+      "october_scorable": true,
+      "notes": [
+        "all recorded discoveries have the same score; quality cannot separate policies",
+        "no recorded discovery improves on the Best Fit root",
+        "october: attainment of every valid cell exceeds 0.95; the reward mostly ranks request counts"
+      ]
+    }
+  ],
+  "arm_order": [
+    "independent",
+    "best_leaf",
+    "fixed_stop",
+    "revised",
+    "fixed_september"
+  ],
+  "warnings": [
+    "independent: 2/4 requests covered",
+    "revised: 2/4 requests covered",
+    "september: tied first ['independent', 'revised']",
+    "quality_only: tied first ['independent', 'best_leaf', 'fixed_september', 'revised']"
+  ],
+  "blocking_warnings_accepted": [],
+  "cost_before_seal": {
+    "calls": 10,
+    "input_tokens": 7001,
+    "output_tokens": 1134,
+    "call_seconds": 151.92482803110033,
+    "candidate_errors": 0,
+    "infrastructure_errors": 0,
+    "lost_calls": 0,
+    "bounded_usage_calls": 0,
+    "evaluations": 10,
+    "valid_evaluations": 10,
+    "invalid_evaluations": 0,
+    "evaluation_seconds": 17.655288018286228,
+    "replay_seconds": 30.22062909998931,
+    "policy_seconds": 5.0927046686410904e-05
+  },
+  "october_scope": {
+    "called": "_pareto_summary and _trace_auc executed from the pinned official eval.py",
+    "ported": "TraceEnv replay legality, batch order, ceil(batch/workers) rounds, best_so_far from 0",
+    "quality_scale": "raw Q divided by the best recorded Q of the archive, clipped to [0, 1]",
+    "root": "excluded; it is the official baseline, not a cell",
+    "reference_budget": "recorded discoveries of the archive",
+    "policy_budget": "the same cap on requested discoveries as online; official eval passes none",
+    "unavailable_parents": "hidden from legal_parents; a request for one is dropped and counted"
+  }
+}

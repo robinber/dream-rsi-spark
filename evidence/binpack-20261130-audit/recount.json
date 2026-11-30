@@ -1,0 +1,152 @@
+{
+  "simulated": false,
+  "target": 101.0,
+  "integrity": {
+    "ledger_events": 163,
+    "ledger_head": "080fd3effc57d41233c9b4bb57545bd088ecf18b7a4e4d16b04f0f4f091bca51",
+    "seal_sha256": "49522b9d9ce813c1fc9f432582db4f3b961aafd21655008ab841a3e49a9fe0a7",
+    "seal_in_ledger": true,
+    "archives_match_seal": true,
+    "protocol_matches_manifest": true,
+    "streams_regenerate": {
+      "development": true,
+      "ranking": true,
+      "search": true,
+      "heldout": true,
+      "transfer": true
+    },
+    "code_changed_since_prepare": [
+      "binpack/__main__.py",
+      "binpack/audit.py",
+      "binpack/block.py",
+      "binpack/recount.py",
+      "binpack/report.py"
+    ]
+  },
+  "counts": {
+    "physical_calls_in_ledger": 36,
+    "input_tokens_in_ledger": 25164,
+    "output_tokens_in_ledger": 5678,
+    "evaluations": 39,
+    "calls_by_arm_at_deployment": {
+      "independent": 4,
+      "best_leaf": 4,
+      "fixed_september": 4,
+      "revised": 4,
+      "fixed_stop": 1,
+      "independent_extension": 9
+    },
+    "selector_from_scratch": {
+      "independent": 13,
+      "best_leaf": 13,
+      "fixed_september": 13,
+      "revised": 13
+    },
+    "fixed_stop_from_scratch": 5,
+    "independent_trajectory_with_extension": 13,
+    "arms_reaching_target": 0,
+    "best_quality_by_arm": {
+      "best_leaf": 100.0,
+      "fixed_september": 100.0,
+      "fixed_stop": 100.0,
+      "independent": 100.0,
+      "independent_extension": 100.0,
+      "revised": 100.0
+    },
+    "best_fit_root": {
+      "quality": 100.0,
+      "calls": 0
+    }
+  },
+  "rank_agreement": {
+    "september": {
+      "versus_primary": {
+        "tau_b": null,
+        "reason": "a ranking is constant, the denominator is zero"
+      },
+      "versus_quality_only": {
+        "tau_b": null,
+        "reason": "a ranking is constant, the denominator is zero"
+      }
+    },
+    "october": {
+      "versus_primary": {
+        "tau_b": null,
+        "reason": "a ranking is constant, the denominator is zero"
+      },
+      "versus_quality_only": {
+        "tau_b": null,
+        "reason": "a ranking is constant, the denominator is zero"
+      }
+    },
+    "quality_only": {
+      "versus_primary": {
+        "tau_b": null,
+        "reason": "a ranking is constant, the denominator is zero"
+      },
+      "versus_quality_only": {
+        "tau_b": null,
+        "reason": "a ranking is constant, the denominator is zero"
+      }
+    }
+  },
+  "differences_from_stored_report": {
+    "costs.selector_from_scratch.independent.call_seconds": [
+      501.6474753911607,
+      251.57483157515526
+    ],
+    "costs.selector_from_scratch.independent.calls": [
+      22,
+      13
+    ],
+    "costs.selector_from_scratch.independent.evaluation_seconds": [
+      36.99989009951241,
+      23.61999495071359
+    ],
+    "costs.selector_from_scratch.independent.evaluations": [
+      21,
+      12
+    ],
+    "costs.selector_from_scratch.independent.input_tokens": [
+      14411,
+      9254
+    ],
+    "costs.selector_from_scratch.independent.output_tokens": [
+      3877,
+      1916
+    ],
+    "costs.selector_from_scratch.independent.policy_seconds": [
+      0.18378730793483555,
+      0.1770730318967253
+    ],
+    "costs.selector_from_scratch.independent.valid_evaluations": [
+      21,
+      12
+    ],
+    "notes": [
+      [
+        "wall_seconds cover whole batches; parallel call seconds are not summed as wall time",
+        "costs of censored arms are never used as costs to target",
+        "a call without reported usage is charged at its upper bound"
+      ],
+      [
+        "wall_seconds cover whole batches; parallel call seconds are not summed as wall time",
+        "costs of censored arms are never used as costs to target",
+        "a call without reported usage is charged at its upper bound",
+        "calls, tokens and evaluations of an arm come from the ledger, attempts discarded by a failure included; wall_seconds and failures cover completed batches",
+        "schema 1 matched cost buckets by name prefix and added arm:independent_extension to selector_from_scratch.independent; schema 2 matches exact buckets"
+      ]
+    ],
+    "report_code_sha256": [
+      null,
+      {
+        "at_prepare": "3da58af6dd1b019dbb8a64be5387c8ac2c5720ecb4b046c2b16bc3c68eeefa51",
+        "now": "2afcda48bbbc3c0892e6669a05cd17f04217bb482230be9e0491ead434667c97"
+      }
+    ],
+    "schema": [
+      1,
+      2
+    ]
+  }
+}

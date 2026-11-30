@@ -230,7 +230,7 @@ class QwenAgent:
     def develop(self, request):
         return self._request("development", request)
 
-    def _request(self, role, request):
+    def _request(self, role, request, *, overrides=None, timeout=None):
         # The complete request is serialized; no summaries or silent truncation.
         body = {"model": self._settings.model,
                 "messages": [{"role": "system", "content": self._prompts[role]},
@@ -238,7 +238,7 @@ class QwenAgent:
                 "max_tokens": self._settings.max_tokens, "temperature": self._settings.temperature,
                 "top_p": 0.95, "top_k": 20, "reasoning_effort": "low",
                 "chat_template_kwargs": {"enable_thinking": False, "preserve_thinking": False},
-                "response_format": _RESPONSE_FORMAT, "stream": False}
+                "response_format": _RESPONSE_FORMAT, "stream": False, **(overrides or {})}
         outgoing = _json(body)
         call_id = uuid.uuid4().hex
         path = self._log_dir / f"{call_id}-{role}.json"
@@ -256,7 +256,7 @@ class QwenAgent:
                                headers={"Content-Type": "application/json", "Accept": "application/json"},
                                method="POST")
             try:
-                with self._opener.open(req, timeout=self._settings.timeout) as response:
+                with self._opener.open(req, timeout=timeout or self._settings.timeout) as response:
                     record["http_status"] = response.status
                     raw = response.read()
             except error.HTTPError as exc:

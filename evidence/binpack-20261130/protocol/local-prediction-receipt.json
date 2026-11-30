@@ -1,0 +1,25 @@
+{
+  "received_utc": "2026-11-30T16:07:31.231627+00:00",
+  "sha256": "b723ade1f1c404fa4933281390993815cbc7ef84c60df1a7d3a91a4bc0530a4d",
+  "seal": "49522b9d9ce813c1fc9f432582db4f3b961aafd21655008ab841a3e49a9fe0a7",
+  "predictions": {
+    "september": [
+      "independent",
+      "revised",
+      "fixed_september",
+      "best_leaf"
+    ],
+    "october": [
+      "independent",
+      "fixed_september",
+      "best_leaf",
+      "revised"
+    ],
+    "quality_only": [
+      "independent",
+      "best_leaf",
+      "fixed_september",
+      "revised"
+    ]
+  }
+}

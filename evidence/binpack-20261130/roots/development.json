@@ -1,0 +1,60 @@
+{
+  "id": "root-development",
+  "nodes": [
+    {
+      "id": "root",
+      "parent": null,
+      "ordinal": 0,
+      "workspace": {
+        "candidate.cuh": "def priority(item, bins):\n    return [-(remaining - item) for remaining in bins]\n",
+        "proposal.md": "Best Fit."
+      },
+      "result": {
+        "diagnostics": "",
+        "metrics": {
+          "best_fit_bins": [
+            212,
+            208,
+            209,
+            215,
+            211,
+            206,
+            211,
+            209
+          ],
+          "bins": [
+            212,
+            208,
+            209,
+            215,
+            211,
+            206,
+            211,
+            209
+          ],
+          "evaluation_seconds": 2.2715476490557194,
+          "lower_bounds": [
+            201,
+            198,
+            197,
+            204,
+            201,
+            196,
+            201,
+            200
+          ],
+          "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823",
+          "stream_set": "development",
+          "streams_sha256": "c894ad7d241445f4846e5d65f3e5285f34dce4ebde6dcc792f7b696b5c726156"
+        },
+        "score": 100.0,
+        "valid": true
+      },
+      "generation": {},
+      "workspace_sha256": "00843711d4122e8fcb900ea0551c0586d110877dc6b2efd3529e6ef5ab0ac2fd"
+    }
+  ],
+  "batches": [],
+  "policy_sha256": "",
+  "history_ids": []
+}

@@ -1,0 +1,69 @@
+{
+  "id": "58213754f437490cbbe61ef348002f9b",
+  "role": "probe",
+  "started_utc": "2026-11-30T16:04:42.743553+00:00",
+  "elapsed_seconds": 2.6236690569203347,
+  "http_status": 200,
+  "status": "succeeded",
+  "request": {
+    "chat_template_kwargs": {
+      "enable_thinking": false,
+      "preserve_thinking": false
+    },
+    "max_tokens": 64,
+    "messages": [
+      {
+        "content": "Return exactly the JSON object requested by the user.",
+        "role": "system"
+      },
+      {
+        "content": "{\"proposal\": \"ready\", \"source\": \"ready\"}",
+        "role": "user"
+      }
+    ],
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "reasoning_effort": "low",
+    "response_format": {
+      "json_schema": {
+        "name": "dream_rsi_candidate",
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "proposal": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "proposal"
+          ],
+          "type": "object"
+        },
+        "strict": true
+      },
+      "type": "json_schema"
+    },
+    "seed": 175959964,
+    "stream": false,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "request_body_sha256": "dc0e8a7b0780bd1bb5e7cae538a4f208d59b6ce350c506bfa0e94994277037c5",
+  "response_body_sha256": "37c2c972047a47ba537f03fcd148e0b2edcd4b0ae37fa2d1cdd88945173dacdb",
+  "response": {
+    "completion_id_sha256": "d61298047adc6cd78a0447223b9c78ae2800e6b808673c15a0ff2d47419aaa77",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "finish_reason": "stop",
+    "content": "{\n  \"proposal\": \"ready\",\n  \"source\": \"ready\"\n}",
+    "usage": {
+      "prompt_tokens": 39,
+      "total_tokens": 59,
+      "completion_tokens": 20,
+      "prompt_tokens_details": null
+    }
+  }
+}

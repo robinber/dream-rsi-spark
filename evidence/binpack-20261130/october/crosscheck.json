@@ -1,0 +1,83 @@
+{
+  "elapsed_cpu_wall_s": 0.011216888204216957,
+  "upstream_commit": "8ec35bd2538220517ce1bfca4282db21b8c518db",
+  "scope": "Legality, exposures and score under recorded action batches. Does not independently choose actions.",
+  "policies": {
+    "independent": {
+      "adapter_reward": 0.45,
+      "upstream_reward": 0.45,
+      "statuses": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "per_beta_agreement": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "agree": true
+    },
+    "best_leaf": {
+      "adapter_reward": -0.05,
+      "upstream_reward": -0.05,
+      "statuses": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "per_beta_agreement": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "agree": true
+    },
+    "fixed_september": {
+      "adapter_reward": 0.21666666666666667,
+      "upstream_reward": 0.21666666666666667,
+      "statuses": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "per_beta_agreement": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "agree": true
+    },
+    "revised": {
+      "adapter_reward": -0.05,
+      "upstream_reward": -0.05,
+      "statuses": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "per_beta_agreement": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "agree": true
+    }
+  }
+}

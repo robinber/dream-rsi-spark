@@ -19,6 +19,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 dream_rsi = ["kernels/*.cu", "kernels/*.cuh", "kernels/*.in"]
+"dream_rsi.binpack" = ["official/*"]
 
 [project.urls]
 Repository = "https://github.com/robinber/dream-rsi-spark"

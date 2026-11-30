@@ -1,0 +1,60 @@
+{
+  "id": "root-search",
+  "nodes": [
+    {
+      "id": "root",
+      "parent": null,
+      "ordinal": 0,
+      "workspace": {
+        "candidate.cuh": "def priority(item, bins):\n    return [-(remaining - item) for remaining in bins]\n",
+        "proposal.md": "Best Fit."
+      },
+      "result": {
+        "diagnostics": "",
+        "metrics": {
+          "best_fit_bins": [
+            215,
+            213,
+            206,
+            207,
+            207,
+            214,
+            211,
+            210
+          ],
+          "bins": [
+            215,
+            213,
+            206,
+            207,
+            207,
+            214,
+            211,
+            210
+          ],
+          "evaluation_seconds": 1.3353754810523242,
+          "lower_bounds": [
+            204,
+            203,
+            197,
+            196,
+            197,
+            203,
+            200,
+            200
+          ],
+          "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823",
+          "stream_set": "search",
+          "streams_sha256": "b2b4ef764b6ccba36eb5ba71a6919ca41340b9667528750bc69770d70de3e4b4"
+        },
+        "score": 100.0,
+        "valid": true
+      },
+      "generation": {},
+      "workspace_sha256": "00843711d4122e8fcb900ea0551c0586d110877dc6b2efd3529e6ef5ab0ac2fd"
+    }
+  ],
+  "batches": [],
+  "policy_sha256": "",
+  "history_ids": []
+}

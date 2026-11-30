@@ -1,0 +1,12 @@
+{
+  "window_started": "2026-11-30T13:53:33Z",
+  "gpu_reserved": "2026-11-30T15:58:52Z",
+  "gpu_released": "2026-11-30T16:18:00Z",
+  "operator_released": "2026-11-30T16:18:37Z",
+  "acquisition_utc": {
+    "begin_pull": "2026-11-30T14:01:32Z",
+    "end_pull": "2026-11-30T14:30:06Z",
+    "begin_weights": "2026-11-30T14:30:06Z",
+    "end_weights": "2026-11-30T15:58:37Z"
+  }
+}

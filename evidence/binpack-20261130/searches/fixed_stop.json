@@ -1,0 +1,161 @@
+{
+  "name": "fixed_stop",
+  "world": {
+    "id": "fixed_stop",
+    "nodes": [
+      {
+        "id": "root",
+        "parent": null,
+        "ordinal": 0,
+        "workspace": {
+          "candidate.cuh": "def priority(item, bins):\n    return [-(remaining - item) for remaining in bins]\n",
+          "proposal.md": "Best Fit."
+        },
+        "result": {
+          "diagnostics": "",
+          "metrics": {
+            "best_fit_bins": [
+              215,
+              213,
+              206,
+              207,
+              207,
+              214,
+              211,
+              210
+            ],
+            "bins": [
+              215,
+              213,
+              206,
+              207,
+              207,
+              214,
+              211,
+              210
+            ],
+            "evaluation_seconds": 1.3353754810523242,
+            "lower_bounds": [
+              204,
+              203,
+              197,
+              196,
+              197,
+              203,
+              200,
+              200
+            ],
+            "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823",
+            "stream_set": "search",
+            "streams_sha256": "b2b4ef764b6ccba36eb5ba71a6919ca41340b9667528750bc69770d70de3e4b4"
+          },
+          "score": 100.0,
+          "valid": true
+        },
+        "generation": {},
+        "workspace_sha256": "00843711d4122e8fcb900ea0551c0586d110877dc6b2efd3529e6ef5ab0ac2fd"
+      },
+      {
+        "id": "n1",
+        "parent": "root",
+        "ordinal": 1,
+        "workspace": {
+          "candidate.cuh": "import math\n\ndef priority(item, bins):\n    n = len(bins)\n    if n == 1:\n        return [0.0]\n    new_cap = bins[-1]\n    scores = []\n    for i, cap in enumerate(bins):\n        slack = cap - item\n        if i == n - 1:\n            base = 0.0\n        else:\n            base = -slack\n            if slack < 0.1:\n                base = -0.01\n        if slack < 0.05 * new_cap:\n            bonus = 2.0 / (1.0 + math.exp(-10.0 * (0.1 * new_cap - slack)))\n        else:\n            bonus = 0.0\n        scores.append(base + bonus)\n    return scores\n",
+          "proposal.md": "Introduce a soft preference for the new bin when existing bins leave minimal slack, to prevent premature fragmentation and allow better consolidation of small items in later steps, potentially reducing total bins used."
+        },
+        "result": {
+          "diagnostics": "",
+          "metrics": {
+            "best_fit_bins": [
+              215,
+              213,
+              206,
+              207,
+              207,
+              214,
+              211,
+              210
+            ],
+            "bins": [
+              348,
+              354,
+              355,
+              362,
+              361,
+              345,
+              349,
+              356
+            ],
+            "evaluation_seconds": 3.1736005349084735,
+            "lower_bounds": [
+              204,
+              203,
+              197,
+              196,
+              197,
+              203,
+              200,
+              200
+            ],
+            "source_sha256": "ed439f7f8853bc44f604436ed240d5ccf136b41b62a45fb94034216466816e78",
+            "stream_set": "search",
+            "streams_sha256": "b2b4ef764b6ccba36eb5ba71a6919ca41340b9667528750bc69770d70de3e4b4"
+          },
+          "score": 59.49731408409492,
+          "valid": true
+        },
+        "generation": {
+          "agent_call": "bb3c77a1a1f54085a9fb3cfd1022275d",
+          "request_sha256": "0223a5256703fb775d66c27398c922e6854119f5f80a00d7fd5e3058d72f58da",
+          "status": "succeeded",
+          "usage": {
+            "completion_tokens": 233,
+            "prompt_tokens": 573,
+            "prompt_tokens_details": null,
+            "total_tokens": 806
+          }
+        },
+        "workspace_sha256": "ee57ee5ca7c15c0263e4e254afeca97d1fc1750963de7d00b80039e8c0f7a9cb"
+      }
+    ],
+    "batches": [
+      [
+        "root"
+      ]
+    ],
+    "policy_sha256": "ebd4f6254febba5e9fb72a8c17b640a98a2fd1ce37e494d454d28278e221369a",
+    "history_ids": []
+  },
+  "steps": [
+    {
+      "batch": [
+        "root"
+      ],
+      "paid": 1,
+      "scores": [
+        59.49731408409492
+      ],
+      "children": [
+        "n1"
+      ],
+      "cost": {
+        "calls": 1,
+        "input_tokens": 573,
+        "output_tokens": 233,
+        "wall_seconds": 32.86349290795624,
+        "generation_wall_seconds": 29.685765790985897,
+        "evaluations": 1,
+        "failures": 0
+      },
+      "truncated_by": null,
+      "finished_utc": "2026-11-30T16:08:54.608323+00:00"
+    }
+  ],
+  "seeded_discoveries": 0,
+  "status": "complete",
+  "limit": 4,
+  "stream_set": "search",
+  "bucket": "arm:fixed_stop",
+  "stop": "policy_stop",
+  "offered": 4
+}

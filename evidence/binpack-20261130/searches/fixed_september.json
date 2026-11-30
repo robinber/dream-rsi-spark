@@ -1,0 +1,403 @@
+{
+  "name": "fixed_september",
+  "world": {
+    "id": "fixed_september",
+    "nodes": [
+      {
+        "id": "root",
+        "parent": null,
+        "ordinal": 0,
+        "workspace": {
+          "candidate.cuh": "def priority(item, bins):\n    return [-(remaining - item) for remaining in bins]\n",
+          "proposal.md": "Best Fit."
+        },
+        "result": {
+          "diagnostics": "",
+          "metrics": {
+            "best_fit_bins": [
+              215,
+              213,
+              206,
+              207,
+              207,
+              214,
+              211,
+              210
+            ],
+            "bins": [
+              215,
+              213,
+              206,
+              207,
+              207,
+              214,
+              211,
+              210
+            ],
+            "evaluation_seconds": 1.3353754810523242,
+            "lower_bounds": [
+              204,
+              203,
+              197,
+              196,
+              197,
+              203,
+              200,
+              200
+            ],
+            "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823",
+            "stream_set": "search",
+            "streams_sha256": "b2b4ef764b6ccba36eb5ba71a6919ca41340b9667528750bc69770d70de3e4b4"
+          },
+          "score": 100.0,
+          "valid": true
+        },
+        "generation": {},
+        "workspace_sha256": "00843711d4122e8fcb900ea0551c0586d110877dc6b2efd3529e6ef5ab0ac2fd"
+      },
+      {
+        "id": "n1",
+        "parent": "root",
+        "ordinal": 1,
+        "workspace": {
+          "candidate.cuh": "import math\ndef priority(item, bins):\n    return [-(b - item) + 1.0e-9 * (len(bins) - i) for i, b in enumerate(bins)]",
+          "proposal.md": "Return the bin count on ties to prefer earlier, larger-remaining bins. This preserves Best Fit's primary fit quality while breaking ties toward earlier bins, which prevents wasting large empty space on later bins that may be needed for larger items."
+        },
+        "result": {
+          "diagnostics": "",
+          "metrics": {
+            "best_fit_bins": [
+              215,
+              213,
+              206,
+              207,
+              207,
+              214,
+              211,
+              210
+            ],
+            "bins": [
+              215,
+              213,
+              206,
+              207,
+              207,
+              214,
+              211,
+              210
+            ],
+            "evaluation_seconds": 2.0177025198936462,
+            "lower_bounds": [
+              204,
+              203,
+              197,
+              196,
+              197,
+              203,
+              200,
+              200
+            ],
+            "source_sha256": "f2933c1c301362c147b2e1a12810013644d75c4b1466346ebd0dc3918b9d7126",
+            "stream_set": "search",
+            "streams_sha256": "b2b4ef764b6ccba36eb5ba71a6919ca41340b9667528750bc69770d70de3e4b4"
+          },
+          "score": 100.0,
+          "valid": true
+        },
+        "generation": {
+          "agent_call": "d150c6d3a5a94c7dac88d914755409d9",
+          "request_sha256": "0223a5256703fb775d66c27398c922e6854119f5f80a00d7fd5e3058d72f58da",
+          "status": "succeeded",
+          "usage": {
+            "completion_tokens": 106,
+            "prompt_tokens": 573,
+            "prompt_tokens_details": null,
+            "total_tokens": 679
+          }
+        },
+        "workspace_sha256": "c10a42a88d7c6c5377e94c04cc30b177e26795fb823bb484192ba5a1365cf28d"
+      },
+      {
+        "id": "n2",
+        "parent": "root",
+        "ordinal": 2,
+        "workspace": {
+          "candidate.cuh": "def priority(item, bins):\n    # Next Fit strategy: prefer the last (newest) bin if any bin fits.\n    # This effectively fills the current bin to capacity before opening a new one,\n    # preserving full-size bins for future large items.\n    for b in bins:\n        if b >= item:\n            return [1.0] * len(bins)\n    return [0.0] * len(bins)\n",
+          "proposal.md": "Use Next Fit decreasing to avoid opening new bins when an open bin exists with any remaining space. Unlike Best Fit, this preserves full capacity for future large items by filling the current bin aggressively, reducing the frequency of small partial bins that Best Fit often creates."
+        },
+        "result": {
+          "diagnostics": "",
+          "metrics": {
+            "best_fit_bins": [
+              215,
+              213,
+              206,
+              207,
+              207,
+              214,
+              211,
+              210
+            ],
+            "bins": [
+              214,
+              214,
+              208,
+              206,
+              210,
+              216,
+              211,
+              211
+            ],
+            "evaluation_seconds": 1.815941180801019,
+            "lower_bounds": [
+              204,
+              203,
+              197,
+              196,
+              197,
+              203,
+              200,
+              200
+            ],
+            "source_sha256": "534adf41948624f38a710f301acabeb194454ab693467901c1ab50d8adeecd56",
+            "stream_set": "search",
+            "streams_sha256": "b2b4ef764b6ccba36eb5ba71a6919ca41340b9667528750bc69770d70de3e4b4"
+          },
+          "score": 99.58693342848487,
+          "valid": true
+        },
+        "generation": {
+          "agent_call": "aa70e45269654e398ba187e52fb1a5a3",
+          "request_sha256": "0223a5256703fb775d66c27398c922e6854119f5f80a00d7fd5e3058d72f58da",
+          "status": "succeeded",
+          "usage": {
+            "completion_tokens": 157,
+            "prompt_tokens": 573,
+            "prompt_tokens_details": null,
+            "total_tokens": 730
+          }
+        },
+        "workspace_sha256": "5b1fa8f745791800ecbc12e1013fd2d534887d55792a2a4d019474d817ebf632"
+      },
+      {
+        "id": "n3",
+        "parent": "n1",
+        "ordinal": 3,
+        "workspace": {
+          "candidate.cuh": "import math\n\ndef priority(item, bins):\n    return [b for b in bins]",
+          "proposal.md": "Replace Best Fit with Next Fit Decreasing (NFD) equivalent by strictly packing the largest bin first. Best Fit scatters items, creating many unusable gaps. Prioritizing the largest remaining capacity forces compacting, minimizing the number of half-filled bins and preserving full bins for large future items."
+        },
+        "result": {
+          "diagnostics": "",
+          "metrics": {
+            "best_fit_bins": [
+              215,
+              213,
+              206,
+              207,
+              207,
+              214,
+              211,
+              210
+            ],
+            "bins": [
+              500,
+              500,
+              500,
+              500,
+              500,
+              500,
+              500,
+              500
+            ],
+            "evaluation_seconds": 4.519362207036465,
+            "lower_bounds": [
+              204,
+              203,
+              197,
+              196,
+              197,
+              203,
+              200,
+              200
+            ],
+            "source_sha256": "f1a70de1b3b0c35ca74049669430fa28b33559551cc0c393e0b5c35e514db3e2",
+            "stream_set": "search",
+            "streams_sha256": "b2b4ef764b6ccba36eb5ba71a6919ca41340b9667528750bc69770d70de3e4b4"
+          },
+          "score": 42.075,
+          "valid": true
+        },
+        "generation": {
+          "agent_call": "08bbe2b4113a4e29bdc70014285e5643",
+          "request_sha256": "cdfac167d853b18fea6c89186a2c597dd3cb2b2f35f50c2086418ce51798f307",
+          "status": "succeeded",
+          "usage": {
+            "completion_tokens": 90,
+            "prompt_tokens": 828,
+            "prompt_tokens_details": null,
+            "total_tokens": 918
+          }
+        },
+        "workspace_sha256": "2ae22d98e99a120d52540472b2fcb7f3aebc63aaed0a2f8c6ae9413029ffe56b"
+      },
+      {
+        "id": "n4",
+        "parent": "n2",
+        "ordinal": 4,
+        "workspace": {
+          "candidate.cuh": "import math\ndef priority(item, bins):\n    c = bins[-1]\n    return [math.log2(c / max(b - item, 1e-9)) - (b - item) / c * 2 for b in bins]",
+          "proposal.md": "Hybrid Best Fit with waste penalty: penalize bins with low remaining capacity to preserve space for future large items, while still preferring tight fits for small items."
+        },
+        "result": {
+          "diagnostics": "",
+          "metrics": {
+            "best_fit_bins": [
+              215,
+              213,
+              206,
+              207,
+              207,
+              214,
+              211,
+              210
+            ],
+            "bins": [
+              215,
+              213,
+              206,
+              207,
+              207,
+              214,
+              211,
+              210
+            ],
+            "evaluation_seconds": 1.38765488890931,
+            "lower_bounds": [
+              204,
+              203,
+              197,
+              196,
+              197,
+              203,
+              200,
+              200
+            ],
+            "source_sha256": "3b5ddb2003f25a409545eb70a206b9eaf9790e975627eb14122f6bbe4d20c478",
+            "stream_set": "search",
+            "streams_sha256": "b2b4ef764b6ccba36eb5ba71a6919ca41340b9667528750bc69770d70de3e4b4"
+          },
+          "score": 100.0,
+          "valid": true
+        },
+        "generation": {
+          "agent_call": "91dd4078b36b4e0ca9d6d6dd4a614e4c",
+          "request_sha256": "cba316256bd68dcddb62d38122ba645d172b0c667256bb28adec29326710594e",
+          "status": "succeeded",
+          "usage": {
+            "completion_tokens": 101,
+            "prompt_tokens": 896,
+            "prompt_tokens_details": null,
+            "total_tokens": 997
+          }
+        },
+        "workspace_sha256": "400edcbb0a682f7b59f4f746f1c337c176cc236413e7fd24b58a133967baa84f"
+      }
+    ],
+    "batches": [
+      [
+        "root"
+      ],
+      [
+        "root",
+        "n1"
+      ],
+      [
+        "n2"
+      ]
+    ],
+    "policy_sha256": "ba36db6a7df8e8691bb706cf6da3ce70418e307ef095b1d76a5d190b83509790",
+    "history_ids": []
+  },
+  "steps": [
+    {
+      "batch": [
+        "root"
+      ],
+      "paid": 1,
+      "scores": [
+        100.0
+      ],
+      "children": [
+        "n1"
+      ],
+      "cost": {
+        "calls": 1,
+        "input_tokens": 573,
+        "output_tokens": 106,
+        "wall_seconds": 15.771311700111255,
+        "generation_wall_seconds": 13.75065478309989,
+        "evaluations": 1,
+        "failures": 0
+      },
+      "truncated_by": null,
+      "finished_utc": "2026-11-30T16:09:29.668395+00:00"
+    },
+    {
+      "batch": [
+        "root",
+        "n1"
+      ],
+      "paid": 2,
+      "scores": [
+        99.58693342848487,
+        42.075
+      ],
+      "children": [
+        "n2",
+        "n3"
+      ],
+      "cost": {
+        "calls": 2,
+        "input_tokens": 1401,
+        "output_tokens": 247,
+        "wall_seconds": 27.054852450964972,
+        "generation_wall_seconds": 20.71077348710969,
+        "evaluations": 2,
+        "failures": 0
+      },
+      "truncated_by": null,
+      "finished_utc": "2026-11-30T16:11:04.817092+00:00"
+    },
+    {
+      "batch": [
+        "n2"
+      ],
+      "paid": 1,
+      "scores": [
+        100.0
+      ],
+      "children": [
+        "n4"
+      ],
+      "cost": {
+        "calls": 1,
+        "input_tokens": 896,
+        "output_tokens": 101,
+        "wall_seconds": 14.731013742974028,
+        "generation_wall_seconds": 13.339293488999829,
+        "evaluations": 1,
+        "failures": 0
+      },
+      "truncated_by": null,
+      "finished_utc": "2026-11-30T16:12:34.731044+00:00"
+    }
+  ],
+  "seeded_discoveries": 0,
+  "status": "complete",
+  "limit": 4,
+  "stream_set": "search",
+  "bucket": "arm:fixed_september",
+  "stop": "max_discoveries",
+  "offered": 4
+}

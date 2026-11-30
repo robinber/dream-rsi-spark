@@ -1,0 +1,325 @@
+{
+  "source": "def select(observation):\n    workers = observation[\"config\"][\"workers\"]\n    legal = observation[\"legal_parents\"]\n    root = observation[\"root\"]\n    leaves = [n for n in legal if n != root]\n    \n    if len(leaves) > 0 and len(leaves) <= workers:\n        return leaves\n    \n    if root in legal:\n        return [root]\n    \n    return legal[:workers]",
+  "sha256": "355904db5dbea9b15818cac3b0841d4fcc2a9c744d63572d6a89a8ffd9675af4",
+  "proposal": "Adopt a width-first strategy that expands all legal leaf nodes before revisiting the root, provided the leaf count is less than the maximum batch size. This ensures full exploration of available branches within worker limits, maximizing coverage and reducing wasted capacity on redundant root expansions.",
+  "agent_call": "2cd4a28b29114c0f899bc598d522d69f",
+  "usage": {
+    "completion_tokens": 172,
+    "prompt_tokens": 1176,
+    "prompt_tokens_details": null,
+    "total_tokens": 1348
+  },
+  "status": "accepted",
+  "reason": null,
+  "duplicate_of": [],
+  "distinctness": {
+    "synthetic_worlds": [
+      "synthetic-rising",
+      "synthetic-falling",
+      "synthetic-failures",
+      "synthetic-late-branch"
+    ],
+    "pairs": [
+      {
+        "pair": [
+          "independent",
+          "best_leaf"
+        ],
+        "same_source": false,
+        "same_on_synthetic": false,
+        "same_on_archives": false
+      },
+      {
+        "pair": [
+          "independent",
+          "fixed_september"
+        ],
+        "same_source": false,
+        "same_on_synthetic": false,
+        "same_on_archives": false
+      },
+      {
+        "pair": [
+          "independent",
+          "revised"
+        ],
+        "same_source": false,
+        "same_on_synthetic": false,
+        "same_on_archives": false
+      },
+      {
+        "pair": [
+          "best_leaf",
+          "fixed_september"
+        ],
+        "same_source": false,
+        "same_on_synthetic": false,
+        "same_on_archives": false
+      },
+      {
+        "pair": [
+          "best_leaf",
+          "revised"
+        ],
+        "same_source": false,
+        "same_on_synthetic": false,
+        "same_on_archives": false
+      },
+      {
+        "pair": [
+          "fixed_september",
+          "revised"
+        ],
+        "same_source": false,
+        "same_on_synthetic": false,
+        "same_on_archives": false
+      }
+    ],
+    "criterion": "same source SHA-256, or the same ordered batches on every synthetic tree",
+    "synthetic_batches": {
+      "independent": [
+        [
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "root"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "root"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "root"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "root"
+          ]
+        ]
+      ],
+      "best_leaf": [
+        [
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "n2"
+          ],
+          [
+            "n3"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "n1"
+          ],
+          [
+            "n2"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "n2"
+          ],
+          [
+            "n1"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "root"
+          ],
+          [
+            "n2"
+          ],
+          [
+            "n3"
+          ]
+        ]
+      ],
+      "fixed_september": [
+        [
+          [
+            "root"
+          ],
+          [
+            "root",
+            "n1"
+          ],
+          [
+            "n2"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "root",
+            "n1"
+          ],
+          [
+            "n2"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "root",
+            "n1"
+          ],
+          [
+            "n2"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "root",
+            "n1"
+          ],
+          [
+            "n2"
+          ]
+        ]
+      ],
+      "revised": [
+        [
+          [
+            "root"
+          ],
+          [
+            "n1"
+          ],
+          [
+            "n2"
+          ],
+          [
+            "n3"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "n1"
+          ],
+          [
+            "n2"
+          ],
+          [
+            "n3"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "n1"
+          ],
+          [
+            "n2"
+          ],
+          [
+            "n3"
+          ]
+        ],
+        [
+          [
+            "root"
+          ],
+          [
+            "n1"
+          ],
+          [
+            "n2"
+          ],
+          [
+            "n3"
+          ]
+        ]
+      ]
+    },
+    "all_distinct_on_synthetic": true
+  },
+  "development_september": 99.985,
+  "development_october": -0.05,
+  "cost": {
+    "calls": 1,
+    "input_tokens": 1176,
+    "output_tokens": 172,
+    "call_seconds": 22.277723351027817,
+    "candidate_errors": 0,
+    "infrastructure_errors": 0,
+    "lost_calls": 0,
+    "bounded_usage_calls": 0,
+    "evaluations": 0,
+    "valid_evaluations": 0,
+    "invalid_evaluations": 0,
+    "evaluation_seconds": 0.0,
+    "replay_seconds": 11.617521529784426,
+    "policy_seconds": 0.0
+  }
+}

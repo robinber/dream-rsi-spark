@@ -1,0 +1,54 @@
+{
+  "kind": "shared_serving_smoke",
+  "submitted_utc": "2026-11-30T16:03:53.462083+00:00",
+  "received_utc": "2026-11-30T16:04:42.101772+00:00",
+  "status": 200,
+  "valid": true,
+  "request": {
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return exactly the JSON object {\"ready\":true}."
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 32,
+    "chat_template_kwargs": {
+      "enable_thinking": false,
+      "preserve_thinking": false
+    },
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "serving_check",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ready": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ready"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "inference_s": 48.6397230529692,
+  "response": {
+    "completion_id_sha256": "df0684a3fcd133efe705108fe0f695ba3e8ccedbcb9cd4759955656df5cde148",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "finish_reason": "stop",
+    "content": "{\"ready\":true}",
+    "usage": {
+      "prompt_tokens": 22,
+      "total_tokens": 28,
+      "completion_tokens": 6,
+      "prompt_tokens_details": null
+    }
+  }
+}
