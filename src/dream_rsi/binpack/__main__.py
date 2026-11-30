@@ -11,9 +11,11 @@ from urllib import request as http
 
 from ..run import save
 from .agent import BinPackAgent
+from .audit import audit
 from .block import Block, Halt, load, utc
 from .mock import server
 from .preflight import run as run_preflight
+from .recount import intact, recount
 from .report import build
 from .task import FixtureRuntime, SandboxRuntime, digest
 
@@ -141,7 +143,12 @@ def main(argv=None):
         if name == "measure":
             item.add_argument("--accept-interrupted", action="store_true")
             item.add_argument("--after-deadline", action="store_true")
-    command("report", "pre-registered outcomes and costs")
+    command("report", "pre-registered outcomes and costs").add_argument(
+        "--report-file", type=Path, help="destination; default OUTPUT/report.json, never overwritten")
+    command("recount", "recheck hashes and recount costs of a recorded block; CPU only, writes nothing")
+    audited = command("audit", "rerun every recorded program on every stream in the sandbox; CPU only")
+    audited.add_argument("--sandbox-image", required=True)
+    audited.add_argument("--audit-file", type=Path, required=True)
     command("status", "progress, remaining time and usage")
     simulated = command("simulate", "whole pipeline with a scripted server (no model)")
     simulated.add_argument("--sandbox-image", help="Docker image for generated code; default trusted subprocess")
@@ -165,6 +172,19 @@ def main(argv=None):
         elif args.command == "clock":
             open_block_without_runtime(output).start_clock(args.started_utc)
             show(load(output / "clock.json"))
+        elif args.command == "report":
+            show(brief(build(open_block_without_runtime(output), args.report_file)))
+        elif args.command == "recount":
+            result = recount(open_block_without_runtime(output))
+            show(result)
+            return 0 if intact(result) else 1
+        elif args.command == "audit":
+            if args.audit_file.exists():
+                raise ValueError(f"{args.audit_file} already exists")
+            result = audit(open_block_without_runtime(output), runtime_for(args.sandbox_image),
+                           progress=lambda key: print(key[:12], file=sys.stderr, flush=True))
+            save(args.audit_file, result)
+            show({key: result[key] for key in ("summary", "best_fit_bins", "september_with_every_request_charged")})
         elif args.command == "preflight":
             protocol = load(output / "protocol.json")
             result = run_preflight(runtime_for(protocol["sandbox"]["image"]), protocol)
@@ -174,7 +194,7 @@ def main(argv=None):
             return 0 if result["passed"] else 1
         else:
             block = open_block(output, with_agent=args.command in ("smoke", "collect", "online", "extend"))
-            if args.command != "report" and block.protocol["simulated"]:
+            if block.protocol["simulated"]:
                 raise ValueError("a simulated directory cannot host real phases")
             if args.command == "smoke":
                 result = smoke(block)
@@ -198,8 +218,6 @@ def main(argv=None):
                 show({"stop": block.extend(args.seal)})
             elif args.command == "measure":
                 show({"measured_sources": len(block.measure(args.seal, args.accept_interrupted, args.after_deadline))})
-            elif args.command == "report":
-                show(brief(build(block)))
         return 0
     except Halt as halt:
         print(f"halted: {halt}", file=sys.stderr)

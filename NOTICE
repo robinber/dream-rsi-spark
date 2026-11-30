@@ -25,6 +25,4 @@ claims. Tests, measured results, and source reviews are identified separately.
 src/dream_rsi/binpack/official/eval.py is an unmodified copy of
 dream_rsi/learning/heuristic_search/eval.py from google-research/dream-rsi at
 8ec35bd2538220517ce1bfca4282db21b8c518db, Copyright 2026 Google LLC, licensed
-under the Apache License 2.0 (src/dream_rsi/binpack/official/LICENSE). Only its
-pure scoring functions are executed. The online bin-packing evaluator is an
-independent reimplementation of the task in google-deepmind/funsearch.
+under the Apache License 2.0 (src/dream_rsi/binpack/official/LICENSE).

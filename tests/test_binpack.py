@@ -1,16 +1,21 @@
 """Simulated and CPU-only checks of the bin-packing block; no model is involved."""
-from contextlib import contextmanager
+from contextlib import contextmanager, redirect_stderr, redirect_stdout
 from dataclasses import replace
 import hashlib
+import io
 import json
 from pathlib import Path
 import random
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
 from dream_rsi.binpack import block as block_module
+from dream_rsi.binpack.__main__ import main
 from dream_rsi.binpack.agent import BinPackAgent, lineage_request
+from dream_rsi.binpack.audit import HAND_WRITTEN, audit, charged_september, compare, programs
 from dream_rsi.binpack.block import CONTROL, EXTENSION, Block, Halt, Ledger, load
 from dream_rsi.binpack.mock import GAP, server
 from dream_rsi.binpack.panel import (HISTORICAL_NAME, HISTORICAL_SHA256, distinctness, duplicates_of, first_crossing,
@@ -18,7 +23,8 @@ from dream_rsi.binpack.panel import (HISTORICAL_NAME, HISTORICAL_SHA256, distinc
 from dream_rsi.binpack.preflight import run as preflight
 from dream_rsi.binpack.replay import (OFFICIAL_EVAL_SHA256, Rules, archive_diagnostics, coverage, october,
                                       pareto_summary, rollout, september, synthetic_worlds)
-from dream_rsi.binpack.report import build, kendall, outcome
+from dream_rsi.binpack.recount import differences, intact, recount
+from dream_rsi.binpack.report import build, compose, in_bucket, kendall, outcome
 from dream_rsi.binpack.task import (BEST_FIT, CandidateError, Evaluator, FixtureRuntime, SandboxRuntime, Stream, WORKER,
                                     best_fit_bins, count_bins, digest, make_streams, pack, static_errors)
 from dream_rsi.core import INITIAL_POLICY, Node, World, replay
@@ -27,6 +33,8 @@ from dream_rsi.remote import RemoteRuntimeError
 from dream_rsi.run import save
 
 ROOT = Path(__file__).resolve().parents[1]
+PUBLISHED = ROOT / "evidence" / "binpack-20261130"
+PUBLISHED_AUDIT = ROOT / "evidence" / "binpack-20261130-audit"
 UNIFORM = {"family": "uniform", "capacity": 150, "low": 20, "high": 100, "items": 120, "count": 2}
 RUNTIME = FixtureRuntime()
 
@@ -334,6 +342,12 @@ class BlockTests(unittest.TestCase):
         self.assertEqual(report["results"][EXTENSION]["scores"][:4], report["results"]["independent"]["scores"])
         self.assertEqual(report["costs"]["per_arm"][EXTENSION]["calls"], 9)
         self.assertEqual(report["costs"]["everything"]["calls"], len(instance.requests))
+        scratch = report["costs"]["selector_from_scratch"]
+        self.assertEqual(scratch["independent"]["calls"],
+                         4 + 4 + 1 + report["costs"]["per_arm"]["independent"]["calls"])
+        self.assertNotIn(EXTENSION, scratch)
+        self.assertEqual(report["costs"]["archives"]["calls"], 8)
+        self.assertEqual(report["costs"]["shared"]["calls"], 8)
         for request in fresh:
             self.assertEqual(request["max_tokens"], 1200)
             self.assertEqual(set(json.loads(request["messages"][1]["content"])), {"lineage"})
@@ -362,7 +376,7 @@ class BlockTests(unittest.TestCase):
             report = build(block)
         self.assertNotIn("revised", report["results"])
         self.assertEqual(report["results"][HISTORICAL_NAME]["actually_spent"]["calls"], 1)
-        self.assertGreaterEqual(report["costs"]["selector_from_scratch"][HISTORICAL_NAME]["calls"], 4 + 4 + 1 + 1)
+        self.assertEqual(report["costs"]["selector_from_scratch"][HISTORICAL_NAME]["calls"], 4 + 4 + 1 + 1)
         self.assertEqual(report["costs"]["development"]["calls"], 1)
         self.assertEqual(sum(r["call"].startswith("revision/") for r in
                              (e for e in block.ledger.events if e["kind"] == "call")), 1)
@@ -527,7 +541,211 @@ class BlockTests(unittest.TestCase):
             self.assertEqual(instance.requests[0]["max_tokens"], 8192)
 
 
+class SnapshotScriptTests(unittest.TestCase):
+    def test_first_link_names_the_content_and_changes_are_detected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, small, large = Path(directory), b"{}\n", b"weights" * 100
+            snapshot, blobs, shared = (root / name for name in ("snapshots/rev", "blobs", "shared"))
+            for folder in (snapshot, blobs, shared):
+                folder.mkdir(parents=True)
+            git = hashlib.sha1(b"blob %d\0" % len(small) + small).hexdigest()
+            lfs = hashlib.sha256(large).hexdigest()
+            (blobs / git).write_bytes(small)
+            (shared / "other-name").write_bytes(large)
+            (blobs / lfs).symlink_to("../shared/other-name")
+            (snapshot / "config.json").symlink_to(f"../../blobs/{git}")
+            (snapshot / "model.safetensors").symlink_to(f"../../blobs/{lfs}")
+
+            def run():
+                return subprocess.run([sys.executable, "-I", ROOT / "scripts/verify_hf_snapshot.py", snapshot],
+                                      capture_output=True, text=True)
+
+            self.assertEqual(json.loads(run().stdout), {"snapshot": "rev", "files": 2, "safetensors": 1,
+                                                        "bytes": len(small) + len(large), "verified": True})
+            (shared / "other-name").write_bytes(large + b"x")
+            self.assertIn("content hash mismatch: model.safetensors", run().stderr)
+
+
+class RecountTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        directory = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(directory.cleanup)
+        cls.directory, cls.output = Path(directory.name), Path(directory.name) / "run"
+        config = cls.directory / "config.json"
+        save(config, {"streams": {name: UNIFORM for name in
+                                  ("development", "ranking", "search", "heldout", "transfer")}})
+        status, _, error = cls.run_main("simulate", "--output", cls.output, "--config", config)
+        if status:
+            raise AssertionError(error)
+
+    @staticmethod
+    def run_main(*arguments):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            status = main([str(argument) for argument in arguments])
+        return status, out.getvalue(), err.getvalue()
+
+    def contents(self):
+        return {path: path.read_bytes() for path in self.output.rglob("*") if path.is_file()}
+
+    def test_recount_matches_the_simulated_report_without_writing(self):
+        before = self.contents()
+        status, out, _ = self.run_main("recount", "--output", self.output)
+        result = json.loads(out)
+        self.assertEqual((status, result["differences_from_stored_report"]), (0, {}))
+        self.assertEqual(result["integrity"]["code_changed_since_prepare"], [])
+        self.assertEqual(result["counts"]["selector_from_scratch"]["independent"], 13)
+        self.assertEqual(result["counts"]["independent_trajectory_with_extension"], 13)
+        self.assertEqual(result["counts"]["best_fit_root"], {"quality": 100.0, "calls": 0})
+        self.assertEqual(before, self.contents())
+
+    def test_audit_reruns_every_program_without_writing(self):
+        before = self.contents()
+        audited = audit(Block(self.output, RUNTIME), RUNTIME)
+        summary, rows = audited["summary"], audited["programs"]
+        self.assertEqual((summary["programs"], summary["reproduce_recorded_bins"], summary["streams"]), (34, 34, 10))
+        rejected = [row for row in rows if not row["valid"]]
+        self.assertTrue(rejected and all(row["recorded_score"] == 0 for row in rejected))
+        self.assertEqual(summary["program_stream_wins"], sum(
+            len(item["better_on_streams"]) for row in rows for item in row.get("sets", {}).values()))
+        self.assertGreater(summary["better_mean_q_on_any_set"], 0)
+        self.assertEqual(set(audited["hand_written_rules"]["rules"]), set(HAND_WRITTEN))
+        for row in rows:
+            if row["identical_packing_on_every_stream"]:
+                self.assertTrue(row["same_bin_counts_on_every_stream"])
+        self.assertEqual(before, self.contents())
+
+    def test_stored_report_is_never_overwritten(self):
+        before = self.contents()
+        status, _, error = self.run_main("report", "--output", self.output)
+        self.assertEqual((status, "already exists" in error), (2, True))
+        destination = self.directory / "elsewhere.json"
+        self.assertEqual(self.run_main("report", "--output", self.output, "--report-file", destination)[0], 0)
+        self.assertEqual(destination.read_bytes(), before[self.output / "report.json"])
+        self.assertEqual(before, self.contents())
+
+    def test_recount_detects_a_changed_archive(self):
+        path = self.output / "archives" / "ranking.json"
+        original = path.read_bytes()
+        self.addCleanup(path.write_bytes, original)
+        state = load(path)
+        state["world"]["nodes"][1]["result"]["score"] = 103.0
+        save(path, state)
+        status, out, _ = self.run_main("recount", "--output", self.output)
+        self.assertEqual((status, json.loads(out)["integrity"]["archives_match_seal"]), (1, False))
+
+    def test_differences_tolerate_last_digits_only(self):
+        self.assertEqual(differences({"a": [1.0, 2]}, {"a": [1.0 + 1e-13, 2]}), {})
+        self.assertEqual(differences({"a": {"calls": 22}, "b": 1}, {"a": {"calls": 13}}),
+                         {"a.calls": [22, 13], "b": [1, None]})
+
+
+@unittest.skipUnless((PUBLISHED / "ledger.jsonl").exists(), "published block is not in this copy")
+class PublishedBlockTests(unittest.TestCase):
+    """The block recorded on 2026-11-30; its stored report keeps the defective counter."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.block = Block(PUBLISHED, RUNTIME)
+        cls.stored = load(PUBLISHED / "report.json")
+        cls.report = compose(cls.block)
+
+    def test_selector_count_moves_from_22_to_13_by_dropping_the_nine_extension_calls(self):
+        stored, scratch = self.stored["costs"], self.report["costs"]["selector_from_scratch"]
+        extension = self.report["costs"]["by_bucket"][f"arm:{EXTENSION}"]
+        self.assertEqual((stored["selector_from_scratch"]["independent"]["calls"], extension["calls"],
+                          scratch["independent"]["calls"]), (22, 9, 13))
+        for key, value in scratch["independent"].items():
+            self.assertAlmostEqual(stored["selector_from_scratch"]["independent"][key] - extension[key], value)
+        self.assertEqual((scratch["independent"]["input_tokens"], scratch["independent"]["output_tokens"],
+                          scratch["independent"]["evaluations"]), (9254, 1916, 12))
+        self.assertEqual({name: cost["calls"] for name, cost in scratch.items()},
+                         {"independent": 13, "best_leaf": 13, "fixed_september": 13, "revised": 13})
+
+    def test_legitimate_groups_are_unchanged(self):
+        costs = self.report["costs"]
+        for key in ("by_bucket", "per_arm", "shared", "archives", "development", "comparison_instrumentation",
+                    "blind_measurement", "setup", "everything", "fixed_stop_from_scratch"):
+            self.assertEqual(differences(self.stored["costs"][key], costs[key]), {}, key)
+        self.assertEqual((costs["fixed_stop_from_scratch"]["calls"], costs["archives"]["calls"],
+                          costs["everything"]["calls"], costs["everything"]["evaluations"]), (5, 8, 36, 39))
+        self.assertEqual(costs["per_arm"]["independent"]["calls"], 4)
+        self.assertEqual(costs["per_arm"][CONTROL]["calls"], 1)
+        self.assertEqual(self.report["results"][EXTENSION]["actually_spent"]["calls"], 13)
+
+    def test_nothing_else_in_the_stored_report_changes(self):
+        changed = differences(self.stored, self.report)
+        self.assertEqual({key.rsplit(".", 1)[0] for key in changed if key.startswith("costs.")},
+                         {"costs.selector_from_scratch.independent"})
+        self.assertEqual({key.split(".")[0] for key in changed}, {"schema", "notes", "report_code_sha256", "costs"})
+
+    def test_recorded_hashes_and_streams_hold(self):
+        result = recount(self.block)
+        self.assertTrue(intact(result))
+        self.assertEqual(sum(spec["count"] for spec in self.block.protocol["streams"].values()), 54)
+        self.assertEqual(result["counts"]["arms_reaching_target"], 0)
+        self.assertEqual(set(result["counts"]["best_quality_by_arm"].values()), {100.0})
+        self.assertEqual(result["counts"]["best_fit_root"], {"quality": 100.0, "calls": 0})
+        for agreement in result["rank_agreement"].values():
+            self.assertIsNone(agreement["versus_primary"]["tau_b"])
+
+
+@unittest.skipUnless(PUBLISHED_AUDIT.exists() and PUBLISHED.exists(), "published audit is not in this copy")
+class PublishedAuditTests(unittest.TestCase):
+    """Derived files are consistent with the block; the programs themselves are not rerun here."""
+
+    def test_candidate_audit_matches_the_recorded_block(self):
+        block, audited = Block(PUBLISHED, RUNTIME), load(PUBLISHED_AUDIT / "candidate-audit.json")
+        self.assertEqual(audited["ledger_head"], block.ledger.head)
+        self.assertEqual([(row["origin"], row["node"], row["source_sha256"], row["recorded_score"])
+                          for row in audited["programs"]],
+                         [(record["origin"], record["node"], record["source_sha256"], record["recorded_score"])
+                          for record in programs(block)])
+        self.assertEqual(audited["september_with_every_request_charged"], charged_september(block))
+        summary, rows = audited["summary"], audited["programs"]
+        self.assertEqual(summary, {
+            "programs": 34, "distinct_sources": 31, "streams": 54, "reproduce_recorded_bins": 34,
+            "identical_packing_on_every_stream": 21, "same_bin_counts_on_every_stream": 23,
+            "worse_on_their_recorded_set": 11, "better_mean_q_on_any_set": 0, "better_on_any_stream": 3,
+            "program_stream_wins": 16, "distinct_streams_won": 12})
+        self.assertEqual(sum(row["same_bin_counts_on_every_stream"] for row in rows), 23)
+        self.assertEqual(sum(len(item["better_on_streams"]) for row in rows for item in row["sets"].values()), 16)
+        self.assertLessEqual(max(item["q"] for row in rows for item in row["sets"].values()), 100 + 1e-9)
+
+    def test_two_hand_written_rules_reach_the_target_on_every_set(self):
+        block, rules = Block(PUBLISHED, RUNTIME), load(PUBLISHED_AUDIT / "candidate-audit.json")["hand_written_rules"]["rules"]
+        reaching = [name for name, sets in rules.items()
+                    if all(item["q"] >= block.protocol["target"] for item in sets.values())]
+        self.assertEqual(reaching, ["gap-4-25", "gap-6-30"])
+        streams = block.streams("search")
+        for name in reaching:
+            namespace = {}
+            exec(HAND_WRITTEN[name], namespace)
+            measured = compare([pack(stream, lambda item, bins: [-(free - item) for free in bins]) for stream in streams],
+                               [pack(stream, namespace["priority"]) for stream in streams])
+            self.assertEqual(differences(rules[name]["search"], measured), {})
+        sources = {record["source_sha256"] for record in programs(block)}
+        self.assertFalse(sources & {digest(source) for source in HAND_WRITTEN.values()})
+
+    def test_corrected_report_matches_the_current_costs_and_results(self):
+        corrected, current = load(PUBLISHED_AUDIT / "report-corrected.json"), compose(Block(PUBLISHED, RUNTIME))
+        for key in ("costs", "results", "selectors", "rank_agreement"):
+            self.assertEqual(differences(corrected[key], current[key]), {}, key)
+        self.assertEqual(corrected["costs"]["selector_from_scratch"]["independent"]["calls"], 13)
+
+
 class ReportTests(unittest.TestCase):
+    def test_bucket_selectors_are_exact_unless_they_name_a_family(self):
+        self.assertTrue(in_bucket("arm:independent", "arm:independent"))
+        self.assertFalse(in_bucket(f"arm:{EXTENSION}", "arm:independent"))
+        self.assertFalse(in_bucket("shared:archive-development-2", "shared:archive-development"))
+        self.assertTrue(in_bucket("shared:archive-ranking", "shared:archive-"))
+        self.assertTrue(in_bucket("shared:root", "shared:"))
+        self.assertFalse(in_bucket("shared:root", "shared:archive-"))
+        self.assertTrue(in_bucket("setup", "setup"))
+
+
     def state(self, steps):
         return {"world": world([0.0], [1]).record(), "steps": [
             {"paid": len(scores), "scores": scores, "cost": {"calls": len(scores), "input_tokens": 10, "output_tokens": 5,

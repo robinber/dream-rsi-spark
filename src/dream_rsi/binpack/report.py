@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+from pathlib import Path
 
 from ..core import World
 from ..run import save
@@ -57,12 +58,18 @@ def actual(state):
     return spent
 
 
+def in_bucket(bucket, selector):
+    """A selector ending in ':' or '-' names a family of buckets; any other names one exact bucket."""
+    return bucket.startswith(selector) if selector.endswith((":", "-")) else bucket == selector
+
+
 def mean(values):
     values = list(values)
     return sum(values) / len(values) if values else None
 
 
-def build(block: Block):
+def compose(block: Block):
+    """The complete report, recomputed from recorded files without writing anything."""
     protocol, output = block.protocol, block.output
     sealed = load(output / "sealed.json")
     tolerance, target = protocol["tie_tolerance"], protocol["target"]
@@ -139,8 +146,8 @@ def build(block: Block):
     buckets = sorted({event["bucket"] for event in block.ledger.events})
     by_bucket = {bucket: usage(lambda event, bucket=bucket: event["bucket"] == bucket) for bucket in buckets}
 
-    def total(*prefixes):
-        return usage(lambda event: event["bucket"].startswith(prefixes))
+    def total(*selectors):
+        return usage(lambda event: any(in_bucket(event["bucket"], selector) for selector in selectors))
 
     archives = total("shared:archive-")
     costs = {"by_bucket": by_bucket, "per_arm": {arm: by_bucket.get(f"arm:{arm}") for arm in (*arms, EXTENSION)},
@@ -155,7 +162,7 @@ def build(block: Block):
              "archives": archives}
 
     clock = load(output / "clock.json") if (output / "clock.json").exists() else None
-    report = {"schema": 1, "simulated": protocol["simulated"], "target": target,
+    report = {"schema": 2, "simulated": protocol["simulated"], "target": target,
               "seal_sha256": digest(sealed), "common_budget_discoveries": budget,
               "offered_discoveries": offered, "panel_complete": complete, "panel": panel,
               "fourth_arm": sealed["fourth_arm"],
@@ -169,11 +176,25 @@ def build(block: Block):
                                    for name, item in sealed["predictions"].items() if item.get("october") is None},
               "seal_warnings": sealed["warnings"] + sealed["blocking_warnings_accepted"],
               "costs": costs, "clock": clock, "last_event_utc": block.ledger.events[-1]["utc"],
+              "report_code_sha256": {
+                  "at_prepare": load(output / "manifest.json")["source_sha256"]["binpack/report.py"],
+                  "now": digest(Path(__file__).read_text(encoding="utf-8"))},
               "unit_of_inference": "one block; streams, calls and batches are not independent replicates",
               "notes": ["wall_seconds cover whole batches; parallel call seconds are not summed as wall time",
                         "costs of censored arms are never used as costs to target",
-                        "a call without reported usage is charged at its upper bound"]}
+                        "a call without reported usage is charged at its upper bound",
+                        "schema 1 matched cost buckets by name prefix and added arm:independent_extension to "
+                        "selector_from_scratch.independent; schema 2 matches exact buckets"]}
     if protocol["simulated"]:
         report["notes"].insert(0, "SIMULATED: scripted model; no scientific meaning")
-    save(output / "report.json", report)
+    return report
+
+
+def build(block: Block, destination=None):
+    """Save the report once; an archived report is never overwritten."""
+    destination = Path(destination) if destination else block.output / "report.json"
+    if destination.exists():
+        raise ValueError(f"{destination} already exists; choose another --report-file")
+    report = compose(block)
+    save(destination, report)
     return report
