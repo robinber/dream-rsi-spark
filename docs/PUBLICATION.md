@@ -54,3 +54,48 @@ The [validation document](VALIDATION.md) separates historical GPU results from
 checks of the publication copy. Documentation translation and redaction are not
 new scientific experiments. GPU fixtures validate the evaluator and orchestration
 implementation; they do not establish a statistical benefit of Dream-RSI.
+
+## Milestone 3 publication, November 30, 2026
+
+The bin-packing block was published from a private run directory, left unchanged.
+
+**Code.** The [first commit](https://github.com/robinber/dream-rsi-spark/commit/967d3caa7c1bf2a76842e74b58fae44e5dbf748a)
+holds the bench as it ran: its source files match the 25 `source_sha256` values of the
+[recorded manifest](../evidence/binpack-20261130/manifest.json), and it reproduces the
+stored report exactly. To check this from a clone:
+
+```sh
+git fetch origin 967d3caa7c1bf2a76842e74b58fae44e5dbf748a
+git worktree add ../as-run 967d3caa7c1bf2a76842e74b58fae44e5dbf748a
+PYTHONPATH=../as-run/src python3 -c "import json; from dream_rsi.run import source_manifest; \
+print(source_manifest() == json.load(open('evidence/binpack-20261130/manifest.json'))['source_sha256'])"
+git worktree remove ../as-run
+```
+
+Later commits change four files of the recorded source tree, as `recount` reports:
+`binpack/report.py` (exact cost buckets), `binpack/__main__.py` (commands), and the new
+`binpack/recount.py` and `binpack/audit.py`.
+
+| `src/dream_rsi/binpack/report.py` | SHA-256 |
+|---|---|
+| As run, matching buckets by prefix | `3da58af6dd1b019dbb8a64be5387c8ac2c5720ecb4b046c2b16bc3c68eeefa51` |
+| Corrected, matching exact buckets | `4964a9c2ebb661cc23c6e8368ee144d3f1a858642d6cef2328caa672036fddb9` |
+
+**Historical counter.** The stored [report.json](../evidence/binpack-20261130/report.json)
+keeps its wrong value of 22 calls. The corrected value, 13, is in a separate
+[derived folder](../evidence/binpack-20261130-audit/README.md) that also holds the
+post-hoc program audit. No recorded result was edited.
+
+**Evidence.** The [published block](../evidence/binpack-20261130/README.md#provenance-and-verification-limits)
+keeps 37 files byte-identical, including the ledger, seal, archives, searches and
+report. Each model call is a projection: exact request values, response content, usage
+and body digests, without service identifiers or transport envelopes. Three French
+preregistration documents carry redactions of internal attribution, inventory and
+storage names; their sealed hashes refer to the private originals. Operational logs,
+machine inventory, container images, weights and internal reports are not published.
+[provenance.json](../evidence/binpack-20261130/provenance.json) gives the original and
+exported hash of each file.
+
+**Scan.** Every added file was scanned before the first push for workstation paths,
+host names, addresses, personal and internal tool names, and credential patterns, in
+plain text and in decoded JSON strings and Base64. The limits stated above apply.

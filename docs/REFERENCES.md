@@ -31,6 +31,25 @@ repository cites the pinned PDF as a preprint instead of copying that placeholde
 or substituting a later paper version. Full author metadata is in
 [CITATION.cff](../CITATION.cff).
 
+## October code release and bin-packing task (Milestone 3)
+
+- [google-research/dream-rsi](https://github.com/google-research/dream-rsi) at
+  `8ec35bd2538220517ce1bfca4282db21b8c518db`, Copyright 2026 Google LLC,
+  [Apache-2.0](../src/dream_rsi/binpack/official/LICENSE). The October score runs
+  `_pareto_summary` and `_trace_auc` from an unmodified copy of its
+  [eval.py](https://github.com/google-research/dream-rsi/blob/8ec35bd2538220517ce1bfca4282db21b8c518db/dream_rsi/learning/heuristic_search/eval.py)
+  (SHA-256 `a7dd979919350dada6fae417545ae717815075815b28b351b02d5da2f60eebf4`).
+  The replay adapter around them is this project's own code; see [BINPACK.md](BINPACK.md).
+- [google-deepmind/funsearch](https://github.com/google-deepmind/funsearch), the
+  [bin-packing notebook](https://github.com/google-deepmind/funsearch/blob/cc53f274237d7ab05c19df939edbc1f9616a7c19/bin_packing/bin_packing.ipynb)
+  at `cc53f274237d7ab05c19df939edbc1f9616a7c19`, and Romera-Paredes et al. (2024),
+  [Mathematical discoveries from program search with large language models](https://doi.org/10.1038/s41586-023-06924-6).
+  They define the online task and its `priority(item, bins)` interface. This
+  evaluator is an independent reimplementation that shows one unopened bin; no
+  notebook code or dataset is included.
+
+Milestone 3 uses the same pinned model and serving image as September, below.
+
 ## Model and serving
 
 - [Official Qwen3.8-27B-FP8 model card](https://huggingface.co/Qwen/Qwen3.8-27B-FP8): model identity, deployment guidance, and model license.
@@ -49,7 +68,7 @@ container layers are part of this repository. [Deployment details](QWEN.md).
 
 - [NVIDIA Container Runtime for Docker on Spark](https://docs.nvidia.com/dgx/dgx-spark/nvidia-container-runtime-for-docker.html): container execution and CUDA development image guidance.
 - [Spark CUDA porting guide](https://docs.nvidia.com/dgx/dgx-spark-porting-guide/porting/cuda.html): CUDA memory behavior, including limitations of CPU access to `cudaMalloc` allocations.
-- [CUDA C++ Programming Guide](https://docs.nvidia.com/cuda/cuda-c-programming-guide/): CUDA execution, streams, synchronization, and programming model.
+- [CUDA C++ Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/): CUDA execution, streams, synchronization, and programming model.
 
 The worker's base image is pinned in the [Dockerfile](../Dockerfile). The actual
 compiler, GPU, harness hash, and timing protocol are recorded with each measured
@@ -59,6 +78,7 @@ own archives establish the reported experiment outcomes.
 ## Evidence produced by this project
 
 - [Two-cycle report](../MILESTONE2.md), [raw run](../evidence/spark-standalone-20260917/run.json), and [independent replay](../evidence/spark-standalone-20260917/selected-replay.json).
+- [Bin-packing report](../MILESTONE3.md), [published block](../evidence/binpack-20261130/README.md), and [derived recount and audit](../evidence/binpack-20261130-audit/README.md).
 - [Implementation validation](VALIDATION.md), [kernel review](../evidence/spark-standalone-20260917/kernel-audit.md), and [policy review](../evidence/spark-standalone-20260917/policy-audit.md).
 - [Publication provenance and redactions](PUBLICATION.md).
 

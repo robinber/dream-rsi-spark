@@ -19,6 +19,25 @@ The test container was removed and its absence verified. The core recorded world
 model requests/responses, winners and independent replay remain unchanged from the
 original experiment. [Publication provenance](PUBLICATION.md).
 
+## Bin-packing bench (Milestone 3)
+
+| Environment | Discovered | Passed | Skipped |
+|---|---:|---:|---|
+| Spark, driver image of the recorded block, 2026-11-30 | 138 | 135 | 3 CUDA tests: no `nvcc` in that image |
+| Publication copy, `python:3.12-slim-bookworm`, offline read-only container, 2026-11-30 | 152 | 149 | 3 CUDA tests |
+| Publication copy, `python:3.11-slim-bookworm`, same conditions, 2026-11-30 | 152 | 149 | 3 CUDA tests |
+
+The Spark row is the operator's record of the bench as it ran; its log is not published.
+On that Spark, `preflight` also passed 27 of 27 isolation and evaluator checks before the
+first model call. The other rows check the publication copy on an ARM64 Mac, without
+network access, GPU or model. They rerun no search.
+
+`tests/test_binpack.py` covers the bench. `PublishedBlockTests` recount the published
+block: the stored 22 calls, the nine extension calls and the corrected 13 are asserted
+explicitly, every other cost group must stay equal, and the 54 streams must regenerate.
+`PublishedAuditTests` check the derived files against the block without rerunning the
+programs. Both skip when the evidence is absent, as in the driver image.
+
 ## Historical experiment-version test runs
 
 | Environment | Discovered | Passed | Skipped | Evidence |
