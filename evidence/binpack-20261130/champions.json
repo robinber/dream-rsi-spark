@@ -1,0 +1,42 @@
+{
+  "frozen_utc": "2026-11-30T16:18:01.150616+00:00",
+  "seal_sha256": "49522b9d9ce813c1fc9f432582db4f3b961aafd21655008ab841a3e49a9fe0a7",
+  "champions": {
+    "independent": {
+      "node": "root",
+      "score": 100.0,
+      "source": "def priority(item, bins):\n    return [-(remaining - item) for remaining in bins]\n",
+      "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823"
+    },
+    "best_leaf": {
+      "node": "root",
+      "score": 100.0,
+      "source": "def priority(item, bins):\n    return [-(remaining - item) for remaining in bins]\n",
+      "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823"
+    },
+    "fixed_stop": {
+      "node": "root",
+      "score": 100.0,
+      "source": "def priority(item, bins):\n    return [-(remaining - item) for remaining in bins]\n",
+      "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823"
+    },
+    "revised": {
+      "node": "root",
+      "score": 100.0,
+      "source": "def priority(item, bins):\n    return [-(remaining - item) for remaining in bins]\n",
+      "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823"
+    },
+    "fixed_september": {
+      "node": "root",
+      "score": 100.0,
+      "source": "def priority(item, bins):\n    return [-(remaining - item) for remaining in bins]\n",
+      "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823"
+    },
+    "independent_extension": {
+      "node": "root",
+      "score": 100.0,
+      "source": "def priority(item, bins):\n    return [-(remaining - item) for remaining in bins]\n",
+      "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823"
+    }
+  }
+}

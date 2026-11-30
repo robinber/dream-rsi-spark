@@ -1,3 +1,4 @@
 # Preserve verbatim experimental artifacts, including their original whitespace.
 evidence/** -whitespace
 results/** -whitespace
+evidence/binpack-20261130*/** -text

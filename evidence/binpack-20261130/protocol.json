@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "name": "binpack-20261130",
+  "simulated": false,
+  "preregistration_sha256": {
+    "PREENREGISTREMENT.md": "fb57d02aa4d61b206e4e56e000a03922708425c40ae6b402ccd35948cb86f66f",
+    "AMENDEMENT-01.md": "7f15d4aa204a089545d698e32db125689e75cb6398de553e77b1c0577d89fef0",
+    "REPLI-REVISION.md": "e3d9a5b3d55de57f46095d8af5dab67e51699e0cd3b6c440cad77f93d2367bb9",
+    "AMENDEMENT-02.md": "6118fef020fb9c7b679a653f69296f3981a0dcd636e56bddf89f3636c3184e39"
+  },
+  "master_seed": "binpack-20261130-block-1",
+  "target": 101.0,
+  "tie_tolerance": 1e-09,
+  "workers": 2,
+  "max_discoveries": 4,
+  "archive_branch_lengths": [
+    2,
+    2
+  ],
+  "september": {
+    "beta1": 0.01,
+    "beta2": 0.01
+  },
+  "october": {
+    "betas": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "deployed_beta": 0.5
+  },
+  "stop_grid": {
+    "max_discoveries": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "patience": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "revision": {
+    "objective": "september"
+  },
+  "extension_calls": 13,
+  "arm_caps": {
+    "input_tokens": 100000,
+    "output_tokens": 11000,
+    "seconds": 1500
+  },
+  "extension_caps": {
+    "input_tokens": 260000,
+    "output_tokens": 32000,
+    "seconds": 4500
+  },
+  "block_caps": {
+    "occupancy_seconds": 10800,
+    "reserve_seconds": 1200,
+    "calls": 45,
+    "input_tokens": 600000,
+    "output_tokens": 70000
+  },
+  "roles": {
+    "discovery": {
+      "max_tokens": 1200
+    },
+    "development": {
+      "max_tokens": 2400
+    }
+  },
+  "call_max_seconds": 420,
+  "call_min_seconds": 60,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "thinking": false
+  },
+  "model": "Qwen/Qwen3.8-27B-FP8",
+  "model_revision": "017b9c7af6b5689d5dd426a76e0bc077eb5ca20a",
+  "base_url": "http://127.0.0.1:18000/v1",
+  "sandbox": {
+    "image": "sha256:25b76a38c3423a1d18f5297ba35e61aa7b96d0f28d0ce83c6fc365d6f57788c1",
+    "response_timeout": 5.0,
+    "total_timeout": 120.0
+  },
+  "streams": {
+    "development": {
+      "family": "uniform",
+      "capacity": 150,
+      "low": 20,
+      "high": 100,
+      "items": 500,
+      "count": 8
+    },
+    "ranking": {
+      "family": "uniform",
+      "capacity": 150,
+      "low": 20,
+      "high": 100,
+      "items": 500,
+      "count": 8
+    },
+    "search": {
+      "family": "uniform",
+      "capacity": 150,
+      "low": 20,
+      "high": 100,
+      "items": 500,
+      "count": 8
+    },
+    "heldout": {
+      "family": "uniform",
+      "capacity": 150,
+      "low": 20,
+      "high": 100,
+      "items": 500,
+      "count": 20
+    },
+    "transfer": {
+      "family": "weibull",
+      "capacity": 100,
+      "shape": 3.0,
+      "scale": 45.0,
+      "items": 1000,
+      "count": 10
+    }
+  }
+}

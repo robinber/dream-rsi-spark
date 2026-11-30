@@ -1,0 +1,381 @@
+{
+  "name": "development",
+  "world": {
+    "id": "development",
+    "nodes": [
+      {
+        "id": "root",
+        "parent": null,
+        "ordinal": 0,
+        "workspace": {
+          "candidate.cuh": "def priority(item, bins):\n    return [-(remaining - item) for remaining in bins]\n",
+          "proposal.md": "Best Fit."
+        },
+        "result": {
+          "diagnostics": "",
+          "metrics": {
+            "best_fit_bins": [
+              212,
+              208,
+              209,
+              215,
+              211,
+              206,
+              211,
+              209
+            ],
+            "bins": [
+              212,
+              208,
+              209,
+              215,
+              211,
+              206,
+              211,
+              209
+            ],
+            "evaluation_seconds": 2.2715476490557194,
+            "lower_bounds": [
+              201,
+              198,
+              197,
+              204,
+              201,
+              196,
+              201,
+              200
+            ],
+            "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823",
+            "stream_set": "development",
+            "streams_sha256": "c894ad7d241445f4846e5d65f3e5285f34dce4ebde6dcc792f7b696b5c726156"
+          },
+          "score": 100.0,
+          "valid": true
+        },
+        "generation": {},
+        "workspace_sha256": "00843711d4122e8fcb900ea0551c0586d110877dc6b2efd3529e6ef5ab0ac2fd"
+      },
+      {
+        "id": "n1",
+        "parent": "root",
+        "ordinal": 1,
+        "workspace": {
+          "candidate.cuh": "def priority(item, bins):\n    import math\n    n = len(bins)\n    out = []\n    for i, b in enumerate(bins):\n        residual = b - item\n        base = -residual\n        if i == n - 1:\n            penalty = 0.0\n        else:\n            penalty = 0.05 * (item / b)\n        out.append(base - penalty)\n    return out",
+          "proposal.md": "Add a small penalty for opening new bins when the item is large relative to capacity, preserving Best Fit for small items but preferring to fill large bins to reduce fragmentation and bin count."
+        },
+        "result": {
+          "diagnostics": "",
+          "metrics": {
+            "best_fit_bins": [
+              212,
+              208,
+              209,
+              215,
+              211,
+              206,
+              211,
+              209
+            ],
+            "bins": [
+              212,
+              208,
+              209,
+              215,
+              211,
+              206,
+              211,
+              209
+            ],
+            "evaluation_seconds": 2.0772485819179565,
+            "lower_bounds": [
+              201,
+              198,
+              197,
+              204,
+              201,
+              196,
+              201,
+              200
+            ],
+            "source_sha256": "a5bf568d64f47e5d1d45bfabf1a2949430be8bf36c2c81fe81bf9cec88d83259",
+            "stream_set": "development",
+            "streams_sha256": "c894ad7d241445f4846e5d65f3e5285f34dce4ebde6dcc792f7b696b5c726156"
+          },
+          "score": 100.0,
+          "valid": true
+        },
+        "generation": {
+          "agent_call": "0414d4887bf847a98ccdfdc790bd9b63",
+          "request_sha256": "eb761a51efefd972f083a6d1822c8902655497bb00e7e9d74f0b8f0f58644813",
+          "status": "succeeded",
+          "usage": {
+            "completion_tokens": 144,
+            "prompt_tokens": 573,
+            "prompt_tokens_details": null,
+            "total_tokens": 717
+          }
+        },
+        "workspace_sha256": "3dd9d3f9b33756a4bd07dbd4a05ff54ea7ec553fb4cc6862e19a5ef3158dec85"
+      },
+      {
+        "id": "n2",
+        "parent": "root",
+        "ordinal": 2,
+        "workspace": {
+          "candidate.cuh": "import math\n\ndef priority(item, bins):\n    full_cap = bins[-1]\n    result = []\n    for remaining in bins:\n        slack = remaining - item\n        if slack < 0.15 * full_cap:\n            penalty = math.exp(-slack / (0.1 * full_cap + 1e-9)) * 50.0\n        else:\n            penalty = 0.0\n        score = -(slack) - penalty\n        result.append(score)\n    return result\n",
+          "proposal.md": "Refine Best Fit by penalizing bins with near-zero remaining capacity after placement. This 'slack avoidance' heuristic prevents creating tiny residuals that are too small to fit future medium-sized items, thereby reducing wasted space and the total number of bins opened."
+        },
+        "result": {
+          "diagnostics": "",
+          "metrics": {
+            "best_fit_bins": [
+              212,
+              208,
+              209,
+              215,
+              211,
+              206,
+              211,
+              209
+            ],
+            "bins": [
+              224,
+              220,
+              216,
+              229,
+              224,
+              217,
+              223,
+              222
+            ],
+            "evaluation_seconds": 1.3314214900601655,
+            "lower_bounds": [
+              201,
+              198,
+              197,
+              204,
+              201,
+              196,
+              201,
+              200
+            ],
+            "source_sha256": "34ec684240983ab355f8636dfabdf9be77e82a2c1186468b693409aabdce4faa",
+            "stream_set": "development",
+            "streams_sha256": "c894ad7d241445f4846e5d65f3e5285f34dce4ebde6dcc792f7b696b5c726156"
+          },
+          "score": 94.71553952524926,
+          "valid": true
+        },
+        "generation": {
+          "agent_call": "652f4b895f8c47a69a1a4855a77c0845",
+          "request_sha256": "eb761a51efefd972f083a6d1822c8902655497bb00e7e9d74f0b8f0f58644813",
+          "status": "succeeded",
+          "usage": {
+            "completion_tokens": 173,
+            "prompt_tokens": 573,
+            "prompt_tokens_details": null,
+            "total_tokens": 746
+          }
+        },
+        "workspace_sha256": "fe699b5ccfd5801c7e5e883aaafbdc0e8a02ca2e6547a9a8e6ea40d32ccb418c"
+      },
+      {
+        "id": "n3",
+        "parent": "n1",
+        "ordinal": 3,
+        "workspace": {
+          "candidate.cuh": "def priority(item, bins):\n    return [0.0] * len(bins)",
+          "proposal.md": "Implement First-Fit, which matches Best Fit performance in these benchmarks but uses fewer comparisons. It prioritizes the first available bin, maintaining high packing efficiency while reducing computational overhead."
+        },
+        "result": {
+          "diagnostics": "",
+          "metrics": {
+            "best_fit_bins": [
+              212,
+              208,
+              209,
+              215,
+              211,
+              206,
+              211,
+              209
+            ],
+            "bins": [
+              213,
+              209,
+              208,
+              214,
+              212,
+              207,
+              212,
+              211
+            ],
+            "evaluation_seconds": 1.0539102889597416,
+            "lower_bounds": [
+              201,
+              198,
+              197,
+              204,
+              201,
+              196,
+              201,
+              200
+            ],
+            "source_sha256": "fb78a79911a25d844e3743e369a31ecd6f67f311da41c975fabed688c681fbd8",
+            "stream_set": "development",
+            "streams_sha256": "c894ad7d241445f4846e5d65f3e5285f34dce4ebde6dcc792f7b696b5c726156"
+          },
+          "score": 99.70321889629572,
+          "valid": true
+        },
+        "generation": {
+          "agent_call": "0fb36cb192c140d9885e17dbcf02d8be",
+          "request_sha256": "ba4dffba9fe50cfd2158cc4e6e910fa07b66fb7439499eeb57d7652f5a166c7e",
+          "status": "succeeded",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 871,
+            "prompt_tokens_details": null,
+            "total_tokens": 935
+          }
+        },
+        "workspace_sha256": "dde0a632bd31800c2170394ef05b00b4ba71616d473019e7f54c0d67a579bef6"
+      },
+      {
+        "id": "n4",
+        "parent": "n2",
+        "ordinal": 4,
+        "workspace": {
+          "candidate.cuh": "def priority(item, bins):\n    return [-(remaining - item) for remaining in bins]\n",
+          "proposal.md": "Revert to Best Fit. The previous 'slack avoidance' heuristic significantly degraded performance (94.71 vs 100.0) by artificially creating gaps in bins that were otherwise sufficiently empty, leading to more frequent and premature opening of new bins. Best Fit remains the superior baseline."
+        },
+        "result": {
+          "diagnostics": "",
+          "metrics": {
+            "best_fit_bins": [
+              212,
+              208,
+              209,
+              215,
+              211,
+              206,
+              211,
+              209
+            ],
+            "bins": [
+              212,
+              208,
+              209,
+              215,
+              211,
+              206,
+              211,
+              209
+            ],
+            "evaluation_seconds": 1.5562723439652473,
+            "lower_bounds": [
+              201,
+              198,
+              197,
+              204,
+              201,
+              196,
+              201,
+              200
+            ],
+            "source_sha256": "1b0a4cb91419af07e38e987cda0b559526a6b28fa7bdc52c651ca5fc3a1d3823",
+            "stream_set": "development",
+            "streams_sha256": "c894ad7d241445f4846e5d65f3e5285f34dce4ebde6dcc792f7b696b5c726156"
+          },
+          "score": 100.0,
+          "valid": true
+        },
+        "generation": {
+          "agent_call": "1f9995f8dd384877a1c474cdac96225b",
+          "request_sha256": "4deaa7462780158db4f5ef56b9b87fbced760de74a532c0ac87e6d541b537966",
+          "status": "succeeded",
+          "usage": {
+            "completion_tokens": 91,
+            "prompt_tokens": 912,
+            "prompt_tokens_details": null,
+            "total_tokens": 1003
+          }
+        },
+        "workspace_sha256": "76f343c2bebc2a5843686b7b6de7999e332379a9886783fbecd743d93d16e26d"
+      }
+    ],
+    "batches": [
+      [
+        "root",
+        "root"
+      ],
+      [
+        "n1",
+        "n2"
+      ]
+    ],
+    "policy_sha256": "",
+    "history_ids": []
+  },
+  "steps": [
+    {
+      "batch": [
+        "root",
+        "root"
+      ],
+      "paid": 2,
+      "scores": [
+        100.0,
+        94.71553952524926
+      ],
+      "children": [
+        "n1",
+        "n2"
+      ],
+      "cost": {
+        "calls": 2,
+        "input_tokens": 1146,
+        "output_tokens": 317,
+        "wall_seconds": 26.265642224112526,
+        "generation_wall_seconds": 22.849711334099993,
+        "evaluations": 2,
+        "failures": 0
+      },
+      "truncated_by": null,
+      "finished_utc": "2026-11-30T16:05:14.219758+00:00"
+    },
+    {
+      "batch": [
+        "n1",
+        "n2"
+      ],
+      "paid": 2,
+      "scores": [
+        99.70321889629572,
+        100.0
+      ],
+      "children": [
+        "n3",
+        "n4"
+      ],
+      "cost": {
+        "calls": 2,
+        "input_tokens": 1783,
+        "output_tokens": 155,
+        "wall_seconds": 15.10307076992467,
+        "generation_wall_seconds": 12.485724712023512,
+        "evaluations": 2,
+        "failures": 0
+      },
+      "truncated_by": null,
+      "finished_utc": "2026-11-30T16:05:29.327738+00:00"
+    }
+  ],
+  "seeded_discoveries": 0,
+  "status": "complete",
+  "limit": 4,
+  "stream_set": "development",
+  "bucket": "shared:archive-development",
+  "stop": "max_discoveries",
+  "offered": 4
+}

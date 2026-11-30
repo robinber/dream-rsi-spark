@@ -1,0 +1,9 @@
+{
+  "sealed_utc": "2026-11-30T13:58:31.871000+00:00",
+  "qwen_calls": 0,
+  "generated_candidate_evaluations": 0,
+  "files": {
+    "PREENREGISTREMENT.md": "fb57d02aa4d61b206e4e56e000a03922708425c40ae6b402ccd35948cb86f66f",
+    "october-eval.py": "a7dd979919350dada6fae417545ae717815075815b28b351b02d5da2f60eebf4"
+  }
+}
