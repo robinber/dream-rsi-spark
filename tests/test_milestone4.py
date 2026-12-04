@@ -20,6 +20,7 @@ def load_verifier():
 @unittest.skipUnless((EVIDENCE / "SHA256SUMS").is_file() and (ROOT / "README.md").is_file(),
                      "needs a full checkout with evidence/milestone4")
 class Milestone4Evidence(unittest.TestCase):
+    @unittest.skipUnless(sys.version_info >= (3, 12), "the sealed analysis uses Python 3.12 float summation")
     def test_quick_verification_passes(self):
         verifier = load_verifier()
         output = io.StringIO()

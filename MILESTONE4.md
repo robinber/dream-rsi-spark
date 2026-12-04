@@ -115,7 +115,7 @@ All commands run from a clone. Build the image once, as above. Each mode prints 
 | Rescore | `--rescore blind` | also regenerates the 15 blind lots from their seeds and recolors every final program; regenerates the calibration lots and recolors DSATUR and the 13 distinct valid keys; regenerates the 8,192 replication graphs and recolors the four rules | ~2 min, 59 checks |
 | Full | `--rescore full` | also every working lot and every generated key, and the disjointness of all campaign lots, using the exclusion list rebuilt from the replication fingerprints | ~7 min, 62 checks |
 
-Times are for 16 CPU cores; `--jobs` sets the number of processes. Without Docker, Python 3.11+ runs the same script from the repository root with no dependency: `python3 scripts/milestone4.py verify`. CI runs the quick mode on Python 3.11 and 3.12 and the blind rescore in the Docker image on every push.
+Times are for 16 CPU cores; `--jobs` sets the number of processes. Without Docker, Python 3.12 or later runs the same script from the repository root with no dependency: `python3 scripts/milestone4.py verify`. The campaign ran on Python 3.12, which sums floats with compensation; on 3.11 the analysis record differs in its last bits (about 1e-17), so its sealed hash cannot match and the script refuses to run. CI runs the quick mode on Python 3.12 and the blind rescore in the Docker image on every push.
 
 A second check shares no code with the bench. It is Fable's closing script, standard library only, run on the public data:
 

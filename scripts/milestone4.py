@@ -722,6 +722,11 @@ def main(argv=None):
     bundle = sub.add_parser("provenance", help="compare the working tree with the executed bundle's checksums")
     bundle.add_argument("--sums", type=Path, default=ROOT / "replay" / "BUNDLE-SHA256SUMS")
     args = parser.parse_args(argv)
+    if args.command == "verify" and sys.version_info < (3, 12):
+        print("verify needs Python 3.12 or later, the runtime of the campaign: Python 3.12 changed sum() of floats to "
+              "compensated summation, so older versions change the last bits of the analysis record and cannot "
+              "reproduce its sealed hash. Use the Docker image or Python 3.12+.", file=sys.stderr)
+        return 2
     report = Report()
     started = time.monotonic()
     if args.command == "provenance":

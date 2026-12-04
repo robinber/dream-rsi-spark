@@ -26,10 +26,11 @@ jobs:
         env:
           PYTHONPATH: src:replay/src
         run: python -m unittest discover -s replay/tests -v
+      - name: Independent milestone 4 check
+        run: python scripts/milestone4_fable.py evidence/milestone4/replay
       - name: Recompute milestone 4 from the published evidence
-        run: |
-          python scripts/milestone4.py verify
-          python scripts/milestone4_fable.py evidence/milestone4/replay
+        if: matrix.python-version != '3.11'
+        run: python scripts/milestone4.py verify
 
   milestone4-docker:
     runs-on: ubuntu-latest
