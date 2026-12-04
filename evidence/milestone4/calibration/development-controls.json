@@ -1,0 +1,47 @@
+{
+ "master_seed": "dream-coloring-public-development-v3",
+ "lot": "public_development",
+ "graphs": 1024,
+ "repeats": 1,
+ "dsatur_total": 8096,
+ "keys": {
+  "sat, nsatsum, nrdegsum": {
+   "total": 7983,
+   "saved": 113,
+   "graphs_better_worse_equal": [
+    254,
+    210,
+    560
+   ],
+   "saved_by_family": {
+    "erdos_renyi-48-0.25": 8,
+    "erdos_renyi-48-0.40": 5,
+    "erdos_renyi-64-0.25": 1,
+    "erdos_renyi-64-0.40": -4,
+    "planted-48-5": 57,
+    "planted-48-7": -2,
+    "planted-64-5": 46,
+    "planted-64-7": 2
+   }
+  },
+  "sat, nsatsum, rdeg": {
+   "total": 7998,
+   "saved": 98,
+   "graphs_better_worse_equal": [
+    241,
+    205,
+    578
+   ],
+   "saved_by_family": {
+    "erdos_renyi-48-0.25": 0,
+    "erdos_renyi-48-0.40": 8,
+    "erdos_renyi-64-0.25": -4,
+    "erdos_renyi-64-0.40": 0,
+    "planted-48-5": 57,
+    "planted-48-7": 4,
+    "planted-64-5": 46,
+    "planted-64-7": -13
+   }
+  }
+ }
+}

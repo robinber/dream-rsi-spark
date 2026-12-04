@@ -1,0 +1,117 @@
+{
+ "world": "confirm-w08",
+ "policies": {
+  "restart_root": {
+   "cells": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "stop": "budget",
+   "final_cell": "7",
+   "final_saved": 92
+  },
+  "deepen_best": {
+   "cells": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "stop": "budget",
+   "final_cell": "7",
+   "final_saved": 92
+  },
+  "incumbent": {
+   "cells": [
+    "0",
+    "0.0",
+    "0.0.0",
+    "0.0.0.0",
+    "0.0.0.0.0",
+    "0.0.0.0.0.0",
+    "0.0.0.0.0.0.0",
+    "0.0.0.0.0.0.0.0"
+   ],
+   "stop": "budget",
+   "final_cell": "",
+   "final_saved": 0
+  },
+  "two_then_best_leaf": {
+   "cells": [
+    "0",
+    "1",
+    "0.0",
+    "0.0.0",
+    "1.0",
+    "1.0.0",
+    "1.0.0.0",
+    "1.0.0.0.0"
+   ],
+   "stop": "budget",
+   "final_cell": "",
+   "final_saved": 0
+  },
+  "best_restart2": {
+   "cells": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "stop": "budget",
+   "final_cell": "7",
+   "final_saved": 92
+  },
+  "revised": {
+   "cells": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "stop": "budget",
+   "final_cell": "7",
+   "final_saved": 92
+  }
+ },
+ "secondary": {
+  "best_stop3": {
+   "cells": [
+    "0",
+    "1",
+    "2"
+   ],
+   "stop": "policy_stop",
+   "final_cell": "",
+   "final_saved": 0,
+   "extra_calls": 0
+  }
+ },
+ "summary": {
+  "cells": 19,
+  "logical_calls": 48,
+  "calls_saved_by_sharing": 29,
+  "run_best": 92
+ },
+ "checks": [],
+ "cells_sha256": "aa8da29a164194c2d81bcb31df33669fef7e5a555790f7f128d5b9fdc25c34ff",
+ "closed_utc": "2026-12-03T20:16:45.714693+00:00"
+}

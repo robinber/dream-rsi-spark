@@ -1,0 +1,356 @@
+{
+ "pilot-w00": {
+  "dsatur_mean_colors": 7.9228515625,
+  "programs": {
+   "restart_root": {
+    "final_cell": "1",
+    "source": "sat, nsatmax, deg",
+    "blind_mean_colors": 7.891845703125,
+    "blind_saved_vs_dsatur": 127,
+    "blind_mean_by_type": [
+     6.248046875,
+     8.85546875,
+     7.544921875,
+     10.78515625,
+     5.904296875,
+     8.41015625,
+     5.521484375,
+     9.865234375
+    ]
+   },
+   "deepen_best": {
+    "final_cell": "1.0.2",
+    "source": "sat, nsatsum, ndegsum",
+    "blind_mean_colors": 7.781494140625,
+    "blind_saved_vs_dsatur": 579,
+    "blind_mean_by_type": [
+     6.283203125,
+     8.771484375,
+     7.53125,
+     10.705078125,
+     5.671875,
+     8.35546875,
+     5.2109375,
+     9.72265625
+    ]
+   },
+   "incumbent": {
+    "final_cell": "",
+    "source": "sat, deg",
+    "blind_mean_colors": 7.9228515625,
+    "blind_saved_vs_dsatur": 0,
+    "blind_mean_by_type": [
+     6.275390625,
+     8.826171875,
+     7.541015625,
+     10.77734375,
+     6.025390625,
+     8.404296875,
+     5.6484375,
+     9.884765625
+    ]
+   },
+   "two_then_best_leaf": {
+    "final_cell": "1.0",
+    "source": "sat, nsatsum, deg",
+    "blind_mean_colors": 7.784423828125,
+    "blind_saved_vs_dsatur": 567,
+    "blind_mean_by_type": [
+     6.255859375,
+     8.80078125,
+     7.501953125,
+     10.70703125,
+     5.642578125,
+     8.359375,
+     5.248046875,
+     9.759765625
+    ]
+   },
+   "best_restart2": {
+    "final_cell": "1.0",
+    "source": "sat, nsatsum, deg",
+    "blind_mean_colors": 7.784423828125,
+    "blind_saved_vs_dsatur": 567,
+    "blind_mean_by_type": [
+     6.255859375,
+     8.80078125,
+     7.501953125,
+     10.70703125,
+     5.642578125,
+     8.359375,
+     5.248046875,
+     9.759765625
+    ]
+   },
+   "revised": {
+    "final_cell": "1.0.2",
+    "source": "sat, nsatsum, ndegsum",
+    "blind_mean_colors": 7.781494140625,
+    "blind_saved_vs_dsatur": 579,
+    "blind_mean_by_type": [
+     6.283203125,
+     8.771484375,
+     7.53125,
+     10.705078125,
+     5.671875,
+     8.35546875,
+     5.2109375,
+     9.72265625
+    ]
+   },
+   "best_stop3": {
+    "final_cell": "1.0.2",
+    "source": "sat, nsatsum, ndegsum",
+    "blind_mean_colors": 7.781494140625,
+    "blind_saved_vs_dsatur": 579,
+    "blind_mean_by_type": [
+     6.283203125,
+     8.771484375,
+     7.53125,
+     10.705078125,
+     5.671875,
+     8.35546875,
+     5.2109375,
+     9.72265625
+    ]
+   }
+  },
+  "identical_finals": false
+ },
+ "pilot-w01": {
+  "dsatur_mean_colors": 7.92919921875,
+  "programs": {
+   "restart_root": {
+    "final_cell": "3",
+    "source": "sat, deg, nsatsum",
+    "blind_mean_colors": 7.889892578125,
+    "blind_saved_vs_dsatur": 161,
+    "blind_mean_by_type": [
+     6.283203125,
+     8.853515625,
+     7.548828125,
+     10.748046875,
+     5.91015625,
+     8.3828125,
+     5.484375,
+     9.908203125
+    ]
+   },
+   "deepen_best": {
+    "final_cell": "1.2",
+    "source": "sat, nsatmax, ndegsum",
+    "blind_mean_colors": 7.866455078125,
+    "blind_saved_vs_dsatur": 257,
+    "blind_mean_by_type": [
+     6.255859375,
+     8.837890625,
+     7.5390625,
+     10.75390625,
+     5.87109375,
+     8.37890625,
+     5.40625,
+     9.888671875
+    ]
+   },
+   "incumbent": {
+    "final_cell": "0.0.0",
+    "source": "sat, nsatmax, nrdegsum",
+    "blind_mean_colors": 7.895263671875,
+    "blind_saved_vs_dsatur": 139,
+    "blind_mean_by_type": [
+     6.263671875,
+     8.826171875,
+     7.52734375,
+     10.794921875,
+     5.955078125,
+     8.376953125,
+     5.478515625,
+     9.939453125
+    ]
+   },
+   "two_then_best_leaf": {
+    "final_cell": "0.0.0",
+    "source": "sat, nsatmax, nrdegsum",
+    "blind_mean_colors": 7.895263671875,
+    "blind_saved_vs_dsatur": 139,
+    "blind_mean_by_type": [
+     6.263671875,
+     8.826171875,
+     7.52734375,
+     10.794921875,
+     5.955078125,
+     8.376953125,
+     5.478515625,
+     9.939453125
+    ]
+   },
+   "best_restart2": {
+    "final_cell": "3.0",
+    "source": "sat, nsatsum, deg",
+    "blind_mean_colors": 7.7900390625,
+    "blind_saved_vs_dsatur": 570,
+    "blind_mean_by_type": [
+     6.23046875,
+     8.818359375,
+     7.498046875,
+     10.724609375,
+     5.66015625,
+     8.375,
+     5.2109375,
+     9.802734375
+    ]
+   },
+   "revised": {
+    "final_cell": "3.0",
+    "source": "sat, nsatsum, deg",
+    "blind_mean_colors": 7.7900390625,
+    "blind_saved_vs_dsatur": 570,
+    "blind_mean_by_type": [
+     6.23046875,
+     8.818359375,
+     7.498046875,
+     10.724609375,
+     5.66015625,
+     8.375,
+     5.2109375,
+     9.802734375
+    ]
+   },
+   "best_stop3": {
+    "final_cell": "1.2",
+    "source": "sat, nsatmax, ndegsum",
+    "blind_mean_colors": 7.866455078125,
+    "blind_saved_vs_dsatur": 257,
+    "blind_mean_by_type": [
+     6.255859375,
+     8.837890625,
+     7.5390625,
+     10.75390625,
+     5.87109375,
+     8.37890625,
+     5.40625,
+     9.888671875
+    ]
+   }
+  },
+  "identical_finals": false
+ },
+ "pilot-w02": {
+  "dsatur_mean_colors": 7.93115234375,
+  "programs": {
+   "restart_root": {
+    "final_cell": "6",
+    "source": "sat, deg, ndegsum",
+    "blind_mean_colors": 7.91796875,
+    "blind_saved_vs_dsatur": 54,
+    "blind_mean_by_type": [
+     6.29296875,
+     8.85546875,
+     7.544921875,
+     10.7734375,
+     5.8984375,
+     8.412109375,
+     5.70703125,
+     9.859375
+    ]
+   },
+   "deepen_best": {
+    "final_cell": "1",
+    "source": "sat, nsatmax, deg",
+    "blind_mean_colors": 7.887939453125,
+    "blind_saved_vs_dsatur": 177,
+    "blind_mean_by_type": [
+     6.271484375,
+     8.849609375,
+     7.5546875,
+     10.77734375,
+     5.908203125,
+     8.375,
+     5.52734375,
+     9.83984375
+    ]
+   },
+   "incumbent": {
+    "final_cell": "0.0.0",
+    "source": "sat, nsatsum, rdeg",
+    "blind_mean_colors": 7.793701171875,
+    "blind_saved_vs_dsatur": 563,
+    "blind_mean_by_type": [
+     6.2734375,
+     8.849609375,
+     7.47265625,
+     10.71484375,
+     5.58984375,
+     8.384765625,
+     5.291015625,
+     9.7734375
+    ]
+   },
+   "two_then_best_leaf": {
+    "final_cell": "1.0.0",
+    "source": "sat, nsatmax, ndegsum",
+    "blind_mean_colors": 7.8603515625,
+    "blind_saved_vs_dsatur": 290,
+    "blind_mean_by_type": [
+     6.26171875,
+     8.83203125,
+     7.48046875,
+     10.734375,
+     5.81640625,
+     8.390625,
+     5.46875,
+     9.8984375
+    ]
+   },
+   "best_restart2": {
+    "final_cell": "1",
+    "source": "sat, nsatmax, deg",
+    "blind_mean_colors": 7.887939453125,
+    "blind_saved_vs_dsatur": 177,
+    "blind_mean_by_type": [
+     6.271484375,
+     8.849609375,
+     7.5546875,
+     10.77734375,
+     5.908203125,
+     8.375,
+     5.52734375,
+     9.83984375
+    ]
+   },
+   "revised": {
+    "final_cell": "1",
+    "source": "sat, nsatmax, deg",
+    "blind_mean_colors": 7.887939453125,
+    "blind_saved_vs_dsatur": 177,
+    "blind_mean_by_type": [
+     6.271484375,
+     8.849609375,
+     7.5546875,
+     10.77734375,
+     5.908203125,
+     8.375,
+     5.52734375,
+     9.83984375
+    ]
+   },
+   "best_stop3": {
+    "final_cell": "1",
+    "source": "sat, nsatmax, deg",
+    "blind_mean_colors": 7.887939453125,
+    "blind_saved_vs_dsatur": 177,
+    "blind_mean_by_type": [
+     6.271484375,
+     8.849609375,
+     7.5546875,
+     10.77734375,
+     5.908203125,
+     8.375,
+     5.52734375,
+     9.83984375
+    ]
+   }
+  },
+  "identical_finals": false
+ }
+}

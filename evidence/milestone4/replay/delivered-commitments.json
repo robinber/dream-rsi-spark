@@ -1,0 +1,20 @@
+[
+ {
+  "created_at": "2026-12-03T19:31:26Z",
+  "delivered_at": "2026-12-03T19:31:26Z",
+  "object": "sealed.json",
+  "canonical_sha256": "dcad14d31d0d1afeaacdc164dbc4ed9aa9b3fab71a0a568038e3d4caf7e7bf77"
+ },
+ {
+  "created_at": "2026-12-03T20:02:41Z",
+  "delivered_at": "2026-12-03T20:02:41Z",
+  "object": "rankings.json",
+  "canonical_sha256": "580282355944f5a823b8c283c8e519eb186f3b862b754e29afcaf75a959578d5",
+  "component_hashes": {
+   "primary_weights": "07f92a3151a51d34662c04e8704f0959f8b084336fc5855550427a3b770448be",
+   "primary_ranking": "368c62b74342e792ec64e8c0f6638a693281e4fa3327178ca8c1c883e97d3051",
+   "diagnostic_random_archives_weights": "de5882f06dcf0673c004dc2c3c5cd6ddbf904517b2af348157e2054b9aa02bd7",
+   "diagnostic_random_archives_ranking": "f5906b3e64dcc80ae78c98c409058d5ac873471b33563e2744f183c14f86615d"
+  }
+ }
+]

@@ -1,0 +1,18 @@
+{
+ "version": "coloring-calibration-v3",
+ "name": "coloring-calibration-1",
+ "simulated": false,
+ "manifest_sha256": "637e57e237103a6b8828df4c5b951ec8c69b9cb8a7a86439e01b0b25c6b1f776",
+ "tokens_sha256": "59034a40df287d73ae3097422129799e5c847b1735159b57b0cccb98c6c44e28",
+ "controls_sha256": "840187f8a30bba894066c6df430f182699eb0bec3f0d80f221558ff99539af5c",
+ "request_sha256": "dfde66408dc3ba5a76b72d7bf1a1f759e3347b8e8450e068e122af136a25c1e5",
+ "code_sha256": "cdd4c7f7ec7412eb5e443a396d793cb04a10e5f95770f5bfede259351e3bc0f2",
+ "gate": {
+  "minimum_valid": 12,
+  "minimum_signatures": 3,
+  "minimum_improvers": 2,
+  "minimum_saved_colors": 64
+ },
+ "positive_control_passed": true,
+ "sealed_utc": "2026-12-02T21:32:46.260737+00:00"
+}

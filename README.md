@@ -19,6 +19,8 @@ The root is a deliberately naive single-block reduction, **not an optimized libr
 
 **Milestone 3, November 30, 2026: online bin packing.** One sealed block on the same Spark and model asked whether replay scores can pick a search policy that saves model calls. The block showed no saving: after 34 generated programs, every search still ended at Q = 100, the score of Best Fit, and none reached the Q ≥ 101 target. Selection by replay cost 13 calls, preparation included, against 5 for a tuned fixed policy and 0 for keeping Best Fit. No candidate beat Best Fit on the mean Q of any of the five splits. [Report](MILESTONE3.md) · [Bench and Spark recipe](docs/BINPACK.md) · [Evidence](evidence/binpack-20261130/README.md)
 
+**Milestone 4, December 3, 2026: graph coloring.** A prospective campaign on the same Spark and model asked whether ranking six fixed search policies by their replay scores, then picking by that ranking, gives better final programs on fresh searches than a uniform pick among the same six. It did not: on 12 fresh searches the gain was −0.00315 color per graph, 99% interval [−0.01622, +0.00992], below the useful margin of +0.03125, so the protocol stopped at its first look. This does not show that replay hurts. A one-command Docker check recomputes the result on CPU from the published data. [Report](MILESTONE4.md) · [Coloring bench](docs/COLORING.md) · [Replay recipe](replay/REPLAY.md) · [Evidence](evidence/milestone4/README.md)
+
 ## How the loop works
 
 ```mermaid
@@ -108,13 +110,18 @@ The archive stores immutable workspaces, diagnostics, policy sources, replay tra
 |---|---|
 | `src/dream_rsi/` | Online/replay engine, Qwen adapter, isolated runtimes, CUDA harness |
 | `src/dream_rsi/binpack/` | Online bin-packing bench, recount and audit |
+| `src/dream_coloring/` | Graph-coloring bench: key grammar, generator, evaluator, calibration block |
+| `replay/` | Prospective replay campaign on graph coloring, as executed (code, protocol, recipe, tests) |
 | `Dockerfile`, `Dockerfile.binpack` | CUDA worker; bin-packing driver and sandbox |
+| `Dockerfile.coloring`, `replay/Dockerfile.replay` | Coloring calibration driver; replay campaign driver and CPU verifier |
 | `tests/` | Method invariants, failure cases, transport, and CUDA integration |
 | `docs/SPEC.md` | Section-3 contract and deliberate interpretation choices |
 | `docs/QWEN.md` | Pinned local model deployment and Docker commands |
 | `docs/BINPACK.md` | Bin-packing bench: recount without GPU, full Spark recipe |
 | `MILESTONE2.md` | Measured two-cycle result and its limitations |
 | `MILESTONE3.md` | Measured bin-packing block and its limitations |
+| `MILESTONE4.md` | Prospective replay test on graph coloring and its limitations |
+| `scripts/milestone4.py` | Recomputes milestone 4 from `evidence/milestone4/` |
 | `results/` | Verbatim generated winners and proposals |
 | `evidence/` | Published experiment and validation records |
 

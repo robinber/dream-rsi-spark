@@ -1,0 +1,119 @@
+{
+ "world": "rank-w03",
+ "policies": {
+  "restart_root": {
+   "cells": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "stop": "budget",
+   "final_cell": "3",
+   "final_saved": 130
+  },
+  "deepen_best": {
+   "cells": [
+    "0",
+    "0.0",
+    "0.0.0",
+    "0.0.1",
+    "0.0.2",
+    "0.0.3",
+    "0.0.4",
+    "0.0.5"
+   ],
+   "stop": "budget",
+   "final_cell": "0.0",
+   "final_saved": 36
+  },
+  "incumbent": {
+   "cells": [
+    "0",
+    "0.0",
+    "0.0.0",
+    "0.0.0.0",
+    "0.0.0.0.0",
+    "0.0.0.0.0.0",
+    "0.0.0.0.0.0.0",
+    "0.0.0.0.0.0.0.0"
+   ],
+   "stop": "budget",
+   "final_cell": "0.0.0.0.0",
+   "final_saved": 76
+  },
+  "two_then_best_leaf": {
+   "cells": [
+    "0",
+    "1",
+    "0.0",
+    "0.0.0",
+    "0.0.0.0",
+    "0.0.0.0.0",
+    "0.0.0.0.0.0",
+    "0.0.0.0.0.0.0"
+   ],
+   "stop": "budget",
+   "final_cell": "0.0.0.0.0",
+   "final_saved": 76
+  },
+  "best_restart2": {
+   "cells": [
+    "0",
+    "0.0",
+    "0.0.0",
+    "0.0.1",
+    "1",
+    "2",
+    "3",
+    "3.0"
+   ],
+   "stop": "budget",
+   "final_cell": "3",
+   "final_saved": 130
+  },
+  "revised": {
+   "cells": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "3.0",
+    "3.1",
+    "3.2",
+    "3.3"
+   ],
+   "stop": "budget",
+   "final_cell": "3",
+   "final_saved": 130
+  }
+ },
+ "secondary": {
+  "best_stop3": {
+   "cells": [
+    "0",
+    "0.0",
+    "0.0.0",
+    "0.0.1",
+    "0.0.2"
+   ],
+   "stop": "policy_stop",
+   "final_cell": "0.0",
+   "final_saved": 36,
+   "extra_calls": 0
+  }
+ },
+ "summary": {
+  "cells": 24,
+  "logical_calls": 48,
+  "calls_saved_by_sharing": 24,
+  "run_best": 130
+ },
+ "checks": [],
+ "cells_sha256": "760f513f466e8ff57023a1e6b9f548aec213bd0be0aa24de95a26e7ad3af60d9",
+ "closed_utc": "2026-12-03T19:50:58.347151+00:00"
+}
