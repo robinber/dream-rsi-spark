@@ -22,3 +22,24 @@ jobs:
         env:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -v
+      - name: Run replay campaign tests
+        env:
+          PYTHONPATH: src:replay/src
+        run: python -m unittest discover -s replay/tests -v
+      - name: Independent milestone 4 check
+        run: python scripts/milestone4_fable.py evidence/milestone4/replay
+      - name: Recompute milestone 4 from the published evidence
+        if: matrix.python-version != '3.11'
+        run: python scripts/milestone4.py verify
+
+  milestone4-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the replay image
+        run: docker build -f replay/Dockerfile.replay -t dream-replay:v1.1 .
+      - name: Verify milestone 4 in the image, without network
+        run: |
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+            --tmpfs /tmp:rw,size=64m -v "$PWD/evidence/milestone4:/evidence:ro" \
+            --entrypoint python3 dream-replay:v1.1 scripts/milestone4.py verify --evidence /evidence --rescore blind

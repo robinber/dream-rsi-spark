@@ -1,0 +1,91 @@
+{
+ "version": "coloring-replay-v1.1",
+ "name": "coloring-replay-1",
+ "simulated": false,
+ "manifest_sha256": "b85b1755f7d7f70b931a74f65554ff0d02ba6c899e97e9449c9b90ea738a59da",
+ "tokens_sha256": "0f9606986365f44962799b605b1e129431767fda130175f0023e699531bbf3ff",
+ "controls_sha256": "3500670f66bb5bf732c82e737ba7c90a631041e1369d3c71b8a8a397140878e4",
+ "code_sha256": "8ee7f9c62525c28963f5920711f61106a8fa0f19b558c306ad7187d842306420",
+ "lots_sha256": "19dd4e1ab21b69c4438802262246e8ce32532f9fe8afe89fc4cd9491c9d0ffa4",
+ "worlds": {
+  "design": [
+   "design-w00"
+  ],
+  "pilot": [
+   "pilot-w00",
+   "pilot-w01",
+   "pilot-w02"
+  ],
+  "rank": [
+   "rank-w00",
+   "rank-w01",
+   "rank-w02",
+   "rank-w03",
+   "rank-w04",
+   "rank-w05",
+   "rank-w06",
+   "rank-w07"
+  ],
+  "diag": [
+   "diag-a00",
+   "diag-a01",
+   "diag-a02",
+   "diag-a03",
+   "diag-a04",
+   "diag-a05"
+  ],
+  "confirm1": [
+   "confirm-w00",
+   "confirm-w01",
+   "confirm-w02",
+   "confirm-w03",
+   "confirm-w04",
+   "confirm-w05",
+   "confirm-w06",
+   "confirm-w07",
+   "confirm-w08",
+   "confirm-w09",
+   "confirm-w10",
+   "confirm-w11"
+  ],
+  "confirm2": [
+   "confirm-w12",
+   "confirm-w13",
+   "confirm-w14",
+   "confirm-w15",
+   "confirm-w16",
+   "confirm-w17",
+   "confirm-w18",
+   "confirm-w19",
+   "confirm-w20",
+   "confirm-w21",
+   "confirm-w22",
+   "confirm-w23",
+   "confirm-w24",
+   "confirm-w25",
+   "confirm-w26",
+   "confirm-w27",
+   "confirm-w28",
+   "confirm-w29",
+   "confirm-w30",
+   "confirm-w31"
+  ]
+ },
+ "analysis": {
+  "delta": 0.03125,
+  "looks": [
+   {
+    "worlds": 12,
+    "level": 0.99,
+    "conservative_level": 0.995
+   },
+   {
+    "worlds": 32,
+    "level": 0.96,
+    "conservative_level": 0.99
+   }
+  ],
+  "primary": "mean over fresh confirmation worlds of (uniform panel mean - sealed replay weights) blind colors per graph; t interval at the look's level; Fable's exclusive verdicts; conservative level guards rejections"
+ },
+ "sealed_utc": "2026-12-03T19:31:07.954457+00:00"
+}

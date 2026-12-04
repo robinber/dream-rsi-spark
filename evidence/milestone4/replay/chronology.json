@@ -1,0 +1,260 @@
+[
+ {
+  "index": 0,
+  "utc": "2026-12-03T19:28:21.438692+00:00",
+  "kind": "prepared",
+  "bucket": "setup"
+ },
+ {
+  "index": 1,
+  "utc": "2026-12-03T19:28:31.523008+00:00",
+  "kind": "tokens",
+  "bucket": "setup"
+ },
+ {
+  "index": 2,
+  "utc": "2026-12-03T19:31:07.954699+00:00",
+  "kind": "sealed",
+  "bucket": "setup",
+  "seal_sha256": "dcad14d31d0d1afeaacdc164dbc4ed9aa9b3fab71a0a568038e3d4caf7e7bf77"
+ },
+ {
+  "index": 49,
+  "utc": "2026-12-03T19:40:10.276087+00:00",
+  "kind": "world_done",
+  "bucket": "design"
+ },
+ {
+  "index": 52,
+  "utc": "2026-12-03T19:40:19.754835+00:00",
+  "kind": "panel_frozen",
+  "bucket": "revision",
+  "panel_sha256": "c79ee0419e76af60a5f83c0d1a1899d132227768048efb293537f813e70c1d56"
+ },
+ {
+  "index": 195,
+  "utc": "2026-12-03T19:44:38.165171+00:00",
+  "kind": "world_done",
+  "bucket": "pilot"
+ },
+ {
+  "index": 202,
+  "utc": "2026-12-03T19:44:47.375624+00:00",
+  "kind": "world_done",
+  "bucket": "pilot"
+ },
+ {
+  "index": 207,
+  "utc": "2026-12-03T19:44:59.985127+00:00",
+  "kind": "world_done",
+  "bucket": "pilot"
+ },
+ {
+  "index": 208,
+  "utc": "2026-12-03T19:45:01.023259+00:00",
+  "kind": "pilot_gates",
+  "bucket": "setup"
+ },
+ {
+  "index": 364,
+  "utc": "2026-12-03T19:49:31.837672+00:00",
+  "kind": "world_done",
+  "bucket": "rank"
+ },
+ {
+  "index": 389,
+  "utc": "2026-12-03T19:50:16.468989+00:00",
+  "kind": "world_done",
+  "bucket": "rank"
+ },
+ {
+  "index": 414,
+  "utc": "2026-12-03T19:50:58.347595+00:00",
+  "kind": "world_done",
+  "bucket": "rank"
+ },
+ {
+  "index": 421,
+  "utc": "2026-12-03T19:51:10.817976+00:00",
+  "kind": "world_done",
+  "bucket": "rank"
+ },
+ {
+  "index": 544,
+  "utc": "2026-12-03T19:54:40.367622+00:00",
+  "kind": "world_done",
+  "bucket": "rank"
+ },
+ {
+  "index": 587,
+  "utc": "2026-12-03T19:55:56.800805+00:00",
+  "kind": "world_done",
+  "bucket": "rank"
+ },
+ {
+  "index": 594,
+  "utc": "2026-12-03T19:56:11.578387+00:00",
+  "kind": "world_done",
+  "bucket": "rank"
+ },
+ {
+  "index": 598,
+  "utc": "2026-12-03T19:56:22.908110+00:00",
+  "kind": "world_done",
+  "bucket": "rank"
+ },
+ {
+  "index": 683,
+  "utc": "2026-12-03T19:58:56.730562+00:00",
+  "kind": "archive_done",
+  "bucket": "diag"
+ },
+ {
+  "index": 693,
+  "utc": "2026-12-03T19:59:13.383626+00:00",
+  "kind": "archive_done",
+  "bucket": "diag"
+ },
+ {
+  "index": 711,
+  "utc": "2026-12-03T19:59:44.561501+00:00",
+  "kind": "archive_done",
+  "bucket": "diag"
+ },
+ {
+  "index": 776,
+  "utc": "2026-12-03T20:01:29.680532+00:00",
+  "kind": "archive_done",
+  "bucket": "diag"
+ },
+ {
+  "index": 784,
+  "utc": "2026-12-03T20:01:42.769107+00:00",
+  "kind": "archive_done",
+  "bucket": "diag"
+ },
+ {
+  "index": 796,
+  "utc": "2026-12-03T20:02:39.102882+00:00",
+  "kind": "archive_done",
+  "bucket": "diag"
+ },
+ {
+  "index": 797,
+  "utc": "2026-12-03T20:02:40.429401+00:00",
+  "kind": "rankings_sealed",
+  "bucket": "ranking",
+  "rankings_sha256": "580282355944f5a823b8c283c8e519eb186f3b862b754e29afcaf75a959578d5"
+ },
+ {
+  "index": 921,
+  "utc": "2026-12-03T20:06:12.926781+00:00",
+  "kind": "world_done",
+  "bucket": "confirm1"
+ },
+ {
+  "index": 1002,
+  "utc": "2026-12-03T20:08:34.517984+00:00",
+  "kind": "world_done",
+  "bucket": "confirm1"
+ },
+ {
+  "index": 1004,
+  "utc": "2026-12-03T20:08:35.866686+00:00",
+  "kind": "world_done",
+  "bucket": "confirm1"
+ },
+ {
+  "index": 1018,
+  "utc": "2026-12-03T20:09:03.910071+00:00",
+  "kind": "world_done",
+  "bucket": "confirm1"
+ },
+ {
+  "index": 1133,
+  "utc": "2026-12-03T20:12:18.235341+00:00",
+  "kind": "world_done",
+  "bucket": "confirm1"
+ },
+ {
+  "index": 1201,
+  "utc": "2026-12-03T20:14:16.565030+00:00",
+  "kind": "world_done",
+  "bucket": "confirm1"
+ },
+ {
+  "index": 1205,
+  "utc": "2026-12-03T20:14:20.279750+00:00",
+  "kind": "world_done",
+  "bucket": "confirm1"
+ },
+ {
+  "index": 1212,
+  "utc": "2026-12-03T20:14:33.324896+00:00",
+  "kind": "world_done",
+  "bucket": "confirm1"
+ },
+ {
+  "index": 1289,
+  "utc": "2026-12-03T20:16:45.720988+00:00",
+  "kind": "world_done",
+  "bucket": "confirm1"
+ },
+ {
+  "index": 1365,
+  "utc": "2026-12-03T20:19:11.851987+00:00",
+  "kind": "world_done",
+  "bucket": "confirm1"
+ },
+ {
+  "index": 1379,
+  "utc": "2026-12-03T20:19:40.523473+00:00",
+  "kind": "world_done",
+  "bucket": "confirm1"
+ },
+ {
+  "index": 1381,
+  "utc": "2026-12-03T20:19:51.753449+00:00",
+  "kind": "world_done",
+  "bucket": "confirm1"
+ },
+ {
+  "index": 1382,
+  "utc": "2026-12-03T20:19:56.258138+00:00",
+  "kind": "generation_closed",
+  "bucket": "setup",
+  "group": "confirm1"
+ },
+ {
+  "index": 1383,
+  "utc": "2026-12-03T20:29:43.425182+00:00",
+  "kind": "blind_measured",
+  "bucket": "confirm1-blind",
+  "blind_sha256": "2fc50290be7dd680547b081581b58d7d2fd197f2280fdf9dc72c13c9e77f6172",
+  "group": "confirm1"
+ },
+ {
+  "index": 1384,
+  "utc": "2026-12-03T20:29:44.845103+00:00",
+  "kind": "analyzed",
+  "bucket": "analysis",
+  "look": 1,
+  "verdict": "no_useful_gain",
+  "analysis_sha256": "6d322b5f07d7793cfbd24123c7c81e718f72836d1387db17c6cfda3ca1e0194a"
+ },
+ {
+  "index": 1385,
+  "utc": "2026-12-03T20:29:45.783602+00:00",
+  "kind": "generation_closed",
+  "bucket": "setup",
+  "group": "pilot"
+ },
+ {
+  "index": 1386,
+  "utc": "2026-12-03T20:32:33.959529+00:00",
+  "kind": "blind_measured",
+  "bucket": "pilot-blind",
+  "blind_sha256": "1bd1af1b46e3f43a4d1d0ed7d60eae237ac34366ce929b6e390ea28bf3f9f25d",
+  "group": "pilot"
+ }
+]

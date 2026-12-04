@@ -1,0 +1,31 @@
+{
+  "utc": "2026-12-03T17:59:17.208292+00:00",
+  "namespace": "cpu-only-replication-eeac98a5-2c7d-479c-880b-24703e44f364",
+  "lots": [
+    "cpu-lot-0",
+    "cpu-lot-1",
+    "cpu-lot-2",
+    "cpu-lot-3",
+    "cpu-lot-4",
+    "cpu-lot-5",
+    "cpu-lot-6",
+    "cpu-lot-7"
+  ],
+  "rules": [
+    "sat, deg",
+    "sat, nsatsum, deg",
+    "sat, nsatsum, nrdegsum",
+    "sat, nsatsum, rdeg"
+  ],
+  "generator": "Archived v3 make_graph(master=namespace,lot,index,FAMILIES[index%8]); indices 0..1023 per lot, 8 disjoint lots; permutations(master,lot,index,n,1) shared across all four keys.",
+  "exclusion": "Exclusive CPU namespace forbidden to future search and confirmation. Check all new fingerprints against each other, archived calibration (including public development), accidental public development lot, simulated v3, queens and scout graphs. Abort on clash; no replacements.",
+  "primary": "Comparator colors minus winner colors per graph; equally weighted mean across 8 strata. Two-sided normal 95% CI mean +/- 1.959963984540054*sqrt(sum(sample variance of differences within type / n_type))/number_of_types. Compare point and interval to 0 and 1/16.",
+  "secondary": "Same descriptive estimates including wins/losses/ties and totals for each type, both 5-class planted types pooled, other six pooled, and overall against both controls. No multiplicity correction; no tuning.",
+  "bundle_sha": "0a2831be5f9146730d69c31d9179547f772fc2500b53a473c91e7f958720d6a2",
+  "driver": "sha256:cbc18287ae67e1f842d84b02e435eb3f7e7feabb6ef67b4262a3af16b5669d66",
+  "script_hashes": {
+    "run.py": "b8918c0c777756b52d28db547ca509e81528a84c56b0518bdcb5f240948dae71",
+    "freeze.py": "523286fb649fb0de26bb207bb3969f912527822737ef4274c9219d91bf11ceed",
+    "analyze.py": "fa167c685c0291d61af8bc77e18ffda5589cba5b60ba520ec50fbec32362bc14"
+  }
+}

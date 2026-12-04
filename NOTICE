@@ -21,6 +21,10 @@ Implementation code and documentation were developed with AI coding assistance.
 The archived discovery kernels and policy revisions were produced by the
 recorded Qwen model; their narrative proposals are not endorsed as factual
 claims. Tests, measured results, and source reviews are identified separately.
+The coloring keys and the policy proposal in evidence/milestone4 were likewise
+produced by the recorded Qwen model. The graph generator, evaluator and
+verification scripts of milestone 4 are original to this project; the ranking
+calls the scoring functions of the eval.py copy described below.
 
 src/dream_rsi/binpack/official/eval.py is an unmodified copy of
 dream_rsi/learning/heuristic_search/eval.py from google-research/dream-rsi at

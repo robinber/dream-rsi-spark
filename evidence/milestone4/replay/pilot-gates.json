@@ -1,0 +1,206 @@
+{
+ "continue": true,
+ "reasons": [],
+ "problems": [],
+ "label_blind": {
+  "cells": 76,
+  "valid": 76,
+  "improving_cells": 39,
+  "distinguishable": [
+   "restart_root",
+   "deepen_best",
+   "incumbent",
+   "two_then_best_leaf",
+   "best_restart2",
+   "revised"
+  ],
+  "divergence": [
+   {
+    "pair": [
+     "restart_root",
+     "deepen_best"
+    ],
+    "states": 207,
+    "different": 153,
+    "fraction": 0.7391304347826086
+   },
+   {
+    "pair": [
+     "restart_root",
+     "incumbent"
+    ],
+    "states": 207,
+    "different": 184,
+    "fraction": 0.8888888888888888
+   },
+   {
+    "pair": [
+     "restart_root",
+     "two_then_best_leaf"
+    ],
+    "states": 207,
+    "different": 161,
+    "fraction": 0.7777777777777778
+   },
+   {
+    "pair": [
+     "restart_root",
+     "best_restart2"
+    ],
+    "states": 207,
+    "different": 75,
+    "fraction": 0.36231884057971014
+   },
+   {
+    "pair": [
+     "restart_root",
+     "revised"
+    ],
+    "states": 207,
+    "different": 110,
+    "fraction": 0.5314009661835749
+   },
+   {
+    "pair": [
+     "deepen_best",
+     "incumbent"
+    ],
+    "states": 207,
+    "different": 178,
+    "fraction": 0.8599033816425121
+   },
+   {
+    "pair": [
+     "deepen_best",
+     "two_then_best_leaf"
+    ],
+    "states": 207,
+    "different": 92,
+    "fraction": 0.4444444444444444
+   },
+   {
+    "pair": [
+     "deepen_best",
+     "best_restart2"
+    ],
+    "states": 207,
+    "different": 78,
+    "fraction": 0.37681159420289856
+   },
+   {
+    "pair": [
+     "deepen_best",
+     "revised"
+    ],
+    "states": 207,
+    "different": 43,
+    "fraction": 0.20772946859903382
+   },
+   {
+    "pair": [
+     "incumbent",
+     "two_then_best_leaf"
+    ],
+    "states": 207,
+    "different": 151,
+    "fraction": 0.7294685990338164
+   },
+   {
+    "pair": [
+     "incumbent",
+     "best_restart2"
+    ],
+    "states": 207,
+    "different": 178,
+    "fraction": 0.8599033816425121
+   },
+   {
+    "pair": [
+     "incumbent",
+     "revised"
+    ],
+    "states": 207,
+    "different": 183,
+    "fraction": 0.8840579710144928
+   },
+   {
+    "pair": [
+     "two_then_best_leaf",
+     "best_restart2"
+    ],
+    "states": 207,
+    "different": 110,
+    "fraction": 0.5314009661835749
+   },
+   {
+    "pair": [
+     "two_then_best_leaf",
+     "revised"
+    ],
+    "states": 207,
+    "different": 126,
+    "fraction": 0.6086956521739131
+   },
+   {
+    "pair": [
+     "best_restart2",
+     "revised"
+    ],
+    "states": 207,
+    "different": 121,
+    "fraction": 0.5845410628019324
+   }
+  ]
+ },
+ "costs": {
+  "by_bucket": {
+   "probe": {
+    "calls": 1,
+    "lost": 0,
+    "input_tokens": 39,
+    "output_tokens": 20,
+    "seconds": 51.310138578061014,
+    "unreported_usage": 0
+   },
+   "design": {
+    "calls": 22,
+    "lost": 0,
+    "input_tokens": 18463,
+    "output_tokens": 1013,
+    "seconds": 135.39315421739593,
+    "unreported_usage": 0
+   },
+   "revision": {
+    "calls": 1,
+    "lost": 0,
+    "input_tokens": 1043,
+    "output_tokens": 69,
+    "seconds": 9.433049571001902,
+    "unreported_usage": 0
+   },
+   "pilot": {
+    "calls": 76,
+    "lost": 0,
+    "input_tokens": 63697,
+    "output_tokens": 3485,
+    "seconds": 622.5212487634271,
+    "unreported_usage": 0
+   }
+  },
+  "total": {
+   "calls": 100,
+   "lost": 0,
+   "input_tokens": 83242,
+   "output_tokens": 4587,
+   "seconds": 818.657591129886,
+   "unreported_usage": 0
+  },
+  "covering_worlds": {
+   "logical_calls": 184,
+   "physical_cells": 98,
+   "calls_saved_by_sharing": 86
+  }
+ },
+ "utc": "2026-12-03T19:45:01.022979+00:00",
+ "note": "no blind lot is opened; pilot blind lots open after the last look"
+}

@@ -1,0 +1,131 @@
+{
+ "schema": 1,
+ "version": "coloring-replay-v1.1",
+ "name": "coloring-replay-1",
+ "simulated": false,
+ "master_seed": "dream-coloring-replay-v1",
+ "root": "sat, deg",
+ "budget": 8,
+ "workers": 1,
+ "worlds": {
+  "design": 1,
+  "pilot": 3,
+  "rank": 8,
+  "confirm": 32
+ },
+ "looks": [
+  {
+   "worlds": 12,
+   "level": 0.99,
+   "conservative_level": 0.995
+  },
+  {
+   "worlds": 32,
+   "level": 0.96,
+   "conservative_level": 0.99
+  }
+ ],
+ "diagnostic_archives": {
+  "count": 6,
+  "calls": 16,
+  "recorder": "uniform over the root and every valid node, one frozen seed per call"
+ },
+ "graphs": {
+  "working": 1024,
+  "blind": 4096
+ },
+ "delta": 0.03125,
+ "roles": {
+  "mutation": {
+   "max_input_tokens": 2048,
+   "max_output_tokens": 384
+  },
+  "revision": {
+   "max_input_tokens": 3072,
+   "max_output_tokens": 512
+  },
+  "probe": {
+   "max_input_tokens": 256,
+   "max_output_tokens": 64
+  }
+ },
+ "probes_allowed": 6,
+ "call_max_seconds": 300,
+ "max_consecutive_lost": 3,
+ "lost_fraction_break": 0.05,
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "thinking": false
+ },
+ "model": "Qwen/Qwen3.8-27B-FP8",
+ "model_revision": "017b9c7af6b5689d5dd426a76e0bc077eb5ca20a",
+ "panel": {
+  "restart_root": {
+   "opening": 0,
+   "parent": "root",
+   "restart_patience": 0
+  },
+  "deepen_best": {
+   "opening": 0,
+   "parent": "best",
+   "restart_patience": 0
+  },
+  "incumbent": {
+   "opening": 0,
+   "parent": "oldest_leaf",
+   "restart_patience": 0
+  },
+  "two_then_best_leaf": {
+   "opening": 2,
+   "parent": "best_leaf",
+   "restart_patience": 0
+  },
+  "best_restart2": {
+   "opening": 0,
+   "parent": "best",
+   "restart_patience": 2
+  }
+ },
+ "secondary_policies": {
+  "best_stop3": {
+   "opening": 0,
+   "parent": "best",
+   "restart_patience": 0,
+   "stop_patience": 3
+  }
+ },
+ "fallback": {
+  "name": "explore4_then_best",
+  "spec": {
+   "opening": 4,
+   "parent": "best",
+   "restart_patience": 0
+  }
+ },
+ "incumbent": "incumbent",
+ "ranking": {
+  "primary": "official October reward (pinned eval.py _pareto_summary/_trace_auc), masked replay, five betas, W = 1, node score = colors saved vs DSATUR on the world's working graphs, on each of the 28 pairs of the 8 ranking worlds; weight of a policy = its frequency in the top set, ties sharing one unit equally",
+  "official_commit": "8ec35bd2538220517ce1bfca4282db21b8c518db",
+  "official_eval_sha256": "a7dd979919350dada6fae417545ae717815075815b28b351b02d5da2f60eebf4",
+  "betas": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "unidentified": "more than half of the pairs fully tied"
+ },
+ "pilot_gates": {
+  "minimum_distinguishable": 4,
+  "minimum_valid_fraction": 0.5,
+  "minimum_improving_cells": 1
+ },
+ "synthetic_controls": {
+  "campaigns": 40,
+  "fresh_worlds": 12
+ },
+ "replication_exclusion_sha256": "ef856746b4969c78648829c8b2a710edb2b6602db6b7b9ceca4acc77f100efa4"
+}

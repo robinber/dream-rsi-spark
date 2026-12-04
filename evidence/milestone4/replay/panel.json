@@ -1,0 +1,206 @@
+{
+ "panel": {
+  "restart_root": {
+   "opening": 0,
+   "parent": "root",
+   "restart_patience": 0
+  },
+  "deepen_best": {
+   "opening": 0,
+   "parent": "best",
+   "restart_patience": 0
+  },
+  "incumbent": {
+   "opening": 0,
+   "parent": "oldest_leaf",
+   "restart_patience": 0
+  },
+  "two_then_best_leaf": {
+   "opening": 2,
+   "parent": "best_leaf",
+   "restart_patience": 0
+  },
+  "best_restart2": {
+   "opening": 0,
+   "parent": "best",
+   "restart_patience": 2
+  },
+  "revised": {
+   "opening": 4,
+   "parent": "best",
+   "restart_patience": 0
+  }
+ },
+ "order": [
+  "restart_root",
+  "deepen_best",
+  "incumbent",
+  "two_then_best_leaf",
+  "best_restart2",
+  "revised"
+ ],
+ "revision": {
+  "seed": 1054437943,
+  "status": "candidate",
+  "source": "{\"opening\": 0, \"parent\": \"oldest_leaf\", \"restart_patience\": 0}",
+  "spec": {
+   "opening": 0,
+   "parent": "oldest_leaf",
+   "restart_patience": 0
+  },
+  "admitted": false,
+  "admission": "duplicate of incumbent",
+  "request_sha256": "ca1adbbd014f34cc2568c639d10c141ff2820500b3e9bdeb8cc2952f0c011e25"
+ },
+ "revised_slot": "explore4_then_best",
+ "panel_sha256": "c79ee0419e76af60a5f83c0d1a1899d132227768048efb293537f813e70c1d56",
+ "divergence_design_world": {
+  "states": 45,
+  "pairs": [
+   {
+    "pair": [
+     "restart_root",
+     "deepen_best"
+    ],
+    "states": 45,
+    "different": 35,
+    "fraction": 0.7777777777777778
+   },
+   {
+    "pair": [
+     "restart_root",
+     "incumbent"
+    ],
+    "states": 45,
+    "different": 40,
+    "fraction": 0.8888888888888888
+   },
+   {
+    "pair": [
+     "restart_root",
+     "two_then_best_leaf"
+    ],
+    "states": 45,
+    "different": 35,
+    "fraction": 0.7777777777777778
+   },
+   {
+    "pair": [
+     "restart_root",
+     "best_restart2"
+    ],
+    "states": 45,
+    "different": 16,
+    "fraction": 0.35555555555555557
+   },
+   {
+    "pair": [
+     "restart_root",
+     "revised"
+    ],
+    "states": 45,
+    "different": 25,
+    "fraction": 0.5555555555555556
+   },
+   {
+    "pair": [
+     "deepen_best",
+     "incumbent"
+    ],
+    "states": 45,
+    "different": 37,
+    "fraction": 0.8222222222222222
+   },
+   {
+    "pair": [
+     "deepen_best",
+     "two_then_best_leaf"
+    ],
+    "states": 45,
+    "different": 20,
+    "fraction": 0.4444444444444444
+   },
+   {
+    "pair": [
+     "deepen_best",
+     "best_restart2"
+    ],
+    "states": 45,
+    "different": 19,
+    "fraction": 0.4222222222222222
+   },
+   {
+    "pair": [
+     "deepen_best",
+     "revised"
+    ],
+    "states": 45,
+    "different": 10,
+    "fraction": 0.2222222222222222
+   },
+   {
+    "pair": [
+     "incumbent",
+     "two_then_best_leaf"
+    ],
+    "states": 45,
+    "different": 32,
+    "fraction": 0.7111111111111111
+   },
+   {
+    "pair": [
+     "incumbent",
+     "best_restart2"
+    ],
+    "states": 45,
+    "different": 37,
+    "fraction": 0.8222222222222222
+   },
+   {
+    "pair": [
+     "incumbent",
+     "revised"
+    ],
+    "states": 45,
+    "different": 39,
+    "fraction": 0.8666666666666667
+   },
+   {
+    "pair": [
+     "two_then_best_leaf",
+     "best_restart2"
+    ],
+    "states": 45,
+    "different": 25,
+    "fraction": 0.5555555555555556
+   },
+   {
+    "pair": [
+     "two_then_best_leaf",
+     "revised"
+    ],
+    "states": 45,
+    "different": 27,
+    "fraction": 0.6
+   },
+   {
+    "pair": [
+     "best_restart2",
+     "revised"
+    ],
+    "states": 45,
+    "different": 29,
+    "fraction": 0.6444444444444445
+   }
+  ]
+ },
+ "distinguishable_design_world": [
+  "restart_root",
+  "deepen_best",
+  "incumbent",
+  "two_then_best_leaf",
+  "best_restart2",
+  "revised"
+ ],
+ "frozen_utc": "2026-12-03T19:40:19.754500+00:00"
+}
