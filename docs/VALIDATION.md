@@ -2,6 +2,16 @@
 
 This matrix maps the [section-3 contract](SPEC.md) to executable checks. The tests use trusted policies and deterministic discovery/evaluator fixtures unless explicitly identified as CUDA integration tests.
 
+## Run the CPU tests
+
+From the repository root:
+
+```sh
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+```
+
+Three CUDA integration tests require `nvcc`. For the graph-coloring result, the [Docker verification](../MILESTONE4.md) uses Python 3.12 to match the recorded analysis. The [bin-packing guide](BINPACK.md) gives the offline recount command.
+
 ## Publication-copy verification
 
 After replacing the private SSH default with `spark`, the published code passed

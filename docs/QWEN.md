@@ -75,9 +75,18 @@ ssh -N -L 127.0.0.1:18000:127.0.0.1:18000 YOUR_USER@YOUR_SPARK
 
 This uses ordinary SSH forwarding over the configured Tailscale-reachable host. The adapter does not provision SSH, change its authentication settings, start tunnels or manage the server. If normal SSH forwarding is not configured, establish that separately; do not expose port 8000 publicly as a workaround.
 
+## Build the CUDA worker image
+
+From the repository root on the machine with the Tailscale CLI, run:
+
+```sh
+python3 scripts/run_spark.py --host YOUR_USER@YOUR_SPARK \
+  --build-only --image dream-rsi-spark:loop --output evidence/my-image
+```
+
 ## Autonomous Docker run on the Spark
 
-The validated deployment runs the trusted orchestrator in a detached Docker container on the Spark. It reaches Qwen through host loopback and controls worker containers with `--host local`; no Mac process or SSH tunnel is required after launch. Build the worker image with the explicit host and `--image dream-rsi-spark:loop` command in the README first, then run these commands in an SSH session on the Spark:
+The validated deployment runs the trusted orchestrator in a detached Docker container on the Spark. It reaches Qwen through host loopback and controls worker containers with `--host local`; no Mac process or SSH tunnel is required after launch. After [building the worker image](#build-the-cuda-worker-image), run these commands in an SSH session on the Spark:
 
 ```sh
 DREAM_RSI_IMAGE=$(docker image inspect --format '{{.Id}}' dream-rsi-spark:loop)
@@ -105,6 +114,30 @@ docker logs -f "$DREAM_RSI_RUN"
 Disconnecting the log viewer does not stop the run. Retain the output path and container name; inspect `run.json` and the container exit status before treating a run as complete. The CLI deliberately requires a fresh output directory.
 
 Only the trusted orchestration code receives the Docker socket, which grants control over the host Docker daemon. Generated Python policies and CUDA kernels execute in separate workers without these mounts or network access. The orchestrator receives no GPU, while only CUDA evaluator workers receive GPU access. This recipe uses the host's existing `/usr/bin/docker` client; that client was verified inside the pinned ARM64 image. [Preflight evidence](../evidence/driver-preflight.json)
+
+## Run the CUDA pilot from a laptop
+
+With the SSH tunnel open and a fresh output directory, run the driver from the repository root:
+
+```sh
+PYTHONPATH=src python3 -m dream_rsi run \
+  --host YOUR_USER@YOUR_SPARK --image dream-rsi-spark:loop \
+  --output evidence/my-run \
+  --cycles 2 --workers 2 --online-rounds 2 --replay-rounds 2 --versions 2 \
+  --beta1 0.01 --beta2 0.01 --repeats 10 --agent-timeout 1800
+```
+
+The pilot budget allows up to nine kernel generations and two policy-development calls. Policies can stop earlier.
+
+To replay the selected policy from your run, use the same host and archive:
+
+```sh
+PYTHONPATH=src python3 -m dream_rsi replay \
+  --host YOUR_USER@YOUR_SPARK --run evidence/my-run \
+  --policy evidence/my-run/selected_policy.py --output evidence/my-replay.json
+```
+
+Replay executes the policy in an isolated CPU container. Use the image from your own run. The published archive records the local image ID from the original experiment.
 
 ## Adapter and evidence
 
